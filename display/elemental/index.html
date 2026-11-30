@@ -1,26 +1,52 @@
 <!doctype html>
-<html lang="en" data-page-theme="night">
+<html lang="en" data-theme="night" data-page-theme="night">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f1311" />
     <title>Elemental Title Lab · SEIHouse Font Lab</title>
     <meta
       name="description"
-      content="Interactive Elemental Title Lab — test lightning, water, poison, fire, frost, celestial, void, page-wide choreography budgets, and Quill familiar signatures across SEIHouse Display, Sans, and Noto typefaces."
+      content="Elemental Title Lab — lightning, water, poison, fire, frost, celestial, void, rank palettes, and Quill familiar signatures."
     />
+    <link rel="icon" href="../../site/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../fonts-sans.css" />
     <link rel="stylesheet" href="../fonts.css" />
+    <link rel="stylesheet" href="../../site/shell-ui.css" />
     <link rel="stylesheet" href="./lab.css" />
     <script>
       try {
-        if (localStorage.getItem("seihouse-theme") === "day") {
+        var home = localStorage.getItem("seihouse.home.theme");
+        var legacy = localStorage.getItem("seihouse-theme");
+        if (home === "day" || (!home && legacy === "day")) {
+          document.documentElement.dataset.theme = "day";
           document.documentElement.dataset.pageTheme = "day";
+          document.querySelector('meta[name="color-scheme"]').content = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#f5f4ec";
         }
       } catch {}
     </script>
   </head>
   <body>
-    <div id="elemental-lab-root"></div>
+    <a class="fl-skip" href="#main">Skip to content</a>
+    <div
+      data-slot="app-shell"
+      data-fontlab-shell
+      data-base="../../"
+      data-active="lab"
+      data-context="Elemental"
+      data-back-href="../../index.html#lab"
+      data-theme-mode="page-theme"
+      class="fl-app-shell"
+    >
+      <header data-slot="app-shell-header"></header>
+      <main data-slot="app-shell-main" id="main" tabindex="-1">
+        <div id="elemental-lab-root"></div>
+      </main>
+      <footer data-slot="app-shell-footer"></footer>
+    </div>
+    <script type="module" src="../../site/shell-mount.js"></script>
     <script type="module" src="./lab.js"></script>
   </body>
 </html>

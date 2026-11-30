@@ -33,16 +33,37 @@ def build():
                              f'{"cpsp on" if cpsp else "cpsp off"}</p><img src="{file}" loading="lazy" alt="{html.escape(text)} in {cut}">'
                              f'<a href="{file}" download>Download transparent animated SVG</a></article>')
         browser.close()
-    (destination/'index.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Title proofs · SEIHouse</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#0f1115;color:#eef1f6;font:16px/1.5 system-ui}
-main{max-width:1200px;margin:auto;padding:20px}a{color:#a6b5ff}article{border:1px solid #3c4457;border-radius:12px;padding:16px;margin:18px 0}
-h2{font-size:20px}p{overflow-wrap:anywhere}img{display:block;width:100%;height:auto;max-height:360px;margin:20px 0}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
-<main><a href="../../../display/lab/index.html">Open the Display Lab</a><h1>Living Titles · reviewed cuts</h1>
-<p>120 BPM · four beats · two seconds · 30 FPS · anchored compiled spacing · 1080 px.
-These self-contained SVG images animate declaratively and show a resting title with reduced motion.</p>
-'''+''.join(cards)+'</main></html>\n',encoding='utf-8',newline='\n')
+    (destination/'index.html').write_text('''<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
+<title>Living Title proofs · SEIHouse</title>
+<link rel="stylesheet" href="../../../site/shell-ui.css">
+<script type="module" src="../../../site/shell-mount.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:var(--sh-page-background,#0f1115);color:var(--sh-text-primary,#eef1f6);font:14px/1.45 system-ui}
+.proofs-wrap{max-width:1120px;margin:auto;padding:12px 14px 24px;display:grid;gap:12px}
+.proofs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.proofs-head h1{font-size:18px;margin:0}
+.proofs-head p{margin:0;font-size:12px;color:var(--sh-text-muted,#9aa3b2)}
+.proofs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.proofs-grid{grid-template-columns:1fr}}
+.proofs-grid article{border:1px solid var(--sh-border,#3c4457);border-radius:14px;padding:14px;background:var(--sh-surface,#151922);min-width:0;display:grid;gap:8px}
+.proofs-grid h2{font-size:15px;margin:0}
+.proofs-grid p{margin:0;font-size:12px;color:var(--sh-text-muted,#9aa3b2);overflow-wrap:anywhere}
+.proofs-grid img{display:block;width:100%;height:auto;max-height:220px;margin:4px 0}
+.proofs-grid a{color:var(--fl-display,#d98a5b);font-size:12.5px;font-weight:600;text-decoration:none}
+.proofs-grid a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style></head><body>
+<div data-slot="app-shell" data-fontlab-shell data-base="../../../" data-active="lab" data-context="SVG Proofs" data-back-href="../../../index.html#fonts/special" data-theme-mode="none" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
+<div class="proofs-wrap">
+<div class="proofs-head"><h1>Living Titles · reviewed cuts</h1><p>120 BPM · 4 beats · 2 s · 30 FPS · 1080 px</p></div>
+<div class="proofs-grid">'''+''.join(cards)+'''</div>
+</div></main>
+<footer data-slot="app-shell-footer"></footer>
+</div></body></html>
+''',encoding='utf-8',newline='\n')
     print(f'Living proofs: {len(cards)} SVGs -> {destination.relative_to(ROOT)}')
 
 

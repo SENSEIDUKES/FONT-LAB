@@ -46,13 +46,16 @@ def write_specimens(manifest, root):
                            for tag, label in SET_NAMES.items())
         name = escape(cut['name'])
         html = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{name} · SEIHouse Display specimen</title><meta name="description" content="{name} in an album cover, track list, poster and alphabet. Uses the finished SEIHouse Display font.">
-<link rel="stylesheet" href="../specimen.css"><style>{''.join(face_rules)}
-:root {{--cut-family:"{family}";--accent:{accent};}}</style><script src="../specimen.js" defer></script></head>
-<body><header><a href="../index.html">← Display collection</a><a href="../../../LICENSE">Font license ↗</a></header>
-<main><div class="intro"><div><p class="eyebrow">SEIHOUSE DISPLAY / SPECIMEN</p><h1>{name}</h1><p>{tagline} A typeface for titles that carry a mood.</p></div>
-<div class="style-control"><label for="style">Font style</label><select id="style">{''.join(options)}</select></div></div>
+<html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1311">
+<title>{name} · SEIHouse Display</title><meta name="description" content="{name} specimen using the finished SEIHouse Display font.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shell-ui.css"><link rel="stylesheet" href="../specimen.css"><style>{''.join(face_rules)}
+:root {{--cut-family:"{family}";--accent:{accent};}}</style><script src="../specimen.js" defer></script><script type="module" src="../../shell-mount.js"></script></head>
+<body><div data-slot="app-shell" data-fontlab-shell data-base="../../../" data-active="lab" data-context="Display · {name}" data-back-href="../index.html" data-back-label="Back to Display collection" data-theme-mode="none" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main id="main" data-slot="app-shell-main" tabindex="-1"><div class="specimen-page"><div class="intro"><div><h1>{name}</h1><p class="intro-sub">{tagline}</p></div>
+<div class="style-control"><label for="style">Style</label><select id="style">{''.join(options)}</select></div></div>
 <details class="controls"><summary>Letter designs &amp; capital spacing</summary><div class="feature-grid">
 <label><input type="checkbox" data-feature="cpsp" checked> Capital spacing</label>{controls}</div></details>
 <div class="specimen-grid"><section class="album" aria-labelledby="album-label"><h2 id="album-label" class="eyebrow">01 / ALBUM COVER</h2>
@@ -61,24 +64,29 @@ def write_specimens(manifest, root):
 <section class="tracks" aria-labelledby="tracks-label"><h2 id="tracks-label" class="eyebrow">02 / TRACK LIST</h2><p class="cut track-title">Side A<br>First light.</p>
 <ol><li><span class="cut">A little further</span><span>03:42</span></li><li><span class="cut">Velvet radio</span><span>04:08</span></li>
 <li><span class="cut">Way out west</span><span>02:56</span></li><li><span class="cut">All tomorrow</span><span>05:14</span></li>
-<li><span class="cut">Quiet company</span><span>03:31</span></li></ol><p class="track-note">Five tracks. One direction. Play it from the beginning.</p></section>
+<li><span class="cut">Quiet company</span><span>03:31</span></li></ol><p class="track-note">Five tracks. One direction.</p></section>
 <section class="poster" aria-labelledby="poster-label"><h2 id="poster-label" class="eyebrow">03 / POSTER</h2><div class="poster-top"><span>LIVE / ONE NIGHT ONLY</span><span>SEIHOUSE SESSIONS</span></div>
 <p class="cut poster-title">TURN<br>IT UP.</p><div class="poster-bottom"><p class="cut">Late arrival.<br>Lasting impression.</p><span>FRIDAY · 21:00<br>THE LISTENING ROOM</span></div></section>
 <section class="alphabet" aria-labelledby="alphabet-label"><h2 id="alphabet-label" class="eyebrow">04 / ALPHABET</h2><p class="cut alphabet-letters">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
 <p class="cut alphabet-letters">abcdefghijklmnopqrstuvwxyz</p><p class="cut alphabet-digits">0123456789 &amp;!? ¼½¾</p>
 <div class="language-lines"><p class="cut" lang="vi">Tưởng tượng · Ánh sáng</p><p class="cut" lang="tr">İstanbul · Şehir</p>
 <p class="cut" lang="el">Νέοι ορίζοντες</p><p class="cut" lang="uk">Нові горизонти</p></div></section></div>
-<footer><div><p class="eyebrow">TAKE {name.upper()} WITH YOU</p><div class="downloads">{''.join(downloads)}
-<a href="{relative_asset(root, page.parent, manifest['css'])}" download>Web stylesheet ↓</a></div></div>
-<p>SEIHouse Sans Ecosystem License 1.0<br>SEIHouse Productions LLC</p></footer></main></body></html>'''
+<div class="specimen-dl"><div class="downloads">{''.join(downloads)}
+<a href="{relative_asset(root, page.parent, manifest['css'])}" download>Web CSS ↓</a>
+<a href="../../../LICENSE">License ↗</a></div>
+<p>SEIHouse Sans Ecosystem License 1.0</p></div></div></main>
+<footer data-slot="app-shell-footer"></footer></div></body></html>'''
         page.write_text(html+'\n', encoding='utf-8', newline='\n')
         links.append(f'<a class="collection-cut" style="--accent:{accent}" href="./{cut["slug"]}/index.html">'
-                     f'<span class="eyebrow">{len(cut["styles"])} BUILT STYLE'+('S' if len(cut['styles'])!=1 else '')+
-                     f'</span><h2>{name}</h2><p>{escape(tagline)}</p><span>View specimen ↗</span></a>')
+                     f'<div><span class="eyebrow">{len(cut["styles"])} STYLE'+('S' if len(cut['styles'])!=1 else '')+
+                     f'</span><h2>{name}</h2><p>{escape(tagline)}</p></div><span>Specimen ↗</span></a>')
     (directory/'index.html').write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Display collection · SEIHouse Font Lab</title><link rel="stylesheet" href="./specimen.css"></head>
-<body><header><a href="https://fontlab.seihouse.world/">← Font Lab</a><a href="../../LICENSE">Font license ↗</a></header>
-<main><div class="intro"><div><p class="eyebrow">SEIHOUSE DISPLAY / COLLECTION</p><h1>A cut for every mood.</h1>
-<p>Explore each finished font on a cover, a track list, a poster and an alphabet.</p></div></div>
-<div class="collection">{''.join(links)}</div></main></body></html>\n''', encoding='utf-8', newline='\n')
+<html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1311">
+<title>Display Cuts · SEIHouse Font Lab</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shell-ui.css"><link rel="stylesheet" href="./specimen.css"><script type="module" src="../shell-mount.js"></script></head>
+<body><div data-slot="app-shell" data-fontlab-shell data-base="../../" data-active="lab" data-context="Cuts Gallery" data-back-href="../../index.html#lab" data-back-label="Back to Font Lab" data-theme-mode="none" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main id="main" data-slot="app-shell-main" tabindex="-1"><div class="specimen-page"><div class="intro"><div><h1>Display Cuts</h1><p class="intro-sub">Cover, track list, poster, and alphabet per cut.</p></div></div>
+<div class="collection">{''.join(links)}</div></div></main>
+<footer data-slot="app-shell-footer"></footer></div></body></html>\n''', encoding='utf-8', newline='\n')

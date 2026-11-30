@@ -8,7 +8,7 @@ import {versionInventory} from './site/version_inventory.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist', 'site');
 const pages = [
-  'index.html', 'site/seihouse-ui.css', 'site/home.css', 'site/home.js', 'site/favicon.svg',
+  'index.html', 'site/seihouse-ui.css', 'site/shell-ui.css', 'site/shell-mount.js', 'site/home.css', 'site/home.js', 'site/favicon.svg',
   'noto/studies/redraw/index.html', 'noto/studies/redraw/README.md', 'noto/studies/redraw/manifest.json',
   'noto/studies/redraw/proofs/redraw-glyphs.svg', 'noto/studies/redraw/proofs/redraw-glyphs-italic.svg',
   ...['compare','details','dark','mobile','family','italic','optical','marks','skim','rhythm','word-spacing','hinting-small'].map(view => `noto/studies/redraw/proofs/redraw-${view}.png`),

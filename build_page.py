@@ -61,167 +61,177 @@ CHAPTER = [
 ]
 
 html = r'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SEIHouse Sans</title>
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+<title>SEIHouse Sans · Reader Lab</title>
+<link rel="stylesheet" href="../site/shell-ui.css">
+<script>
+  try {
+    if (localStorage.getItem('seihouse.home.theme') === 'day') {
+      document.documentElement.dataset.theme = 'day';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#f5f4ec';
+    }
+  } catch {}
+</script>
+<script type="module" src="../site/shell-mount.js"></script>
 <style>
   :root{
-    --bg:#eceff4; --panel:#fbfcfe; --ink:#151922; --mute:#5a6273; --line:#cdd3de; --accent:#3d52d5;
-    box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
+    --bg:var(--sh-page-background,#0e1210); --panel:var(--sh-surface,#151b18); --ink:var(--sh-text-primary,#eef1e8);
+    --mute:var(--sh-text-muted,#a6b2a7); --line:var(--sh-border,rgba(235,242,232,.14)); --accent:var(--fl-sans,#75c3a8);
   }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){ --bg:#0e1117; --panel:#171b24; --ink:#e9edf5; --mute:#9aa3b5; --line:#2b3140; --accent:#8ea0ff; }
-  }
-  :root[data-theme="dark"]{ --bg:#0e1117; --panel:#171b24; --ink:#e9edf5; --mute:#9aa3b5; --line:#2b3140; --accent:#8ea0ff; }
-  html{ scroll-padding-top:env(safe-area-inset-top,0px); }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; }
-  .wrap{ max-width:1240px; margin:0 auto; padding:24px 20px 72px; }
-  h1{ margin:0; font-size:28px; font-weight:650; }
-  h2{ font-size:15px; font-weight:650; margin:0 0 6px; }
-  p{ margin:0; }
-  .meta{ display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-top:10px; }
-  .badge{ font-size:12.5px; padding:4px 11px; border-radius:999px; border:1px solid var(--line); background:var(--panel); }
-  .badge.bad{ color:#b3261e; border-color:#b3261e; }
-  .note{ color:var(--mute); font-size:14px; max-width:70ch; margin-top:10px; }
+  .wrap{ max-width:1240px; margin:0 auto; padding:12px 14px 24px; }
+  .wrap h2{ font-size:14px; font-weight:650; margin:0 0 6px; }
+  .wrap p{ margin:0; }
+  .meta{ display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; }
+  .badge{ font-size:12px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-decoration:none; }
+  .badge.bad{ color:#e57373; border-color:#e57373; }
 
-  .layout{ display:grid; grid-template-columns:330px minmax(0,1fr); gap:22px; margin-top:20px; align-items:start; }
-  .controls{ position:sticky; top:10px; max-height:calc(100vh - 20px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; gap:16px; }
-  .grp{ display:grid; gap:10px; }
-  .grp + .grp{ border-top:1px solid var(--line); padding-top:14px; }
-  .ctl{ display:grid; gap:3px; }
-  .cl{ font-size:13px; color:var(--mute); display:flex; justify-content:space-between; gap:8px; }
+  .layout{ display:grid; grid-template-columns:320px minmax(0,1fr); gap:14px; margin-top:10px; align-items:start; }
+  .controls{ position:sticky; top:10px; max-height:calc(100dvh - 150px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; display:grid; gap:10px; min-width:0; }
+  .grp{ display:grid; gap:8px; }
+  .grp + .grp{ border-top:1px solid var(--line); padding-top:10px; }
+  .ctl{ display:grid; gap:3px; min-width:0; }
+  .cl{ font-size:12.5px; color:var(--mute); display:flex; justify-content:space-between; gap:8px; }
   .cl output{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .hint{ font-size:12px; color:var(--mute); }
-  input[type=range]{ width:100%; accent-color:var(--accent); }
-  input[type=text]{ font:inherit; font-size:16px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); width:100%; }
-  input:focus-visible, button:focus-visible, summary:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .pill{ font:inherit; font-size:13px; padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
-  .pill.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  .pill[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .wrap input[type=range]{ width:100%; accent-color:var(--accent); }
+  .wrap input[type=text]{ font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); width:100%; min-width:0; }
+  .wrap input:focus-visible, .wrap button:focus-visible, .wrap summary:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .pill{ font:inherit; font-size:12.5px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .pill.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; }
+  .pill[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; }
   .pill:disabled{ opacity:.45; cursor:default; }
-  .row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-  .savemsg{ font-size:12.5px; color:var(--mute); }
+  .row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .savemsg{ font-size:12px; color:var(--mute); }
   .toggle-controls{ display:none; }
 
   @media (max-width:860px){
-    .layout{ grid-template-columns:1fr; }
-    .controls{ top:0; max-height:46vh; border-radius:0 0 14px 14px; z-index:8; }
-    .controls.collapsed{ max-height:none; }
+    .wrap{ padding:10px 12px 20px; }
+    .layout{ grid-template-columns:minmax(0,1fr); gap:10px; }
+    .controls{ position:static; max-height:none; overflow:visible; padding:10px 12px; }
     .controls.collapsed .body{ display:none; }
     .toggle-controls{ display:inline-flex; }
   }
-  .body{ display:grid; gap:10px; }
-  .savebar{ display:grid; gap:6px; padding-bottom:12px; border-bottom:1px solid var(--line); }
-  details.sec{ border-bottom:1px solid var(--line); padding-bottom:10px; }
-  details.sec > summary{ cursor:pointer; font-size:14px; font-weight:650; color:var(--ink); padding:6px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .body{ display:grid; gap:8px; }
+  .savebar{ display:grid; gap:6px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  details.sec{ border-bottom:1px solid var(--line); padding-bottom:8px; }
+  details.sec > summary{ cursor:pointer; font-size:13px; font-weight:650; color:var(--ink); padding:5px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; }
   details.sec > summary::-webkit-details-marker{ display:none; }
-  details.sec > summary::after{ content:"+"; color:var(--mute); font-weight:400; font-size:18px; }
+  details.sec > summary::after{ content:"+"; color:var(--mute); font-weight:400; font-size:17px; }
   details.sec[open] > summary::after{ content:"–"; }
-  .secbody{ display:grid; gap:10px; padding-top:4px; }
-  .grp0{ display:grid; gap:10px; }
-  .controls .letters button{ min-width:32px; height:34px; font-size:17px; padding:0 6px; }
+  .secbody{ display:grid; gap:8px; padding-top:4px; }
+  .grp0{ display:grid; gap:8px; }
+  .controls .letters button{ min-width:30px; height:32px; font-size:16px; padding:0 5px; }
 
-  .main{ display:grid; gap:26px; min-width:0; }
-  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; min-width:0; }
-  .sub{ color:var(--mute); font-size:13.5px; margin-bottom:10px; max-width:64ch; }
+  .main{ display:grid; gap:12px; min-width:0; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; min-width:0; }
+  details.card.fold > summary{ cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:650; color:var(--ink); min-height:28px; }
+  details.card.fold > summary::-webkit-details-marker{ display:none; }
+  details.card.fold > summary::after{ content:"+"; color:var(--mute); font-weight:400; font-size:18px; }
+  details.card.fold[open] > summary::after{ content:"–"; }
+  details.card.fold[open] > summary{ margin-bottom:10px; }
+  .sub{ color:var(--mute); font-size:13px; margin-bottom:8px; max-width:64ch; }
 
   /* text drawn live from the settings */
-  .run{ display:flex; flex-wrap:wrap; align-items:flex-start; }
+  .run{ display:flex; flex-wrap:wrap; align-items:flex-start; max-width:100%; }
   .run.nw{ flex-wrap:nowrap; }
-  .run svg{ flex:none; display:block; overflow:visible; }
+  .run svg{ flex:none; display:block; overflow:visible; max-width:100%; height:auto; }
 
-  .chamber{ --r-bg:#fbf9f4; --r-ink:#1d1f24; --r-mute:#6b6f78; border-radius:20px; padding:clamp(20px,5vw,40px); background:var(--r-bg); color:var(--r-ink); border:1px solid var(--line); }
+  .chamber{ --r-bg:#fbf9f4; --r-ink:#1d1f24; --r-mute:#6b6f78; border-radius:16px; padding:clamp(16px,4vw,32px); background:var(--r-bg); color:var(--r-ink); border:1px solid var(--line); min-width:0; }
   .chamber.night{ --r-bg:#121418; --r-ink:#d9dde6; --r-mute:#8b92a1; }
   .chamber .inner{ max-width:var(--measure,62ch); margin:0 auto; font-size:var(--rsize,18px); }
   .chamber .clabel{ color:var(--r-mute); margin-bottom:6px; }
-  .chamber .title{ margin-bottom:22px; }
-  .chamber .para{ margin-bottom:1em; }
+  .chamber .title{ margin-bottom:16px; }
+  .chamber .para{ margin-bottom:.9em; }
   .chamber .reviewtag{ color:var(--r-mute); font:12px/1.4 system-ui,sans-serif; letter-spacing:.04em; margin-bottom:5px; }
-  .chamber .reviewline{ border-bottom:1px solid var(--line); padding-bottom:1em; }
+  .chamber .reviewline{ border-bottom:1px solid var(--line); padding-bottom:.9em; }
   .chamber .cap{ color:var(--r-mute); margin-top:6px; }
-  .filemode p{ margin:0 0 1em; line-height:var(--rlh,1.55); }
-  .side{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .filemode p{ margin:0 0 .9em; line-height:var(--rlh,1.55); }
+  .side{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .side .inner{ max-width:none; margin:0; }
-  .sidelabel{ font:12px system-ui,sans-serif; color:var(--r-mute); margin-bottom:10px; letter-spacing:.02em; }
+  .sidelabel{ font:12px system-ui,sans-serif; color:var(--r-mute); margin-bottom:8px; letter-spacing:.02em; }
   @media (max-width:860px){ .side{ grid-template-columns:1fr; } }
   .f-new{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; }
   .chamber.night .f-new{ font-family:'SEIReader Night', 'SEIReader', system-ui, sans-serif; }
   .f-old{ font-family:'SEIReader Previous', system-ui, sans-serif; font-synthesis:none; }
 
-  .number-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:12px; }
-  .number-panel{ border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:14px; }
-  .number-panel h3{ margin:0 0 8px; font:600 12px/1.3 system-ui,sans-serif; color:var(--mute); }
-  .stat-line{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:5px 0;
-    font:20px/1.3 'SEIReader',system-ui,sans-serif; font-synthesis:none; }
+  .number-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .number-panel{ border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:12px; }
+  .number-panel h3{ margin:0 0 6px; font:600 12px/1.3 system-ui,sans-serif; color:var(--mute); }
+  .stat-line{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; padding:4px 0;
+    font:18px/1.3 'SEIReader',system-ui,sans-serif; font-synthesis:none; }
   .stat-line + .stat-line{ border-top:1px solid var(--line); }
-  .stat-line strong{ font-weight:400; font-size:26px; white-space:nowrap; }
+  .stat-line strong{ font-weight:400; font-size:23px; white-space:nowrap; }
   .number-panel.tabular .stat-line strong{ font-variant-numeric:tabular-nums; }
-  .number-samples{ display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:14px;
-    font:26px/1.4 'SEIReader',system-ui,sans-serif; font-synthesis:none; }
+  .number-samples{ display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:10px;
+    font:22px/1.4 'SEIReader',system-ui,sans-serif; font-synthesis:none; }
   .number-samples > span{ white-space:nowrap; }
   .feature-sups{ font-feature-settings:'sups' 1; }
   .feature-subs{ font-feature-settings:'subs' 1; }
   .feature-frac{ font-feature-settings:'frac' 1; }
 
-  .letters{ display:flex; flex-wrap:wrap; gap:6px; }
-  .letters button{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:21px; line-height:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; min-width:40px; height:42px; padding:0 8px; color:var(--ink); cursor:pointer; }
+  .letters{ display:flex; flex-wrap:wrap; gap:5px; }
+  .letters button{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:19px; line-height:1; background:var(--bg); border:1px solid var(--line); border-radius:8px; min-width:36px; height:38px; padding:0 7px; color:var(--ink); cursor:pointer; }
   .letters button[aria-pressed="true"]{ outline:2px solid var(--accent); outline-offset:1px; }
   .letters button.changed{ box-shadow:inset 0 -3px 0 var(--accent); }
   .pairin{ display:flex; gap:10px; flex-wrap:wrap; }
   .pairin label{ display:grid; gap:4px; font-size:13px; color:var(--mute); width:80px; }
-  .pairin input{ text-align:center; font-size:20px; }
+  .pairin input{ text-align:center; font-size:18px; }
   /* comments + custom emojis demo */
-  .cm-list{ display:grid; gap:14px; margin:12px 0 16px; }
-  .cm{ display:grid; grid-template-columns:36px minmax(0,1fr); gap:10px; }
-  .cm .av{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:650; font-size:14px; color:#fff; }
-  .cm .who{ font-size:12.5px; color:var(--mute); margin-bottom:2px; }
+  .cm-list{ display:grid; gap:12px; margin:10px 0 14px; }
+  .cm{ display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; }
+  .cm .av{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:650; font-size:13px; color:#fff; }
+  .cm .who{ font-size:12px; color:var(--mute); margin-bottom:2px; }
   .cm .who b{ color:var(--ink); font-weight:600; }
-  .cm .txt{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:17px; line-height:1.5; overflow-wrap:anywhere; }
+  .cm .txt{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:16px; line-height:1.5; overflow-wrap:anywhere; }
   .emo{ height:1.35em; width:auto; vertical-align:-0.32em; margin:0 .04em; }
   .cm .txt.jumbo .emo{ height:3em; vertical-align:middle; margin-right:.15em; }
   .compose{ display:grid; gap:8px; position:relative; }
-  .compose textarea{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:17px; line-height:1.5; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); resize:vertical; min-height:70px; width:100%; }
+  .compose textarea{ font-family:'SEIReader', system-ui, sans-serif; font-synthesis:none; font-size:16px; line-height:1.5; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); resize:vertical; min-height:64px; width:100%; }
   .compose textarea:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .sugg{ display:flex; flex-wrap:wrap; gap:6px; }
-  .sugg button, .picker button.e{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:13px; padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
-  .sugg button img{ height:22px; }
+  .sugg button, .picker button.e{ display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:12.5px; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
+  .sugg button img{ height:20px; }
   .picker{ border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--bg); display:grid; gap:8px; }
   .picker .grid{ display:flex; flex-wrap:wrap; gap:6px; }
-  .picker button.e{ padding:6px; border-radius:10px; }
-  .picker button.e img{ height:34px; width:34px; }
+  .picker button.e{ padding:5px; border-radius:9px; }
+  .picker button.e img{ height:32px; width:32px; }
   .picker[hidden]{ display:none; }
-  .reg{ font-size:12px; white-space:pre; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:260px; margin-top:8px; }
+  .reg{ font-size:12px; white-space:pre; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:220px; margin-top:8px; }
   details summary{ cursor:pointer; font-size:13px; color:var(--mute); }
-  .out{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:180px; overflow:auto; margin-top:8px; }
+  .out{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:160px; overflow:auto; margin-top:8px; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="clips"></defs></svg>
+<div data-slot="app-shell" data-fontlab-shell data-base="../" data-active="lab" data-context="Reader Lab" data-back-href="../index.html#lab" data-theme-mode="home" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
 <div class="wrap">
-  <h1>SEIHouse Sans</h1>
   <div class="meta">
-    <a class="badge" href="../index.html">← Font Lab home</a>
-    <span class="badge">Font file: version __VERSION__</span>
+    <span class="badge">Sans __VERSION__</span>
     <span class="badge" id="status" role="status">Loading…</span>
-    <a class="badge" href="comparison.html">Compare __VERSION__, 0.32, Literata, and Rubik</a>
+    <a class="badge" href="comparison.html">148-Lang Compare ↗</a>
+    <a class="badge" href="reading-test.html">Reading Test ↗</a>
   </div>
-  <p class="note">Move any slider and the text changes live, drawn from the exact rules the font file is built from. <b>Save</b> keeps a draft in this browser (or the connected Claude host). <b>Download JSON</b> gives you settings for the Python builder. Browser drafts stay on this device and site; saving does not rebuild font files.</p>
 
   <div class="layout">
-    <aside class="controls" id="controls" aria-label="Font settings">
-      <div class="row"><button type="button" class="pill toggle-controls" id="togglectl" aria-expanded="true">Hide settings</button></div>
+    <aside class="controls collapsed" id="controls" aria-label="Font settings">
+      <div class="row"><button type="button" class="pill toggle-controls" id="togglectl" aria-expanded="false">Show controls</button></div>
       <div class="body">
         <div class="savebar">
           <div class="row">
             <button type="button" class="pill primary" id="save" disabled>Save</button>
             <button type="button" class="pill" id="download">Download JSON</button>
-            <button type="button" class="pill" id="reset">Back to font file</button>
+            <button type="button" class="pill" id="reset">Reset</button>
           </div>
           <span class="savemsg" id="savemsg" aria-live="polite">Saving turns on once the page connects.</span>
         </div>
@@ -231,7 +241,7 @@ html = r'''<!DOCTYPE html>
           <div class="secbody">
             <div id="fontctl" class="grp0"></div>
             <div class="row">
-              <button type="button" class="pill" id="t-os" aria-pressed="true">Round letters a touch taller</button>
+              <button type="button" class="pill" id="t-os" aria-pressed="true">Overshoot</button>
               <button type="button" class="pill" id="t-u" aria-pressed="true">u with foot</button>
             </div>
           </div>
@@ -250,7 +260,6 @@ html = r'''<!DOCTYPE html>
         <details class="sec">
           <summary>One letter</summary>
           <div class="secbody">
-            <p class="hint">Pick a letter, then change the space before and after it. A blue line means you changed it. The close-up is on the right.</p>
             <div class="letters" id="letters" role="group" aria-label="Choose a letter"></div>
             <div id="letterpanel" class="grp0"></div>
           </div>
@@ -259,7 +268,6 @@ html = r'''<!DOCTYPE html>
         <details class="sec">
           <summary>Two letters together</summary>
           <div class="secbody">
-            <p class="hint">Type two letters and change the space between them. The close-up is on the right.</p>
             <div id="pairpanel" class="grp0"></div>
           </div>
         </details>
@@ -280,13 +288,13 @@ html = r'''<!DOCTYPE html>
           <div class="secbody">
             <div class="row" role="group" aria-label="What the Reader Chamber shows">
               <button type="button" class="pill" id="v-live" aria-pressed="true">Your settings</button>
-              <button type="button" class="pill" id="v-file" aria-pressed="false">Font file __VERSION__</button>
+              <button type="button" class="pill" id="v-file" aria-pressed="false">File __VERSION__</button>
               <button type="button" class="pill" id="v-old" aria-pressed="false">0.6</button>
-              <button type="button" class="pill" id="v-side" aria-pressed="false">Side by side with 0.6</button>
+              <button type="button" class="pill" id="v-side" aria-pressed="false">Side by side</button>
             </div>
             <p class="hint" style="margin-top:4px">Start from</p>
             <div class="row">
-              <button type="button" class="pill" id="p-file">Font file __VERSION__</button>
+              <button type="button" class="pill" id="p-file">File __VERSION__</button>
               <button type="button" class="pill" id="p-06">0.6</button>
             </div>
             <div class="hint" id="diff" aria-live="polite"></div>
@@ -294,7 +302,7 @@ html = r'''<!DOCTYPE html>
         </details>
 
         <details class="sec">
-          <summary>Copy instead of Save</summary>
+          <summary>Copy JSON</summary>
           <div class="secbody">
             <div class="out" id="outtext" tabindex="0"></div>
             <button type="button" class="pill" id="copy">Copy</button>
@@ -310,12 +318,18 @@ html = r'''<!DOCTYPE html>
 
       <section class="card" id="weightsCard">
         <h2>Weights</h2>
-        <div id="weightrows" style="display:grid;gap:14px"></div>
+        <div id="weightrows" style="display:grid;gap:12px"></div>
       </section>
 
-      <section class="card" id="numbersCard">
-        <h2>Numbers on a stat screen</h2>
-        <p class="sub">The same font file with proportional numbers (default) and tabular numbers (<code>tnum</code>). Tabular digits keep each column steady when values change.</p>
+      <section class="card">
+        <h2>Type anything</h2>
+        <p class="sub" style="margin-bottom:6px">Use *stars* for italic.</p>
+        <input type="text" id="txt" value="Ⓢ SEIHouse · ♫ Now playing ⏮ ▶ ⏭ · 🎧 Listen · 📖 Read · ☯ Qi +120 ▲, *after the flying sword*" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Test text">
+        <div id="typed" style="display:grid;gap:8px;margin-top:10px"></div>
+      </section>
+
+      <details class="card fold" id="numbersCard">
+        <summary>Numbers &amp; fractions (tnum / sups / subs)</summary>
         <div class="number-grid">
           <div class="number-panel"><h3>tnum off · proportional</h3>
             <div class="stat-line"><span>Energy</span><strong>1,111</strong></div>
@@ -325,7 +339,7 @@ html = r'''<!DOCTYPE html>
             <div class="stat-line"><span>Bonus</span><strong>8.50%</strong></div>
             <div class="stat-line"><span>Decimal comma</span><strong>1.234,56</strong></div>
           </div>
-          <div class="number-panel tabular"><h3>tnum on · equal-width figures</h3>
+          <div class="number-panel tabular"><h3>tnum on · equal-width</h3>
             <div class="stat-line"><span>Energy</span><strong>1,111</strong></div>
             <div class="stat-line"><span>Power</span><strong>8,888</strong></div>
             <div class="stat-line"><span>Health</span><strong>4,090</strong></div>
@@ -340,45 +354,35 @@ html = r'''<!DOCTYPE html>
           <span>½ · ¼ · ¾</span>
           <span class="feature-frac">1/2 · 12/34</span>
         </div>
-      </section>
+      </details>
 
-      <section class="card">
-        <h2>Spacing close-up</h2>
+      <details class="card fold">
+        <summary>Spacing close-up</summary>
         <div class="hint" id="lbiglabel" style="margin-bottom:4px"></div>
         <div id="lbig"></div>
-        <div class="hint" id="pbiglabel" style="margin:14px 0 4px"></div>
+        <div class="hint" id="pbiglabel" style="margin:12px 0 4px"></div>
         <div id="pbig"></div>
-      </section>
+      </details>
 
-      <section class="card">
-        <h2>Every character</h2>
+      <details class="card fold" id="charsCard">
+        <summary>Every character</summary>
         <div id="allchars" style="display:grid;gap:8px"></div>
-      </section>
+      </details>
 
-      <section class="card" id="langCard">
-        <h2>Languages</h2>
-        <p class="sub">Phase 4 adds complete Latin Extended-A, common Slavic Cyrillic, monotonic Greek and full Vietnamese. Rows include language-specific forms, accents and real italics. The modern scope is recorded in languages.json; native-reader and device checks remain to do.</p>
-        <div id="langs" style="display:grid;gap:12px"></div>
-      </section>
+      <details class="card fold" id="langCard">
+        <summary>Languages (Latin Ext-A, Cyrillic, Greek, Vietnamese)</summary>
+        <div id="langs" style="display:grid;gap:10px"></div>
+      </details>
 
-      <section class="card">
-        <h2>Type anything</h2>
-        <p class="sub" style="margin-bottom:8px">Put words between stars for italic, like *this*.</p>
-        <input type="text" id="txt" value="Ⓢ SEIHouse · ♫ Now playing ⏮ ▶ ⏭ · 🎧 Listen · 📖 Read · ☯ Qi +120 ▲, *after the flying sword*" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Test text">
-        <div id="typed" style="display:grid;gap:8px;margin-top:12px"></div>
-      </section>
-
-      <section class="card" id="comments">
-        <h2>Comments with custom emojis (demo)</h2>
-        <p class="sub">Type <b>:</b> and a few letters (try <b>:cul</b> or <b>:fire</b>) or use the emoji button. The comment saves plain text like <b>:cultivator:</b>, and the app swaps it for the image when showing it. Comments here are just for trying it out and aren’t saved.</p>
-        <div class="row" style="margin-bottom:4px">
+      <details class="card fold" id="comments">
+        <summary>Comments &amp; custom emojis (demo)</summary>
+        <div class="row" style="margin-bottom:6px">
           <button type="button" class="pill" id="anim" aria-pressed="true">Animated emojis</button>
-          <span class="hint" style="margin-left:6px">Comment weight</span>
           <span class="row" id="cmw" role="group" aria-label="Comment text weight"></span>
         </div>
         <div class="cm-list" id="cmlist" aria-live="polite"></div>
         <div class="compose">
-          <label for="cmbox" class="hint">Write a comment</label>
+          <label for="cmbox" class="hint">Write a comment (type : for emoji)</label>
           <textarea id="cmbox" placeholder="That breakthrough scene :breakthrough:"></textarea>
           <div class="sugg" id="sugg" aria-label="Emoji suggestions"></div>
           <div class="row">
@@ -387,13 +391,16 @@ html = r'''<!DOCTYPE html>
           </div>
           <div class="picker" id="picker" hidden></div>
         </div>
-        <details style="margin-top:14px">
-          <summary>The emoji list (what your app keeps for each emoji)</summary>
+        <details style="margin-top:12px">
+          <summary>Emoji registry JSON</summary>
           <div class="reg" id="reg" tabindex="0"></div>
         </details>
-      </section>
+      </details>
     </div>
   </div>
+</div>
+</main>
+<footer data-slot="app-shell-footer"></footer>
 </div>
 <script>
 __ENGINE__
@@ -905,6 +912,7 @@ Promise.all(SR_FONTS.map(async f => {
 buildControls(); syncToggles(); renderLetters(); renderLetterPanel(); renderPairPanel();
 applyToEngine(); renderWeightRows(); renderLangs(); renderChamber(); renderAllChars(); renderTyped(); renderOut();
 connect();
+document.querySelectorAll('details.card.fold').forEach(d => d.addEventListener('toggle', () => { if(d.open) changed(true); }));
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => changed(true), 200); });
 </script>
 </body>

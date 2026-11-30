@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site/shell-ui.css">
+<script>
+  try {
+    if (localStorage.getItem('seihouse.home.theme') === 'day') {
+      document.documentElement.dataset.theme = 'day';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#f5f4ec';
+    }
+  } catch {}
+</script>
 <title>SEIHouse Noto — Redraw 02</title>
 <style>
 @font-face{font-family:NotoRedraw;font-weight:300;src:url('fonts/SEIHouseNoto-Light.woff2') format('woff2');font-display:block}
@@ -28,240 +41,258 @@
 @font-face{font-family:NotoRedrawUpright;src:url('fonts/SEIHouseNoto-Regular.woff2') format('woff2');font-display:block}
 @font-face{font-family:BalancedRefined;src:url('../warmth/fonts/SEIHouseNotoBalanced-Regular.woff2') format('woff2');font-display:block}
 @font-face{font-family:NotoReference;src:url('../warmth/reference/NotoSans-Reference.ttf') format('truetype');font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--paper:#f4f0e8;--card:#fffcf6;--ink:#273b35;--muted:#5f6d64;--line:#d9dcd0;--accent:#7a5720;--soft:#e8eddf;--size:20px;--weight:400}
-body.dark{color-scheme:dark;--paper:#172620;--card:#20352c;--ink:#f1eddd;--muted:#b3c0b2;--line:#405347;--accent:#e3c17d;--soft:#30483b}
+
+:root{--paper:var(--sh-page-background,#0e1210);--card:var(--sh-surface,#151b18);--ink:var(--sh-text-primary,#eef1e8);--muted:var(--sh-text-muted,#a6b2a7);--line:var(--sh-border,rgba(235,242,232,.12));--accent:var(--fl-noto,#e5c37f);--soft:var(--sh-surface-elevated,#1c2420);--size:19px;--weight:400}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 NotoRedraw,system-ui,sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%}
-main{max-width:1240px;margin:auto;padding:20px 32px 40px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 14px/1.5 NotoRedraw,system-ui,sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%}
+.noto-wrap{max-width:1120px;margin:auto;padding:12px 12px 24px;display:grid;gap:12px}
 a{color:inherit;text-underline-offset:4px}
-.home-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-header{padding-bottom:26px;border-bottom:1px solid var(--line)}
-h1{font:500 clamp(38px,7vw,60px)/1.08 NotoRedraw,sans-serif;letter-spacing:-.012em;margin:12px 0 14px}
-header p{font-size:17px;line-height:1.6;max-width:62ch;margin:0 0 14px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12.5px;color:var(--muted);background:var(--card)}
-.chip.key{border-color:var(--accent);color:var(--accent)}
-.toolbar{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;padding:20px 0;position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line);margin-bottom:22px}
-.field{display:flex;align-items:center;gap:10px;font-size:14px}
-.range output{min-width:44px;color:var(--accent);font-variant-numeric:tabular-nums}
-input[type=range]{accent-color:var(--accent);width:140px;min-height:44px}
-button,select{font:inherit;font-size:14px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 13px}
-button{cursor:pointer}button:hover{background:var(--soft)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.weights{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
-.weights button{border:0;border-radius:0;border-inline-start:1px solid var(--line);padding:9px 12px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.toolbar{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.toolbar-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar-row>*{min-width:0}
+.field{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.field.grow{flex:1 1 130px}
+.range output{min-width:42px;color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
+input[type=range]{accent-color:var(--accent);width:100%;min-width:0;min-height:36px;margin:0}
+.noto-wrap button,.noto-wrap select{font:inherit;font-size:13px;min-height:36px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:6px 10px}
+.noto-wrap button{cursor:pointer}
+.noto-wrap button[aria-pressed=true]{background:var(--accent);color:var(--fl-noto-ink,#1d1609);border-color:var(--accent);font-weight:600}
+.weights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);width:100%}
+.weights button{border:0;border-radius:0;border-inline-start:1px solid var(--line);padding:6px 2px;font-size:12px;min-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent}
 .weights button:first-child{border-inline-start:0}
-.weights button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:27px;min-width:0}
-.card.redraw{border-color:var(--accent)}
-h2{font:500 20px/1.35 NotoRedraw,sans-serif;margin:5px 0 0}
-.sub{color:var(--muted);font-size:13.5px;min-height:42px;margin:10px 0 22px}
+.weights button[aria-pressed=true]{background:var(--accent);color:var(--fl-noto-ink,#1d1609)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card.redraw{border-color:var(--fl-noto-border,var(--accent))}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+h2{font:600 17px/1.25 NotoRedraw,sans-serif;margin:0}
+.sub{color:var(--muted);font-size:12px;margin:0}
 .redraw{--face:NotoRedraw;--w:var(--weight)}.current{--face:BalancedRefined;--w:400}
 body.dark .redraw{--face:NotoRedrawNight}
 body.dark .italics .scene,body.dark .glyphs-all{font-family:NotoRedrawNight,sans-serif}
 .drawing{font-family:var(--face),sans-serif;font-weight:var(--w);font-synthesis:none}
 body.italic .redraw .drawing{font-style:italic}
-.night-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
-.night-card{padding:16px 18px;border-radius:12px;border:1px solid rgba(128,128,128,.22);font-synthesis:none}
+.hero{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:0 0 10px}
+.details{font-size:clamp(28px,7vw,42px);line-height:1.3;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;overflow-wrap:anywhere}
+.prose{font-size:var(--size);line-height:1.58;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.metadata{font-size:12.5px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.detail-proof{display:none}
+.detail-proof .label{font:11px NotoRedraw,sans-serif;color:var(--muted);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.08em}
+.detail-proof .glyphs{font-size:clamp(34px,9vw,54px);line-height:1.25;overflow-wrap:anywhere}
+.detail-proof .pairs{font-size:clamp(24px,6vw,36px);line-height:1.35;overflow-wrap:anywhere}
+.zoom .detail-proof{display:block}.zoom .reading{display:none}
+.grid[data-view=redraw] .current,.grid[data-view=current] .redraw{display:none}
+.grid:not([data-view=compare]){grid-template-columns:minmax(0,1fr)}
+details.fold{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
+details.fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13.5px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary small{font-weight:500;color:var(--muted);font-size:12px}
+details.fold .fold-body{padding-bottom:14px}
+.night-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px}
+.night-card{padding:12px 14px;border-radius:10px;border:1px solid rgba(128,128,128,.22);font-synthesis:none}
 .night-card.night-dark{background:#121316;color:#f4f1ea;border-color:#2a2d33}
 .night-card.night-day{background:#f7f5f0;color:#17181b;border-color:#dcd8ce}
-.night-label{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.72;margin:0 0 8px}
-.night-samples{display:grid;gap:6px;font-size:19px;line-height:1.45;margin:0}
-.italics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.italics .scene{font:400 19px/1.7 NotoRedraw,sans-serif;margin:0}
+.night-label{font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.72;margin:0 0 6px}
+.night-samples{display:grid;gap:4px;font-size:16px;line-height:1.4;margin:0}
+.italics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.italics .scene{font:400 17px/1.6 NotoRedraw,sans-serif;margin:0}
 .italics .scene em{font-style:italic}
-.italics .notes{color:var(--muted);font-size:14.5px;margin:0}
-.italics .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
-.italics .pair div{background:var(--soft);border-radius:12px;padding:14px 16px}
-.italics .pair span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-.italics .pair p{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.2}
+.italics .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.italics .pair div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.italics .pair span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.italics .pair p{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.2}
 .faux{font-family:NotoRedrawUpright,sans-serif;font-style:italic;font-synthesis:style}
 .true-italic{font-family:NotoRedraw,sans-serif;font-style:italic;font-synthesis:none}
-.hero{font-size:54px;line-height:1.14;margin:0 0 20px;min-height:124px}
-.details{font-size:52px;line-height:1.4;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;overflow-wrap:anywhere}
-.prose{font-size:var(--size);line-height:1.65;margin:22px 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:200px}
-.metadata{font-size:14px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted)}
-.numerals{font-size:22px;margin-top:8px}
-.detail-proof{display:none}
-.detail-proof .label{font:12px NotoRedraw,sans-serif;color:var(--muted);margin:22px 0 2px}
-.detail-proof .glyphs{font-size:64px;line-height:1.35;overflow-wrap:anywhere}
-.detail-proof .pairs{font-size:42px;line-height:1.45;overflow-wrap:anywhere}
-.zoom .detail-proof{display:block}.zoom .reading{display:none}.zoom .sub{margin-bottom:4px}
-.grid[data-view=redraw] .current,.grid[data-view=current] .redraw{display:none}
-.grid:not([data-view=compare]){grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
-main>section{padding:30px 0;border-bottom:1px solid var(--line)}
-main>section>h3{font:500 22px/1.3 NotoRedraw,sans-serif;margin:6px 0 16px}
-.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}
-.columns h4{margin:0 0 4px;font:700 15px/1.4 NotoRedraw,sans-serif}
-.columns p{margin:0;color:var(--muted);font-size:14.5px}
-.family{display:grid;gap:4px}
-.family div{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.family{display:grid;gap:2px}
+.family div{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:baseline;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
 .family div:first-child{border-top:0}
-.family span{font-size:12px;color:var(--muted)}
-.family p{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.25;overflow-wrap:anywhere}
-.editor{display:grid;grid-template-columns:1fr 2fr;gap:24px}
-.editor p{color:var(--muted);margin:0 0 12px}
-textarea{width:100%;min-height:130px;resize:vertical;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;font:400 16px/1.5 NotoRedraw,system-ui}
-.status{color:var(--muted);font-size:12.5px;margin-top:7px}.status.warning{color:var(--accent)}
-.glyphs-all{font:400 26px/1.7 NotoRedraw,sans-serif;font-weight:var(--weight);overflow-wrap:anywhere;margin:0}
-.glyphs-all span{display:block;font:700 11px/1 NotoRedraw,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:18px 0 2px}
-.reference{padding:16px 22px;background:var(--soft);border-radius:12px;margin:26px 0 0}
-.reference summary{cursor:pointer;min-height:44px;align-content:center}
-.reference .text{font:400 38px/1.4 NotoReference,sans-serif;margin:10px 0}
-.reference p{color:var(--muted);font-size:12.5px;margin:0 0 8px}
-footer{padding-top:22px;font-size:12.5px;color:var(--muted)}
-footer p{max-width:85ch}
-footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
+.family span{font-size:11.5px;color:var(--muted)}
+.family p{margin:0;font-size:clamp(18px,4vw,24px);line-height:1.25;overflow-wrap:anywhere}
+textarea{width:100%;min-height:92px;resize:vertical;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 15px/1.45 NotoRedraw,system-ui}
+.status{color:var(--muted);font-size:12px;margin-top:6px}.status.warning{color:var(--accent)}
+.glyphs-all{font:400 22px/1.6 NotoRedraw,sans-serif;font-weight:var(--weight);overflow-wrap:anywhere;margin:0}
+.glyphs-all span{display:block;font:700 11px/1 NotoRedraw,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:14px 0 2px}
+.reference .text{font:400 28px/1.35 NotoReference,sans-serif;margin:8px 0}
+.res-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.res-links a{display:inline-flex;align-items:center;min-height:36px}
 @media(max-width:780px){
-main{padding:14px 18px 30px}.grid{grid-template-columns:1fr}.card{padding:22px}
-.hero{font-size:46px;min-height:0}.details{font-size:44px}.prose,.sub{min-height:0}
-.columns{grid-template-columns:1fr}.editor{grid-template-columns:1fr;gap:14px}
-.toolbar{position:static;gap:10px 14px}.field.view{width:100%}.field.view select{flex:1}
-.field.range{width:100%}.field.range input{flex:1}
-.detail-proof .glyphs{font-size:56px}.detail-proof .pairs{font-size:36px}
+.grid,.italics{grid-template-columns:1fr}
 .family div{grid-template-columns:1fr;gap:0}
-.italics{grid-template-columns:1fr}
 }
 </style>
+<script type="module" src="../../../site/shell-mount.js"></script>
 </head>
-<body>
-<main>
-<a class="home-link" href="../../../index.html">← Back to Font Lab</a>
-<header>
-<div class="eyebrow">SEIHouse Noto · Redraw 02 · Current release</div>
-<h1>Balanced, redrawn.</h1>
-<p>The warmth you chose, drawn the way professional type is drawn: strokes that swell and thin, arches that taper into their stems, steadier proportions, screen autohinting, and a real family around it.</p>
-<div class="chips"><span class="chip key">Foundation: Balanced</span><span class="chip">5 weights</span><span class="chip key">True italics</span><span class="chip key">Night optical grade</span><span class="chip key">Screen autohinted</span><span class="chip" id="count">300+ characters</span><span class="chip">Automatic kerning</span></div>
-</header>
-<div class="toolbar">
-<label class="field view" for="view">View <select id="view"><option value="compare" selected>Compare both</option><option value="redraw">Redraw 02</option><option value="current">Refinement 01</option></select></label>
-<div class="field"><span id="weight-label">Weight</span><div class="weights" role="group" aria-labelledby="weight-label"><button type="button" data-weight="300" aria-pressed="false">Light</button><button type="button" data-weight="400" aria-pressed="true">Regular</button><button type="button" data-weight="500" aria-pressed="false">Medium</button><button type="button" data-weight="600" aria-pressed="false">SemiBold</button><button type="button" data-weight="700" aria-pressed="false">Bold</button></div></div>
-<label class="field range" for="size">Reading size <input id="size" type="range" min="14" max="28" value="20"><output id="sizeValue" for="size">20 px</output></label>
-<button id="italic" type="button" aria-pressed="false">Italic</button><button id="theme" type="button" aria-pressed="false">View on dark</button><button id="zoom" type="button" aria-pressed="false">Letter details</button>
-</div>
-<div class="grid" data-view="compare">
-<section class="card redraw" aria-labelledby="redraw-title">
-<div class="eyebrow">The new drawing</div><h2 id="redraw-title">Redraw 02</h2><p class="sub">Modulated strokes, tapered joins, kerning.<br>The weight and Italic buttons above change this card.</p>
-<div class="reading"><div class="drawing hero">A familiar<br>warmth.</div><p class="drawing details">a e g n o r</p><p class="drawing prose"></p><div class="drawing metadata">Chapter 128 · 12 min read</div><div class="drawing numerals">0123456789</div></div>
-<div class="detail-proof drawing"><p class="label">Curves and openings</p><div class="glyphs">a e g s</div><p class="label">Joins and rhythm</p><div class="glyphs">n m h b</div><p class="label">Letters and numbers</p><div class="glyphs">I l 1 O 0</div><p class="label">Spacing in words</p><div class="pairs">To AV Wa Yo<br>minimum river</div></div>
-</section>
-<section class="card current" aria-labelledby="current-title">
-<div class="eyebrow">Where it was</div><h2 id="current-title">Balanced · Refinement 01</h2><p class="sub">The previous drawing, unchanged.<br>One even line weight, Regular only.</p>
-<div class="reading"><div class="drawing hero">A familiar<br>warmth.</div><p class="drawing details">a e g n o r</p><p class="drawing prose"></p><div class="drawing metadata">Chapter 128 · 12 min read</div><div class="drawing numerals">0123456789</div></div>
-<div class="detail-proof drawing"><p class="label">Curves and openings</p><div class="glyphs">a e g s</div><p class="label">Joins and rhythm</p><div class="glyphs">n m h b</div><p class="label">Letters and numbers</p><div class="glyphs">I l 1 O 0</div><p class="label">Spacing in words</p><div class="pairs">To AV Wa Yo<br>minimum river</div></div>
-</section>
-</div>
-<details class="reference"><summary>Google Noto Sans, for reference</summary><div class="text">A familiar warmth. a e g n o r</div><p>Unchanged Google Noto Sans at weight 400, shown only as a yardstick. Every SEIHouse drawing is original.</p></details>
+<body class="dark">
+<div data-slot="app-shell" data-fontlab-shell data-base="../../../" data-active="lab" data-context="Noto Redraw 02" data-back-href="../../../index.html" data-back-label="Back to Font Lab" data-theme-mode="body-dark" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main id="main" data-slot="app-shell-main" tabindex="-1">
+<div class="noto-wrap">
+  <h1 class="sr-only">SEIHouse Noto Redraw 02 — Back to Font Lab</h1>
 
-<section aria-labelledby="changed-title">
-<div class="eyebrow">What is different</div><h3 id="changed-title">Why it reads as more professional</h3>
-<div class="columns">
-<div><h4>Strokes with life</h4><p>Upright strokes are full, horizontal ones a little lighter, and curves pass smoothly between the two, so text has an even, calm colour.</p></div>
-<div><h4>Clean joins</h4><p>Arches and bowls thin as they meet a stem. The dark knots where n, m, b and d used to clot are gone.</p></div>
-<div><h4>Reading weight</h4><p>Regular now carries a proper text weight, close to Google Noto Sans. The earlier lightness lives on as the Light.</p></div>
-<div><h4>Fitted spacing</h4><p>Each letter is spaced by its shape, and awkward pairs such as To, AV and Yo are kerned automatically.</p></div>
-<div><h4>A family</h4><p>Light, Regular, Medium, SemiBold and Bold come from the same drawing rules, so buttons, cards, subheadings and body text stay related.</p></div>
-<div><h4>Room to write</h4><p>Full keyboard symbols, accented letters for most European languages, and 19 combining marks with stacked attachment, up from 94 characters.</p></div>
-</div>
-</section>
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <select id="view" aria-label="View mode" style="flex:1 1 130px">
+        <option value="redraw" selected>Redraw 02</option>
+        <option value="compare">Compare w/ Ref 01</option>
+        <option value="current">Refinement 01</option>
+      </select>
+      <button id="italic" type="button" aria-pressed="false">Italic</button>
+      <button id="zoom" type="button" aria-pressed="false">Details</button>
+    </div>
+    <div class="weights" role="group" aria-label="Font weight">
+      <button type="button" data-weight="300" aria-pressed="false">Light</button>
+      <button type="button" data-weight="400" aria-pressed="true">Reg</button>
+      <button type="button" data-weight="500" aria-pressed="false">Med</button>
+      <button type="button" data-weight="600" aria-pressed="false">Semi</button>
+      <button type="button" data-weight="700" aria-pressed="false">Bold</button>
+    </div>
+    <label class="field range" for="size">
+      <span style="font-size:12px;color:var(--muted)">Size</span>
+      <input id="size" type="range" min="14" max="28" value="19">
+      <output id="sizeValue" for="size">19 px</output>
+    </label>
+  </div>
 
-<section aria-labelledby="stays-title">
-<div class="eyebrow">What stays yours</div><h3 id="stays-title">The SEIHouse flavour</h3>
-<div class="columns">
-<div><h4>Soft corners</h4><p>Balanced’s moderate softness is kept on every stroke end, at every weight.</p></div>
-<div><h4>Full, round bowls</h4><p>The same generous curve that made Balanced feel welcoming.</p></div>
-<div><h4>Signature letters</h4><p>Two-storey a and g, the hooked l, the curved y, and clearly different I, l and 1.</p></div>
-</div>
-</section>
+  <div class="grid" data-view="redraw">
+    <section class="card redraw" aria-labelledby="redraw-title">
+      <div class="card-head">
+        <h2 id="redraw-title">Redraw 02</h2>
+        <span class="sub" id="count">363 characters</span>
+      </div>
+      <div class="reading">
+        <div class="drawing hero">A familiar warmth.</div>
+        <p class="drawing details">a e g n o r</p>
+        <p class="drawing prose"></p>
+        <div class="drawing metadata"><span>Chapter 128 · 12 min read</span><span>0123456789</span></div>
+      </div>
+      <div class="detail-proof drawing">
+        <p class="label">Curves &amp; openings</p><div class="glyphs">a e g s</div>
+        <p class="label">Joins &amp; rhythm</p><div class="glyphs">n m h b</div>
+        <p class="label">Letters &amp; numbers</p><div class="glyphs">I l 1 O 0</div>
+        <p class="label">Spacing</p><div class="pairs">To AV Wa Yo<br>minimum river</div>
+      </div>
+    </section>
 
-<section aria-labelledby="family-title">
-<div class="eyebrow">The family</div><h3 id="family-title">Five weights from one set of rules</h3>
-<div class="family">
-<div><span>Light 300</span><p style="font-weight:300">A quiet library at first light.</p></div>
-<div><span>Regular 400</span><p style="font-weight:400">A quiet library at first light.</p></div>
-<div><span>Medium 500</span><p style="font-weight:500">A quiet library at first light.</p></div>
-<div><span>SemiBold 600</span><p style="font-weight:600">A quiet library at first light.</p></div>
-<div><span>Bold 700</span><p style="font-weight:700">A quiet library at first light.</p></div>
-<div><span>Light Italic</span><p style="font-weight:300;font-style:italic">A quiet library at first light.</p></div>
-<div><span>Italic</span><p style="font-weight:400;font-style:italic">A quiet library at first light.</p></div>
-<div><span>Medium Italic</span><p style="font-weight:500;font-style:italic">A quiet library at first light.</p></div>
-<div><span>SemiBold Italic</span><p style="font-weight:600;font-style:italic">A quiet library at first light.</p></div>
-<div><span>Bold Italic</span><p style="font-weight:700;font-style:italic">A quiet library at first light.</p></div>
-</div>
-</section>
+    <section class="card current" aria-labelledby="current-title">
+      <div class="card-head">
+        <h2 id="current-title">Refinement 01</h2>
+        <span class="sub">Previous · Regular only</span>
+      </div>
+      <div class="reading">
+        <div class="drawing hero">A familiar warmth.</div>
+        <p class="drawing details">a e g n o r</p>
+        <p class="drawing prose"></p>
+        <div class="drawing metadata"><span>Chapter 128 · 12 min read</span><span>0123456789</span></div>
+      </div>
+      <div class="detail-proof drawing">
+        <p class="label">Curves &amp; openings</p><div class="glyphs">a e g s</div>
+        <p class="label">Joins &amp; rhythm</p><div class="glyphs">n m h b</div>
+        <p class="label">Letters &amp; numbers</p><div class="glyphs">I l 1 O 0</div>
+        <p class="label">Spacing</p><div class="pairs">To AV Wa Yo<br>minimum river</div>
+      </div>
+    </section>
+  </div>
 
-<section aria-labelledby="italics-title">
-<div class="eyebrow">True italics</div><h3 id="italics-title">A real italic for thoughts, voices and emphasis</h3>
-<div class="italics">
-<div><p class="scene">The lantern had gone out an hour ago. <em>Don’t move,</em> Kaien told himself, <em>not yet — he is still listening.</em> Somewhere below, water dripped into the dark. “You hear that?” she whispered. <em>Of course I hear it.</em> He said nothing, and the silence answered for him.</p></div>
-<div><p class="notes">Italic letters are drawn, not tilted. The a is single-storey, n, m, h, u, i, a and d leave in a small exit stroke toward the next letter, arches branch lower, and f drops below the line. The two-storey g, hooked l and curved y stay, so it is still recognisably SEIHouse. All five weights keep their upright partners’ spacing logic, and the browser never has to fake a slant.</p>
-<div class="pair"><div><span>Browser’s faked slant</span><p class="faux">afinum</p></div><div><span>True italic</span><p class="true-italic">afinum</p></div></div></div>
-</div>
-</section>
+  <details class="fold">
+    <summary><span>Edit passage</span><small>Try custom text</small></summary>
+    <div class="fold-body">
+      <label class="sr-only" for="passage">Comparison text</label>
+      <textarea id="passage" spellcheck="false"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
+        <div id="status" class="status" aria-live="polite" style="margin:0"></div>
+        <button id="reset" type="button">Reset</button>
+      </div>
+    </div>
+  </details>
 
-<section aria-labelledby="night-title">
-<h2 id="night-title">Night optical grade</h2>
-<p>Light, Regular, Medium and SemiBold ship a zero-reflow Night grade in both upright and italic. Strokes thin by 4 upright units so white ink on dark backgrounds never blooms, while every character keeps its exact Day width and kerning — switching between Day and Night leaves every line break untouched.</p>
-<div class="night-grid">
-<div class="night-card night-day" style="font-family:NotoRedraw,sans-serif">
-<p class="night-label">Day grade · dark ink on paper</p>
-<div class="night-samples">
-<div style="font-weight:300">Light — Reading calm evening prose in open air.</div>
-<div style="font-weight:400">Regular — Hamburgers, “quiet joy” &amp; 1849.</div>
-<div style="font-weight:500">Medium — Clear labels &amp; stressed accents.</div>
-<div style="font-weight:600">SemiBold — Buttons, cards &amp; crisp subheadings.</div>
-<div style="font-weight:300;font-style:italic">Light Italic — soft cadence along the baseline.</div>
-<div style="font-weight:400;font-style:italic">Italic — single-storey a, exit strokes &amp; f.</div>
-<div style="font-weight:500;font-style:italic">Medium Italic — emphasis without heavy noise.</div>
-<div style="font-weight:600;font-style:italic">SemiBold Italic — poised callouts &amp; card titles.</div>
-</div>
-</div>
-<div class="night-card night-dark" style="font-family:NotoRedrawNight,sans-serif">
-<p class="night-label">Night grade · light ink on dark (-4 units, zero reflow)</p>
-<div class="night-samples">
-<div style="font-weight:300">Light — Reading calm evening prose in open air.</div>
-<div style="font-weight:400">Regular — Hamburgers, “quiet joy” &amp; 1849.</div>
-<div style="font-weight:500">Medium — Clear labels &amp; stressed accents.</div>
-<div style="font-weight:600">SemiBold — Buttons, cards &amp; crisp subheadings.</div>
-<div style="font-weight:300;font-style:italic">Light Italic — soft cadence along the baseline.</div>
-<div style="font-weight:400;font-style:italic">Italic — single-storey a, exit strokes &amp; f.</div>
-<div style="font-weight:500;font-style:italic">Medium Italic — emphasis without heavy noise.</div>
-<div style="font-weight:600;font-style:italic">SemiBold Italic — poised callouts &amp; card titles.</div>
-</div>
-</div>
-</div>
-</section>
+  <details class="fold">
+    <summary><span>Five weights &amp; italics</span><small>10 styles</small></summary>
+    <div class="fold-body">
+      <div class="family">
+        <div><span>Light 300</span><p style="font-weight:300">A quiet library at first light.</p></div>
+        <div><span>Regular 400</span><p style="font-weight:400">A quiet library at first light.</p></div>
+        <div><span>Medium 500</span><p style="font-weight:500">A quiet library at first light.</p></div>
+        <div><span>SemiBold 600</span><p style="font-weight:600">A quiet library at first light.</p></div>
+        <div><span>Bold 700</span><p style="font-weight:700">A quiet library at first light.</p></div>
+        <div><span>Light Italic</span><p style="font-weight:300;font-style:italic">A quiet library at first light.</p></div>
+        <div><span>Italic</span><p style="font-weight:400;font-style:italic">A quiet library at first light.</p></div>
+        <div><span>Medium Italic</span><p style="font-weight:500;font-style:italic">A quiet library at first light.</p></div>
+        <div><span>SemiBold Italic</span><p style="font-weight:600;font-style:italic">A quiet library at first light.</p></div>
+        <div><span>Bold Italic</span><p style="font-weight:700;font-style:italic">A quiet library at first light.</p></div>
+      </div>
+    </div>
+  </details>
 
-<section aria-labelledby="editor-title">
-<div class="editor"><div><div class="eyebrow">Try it</div><h3 id="editor-title" style="font:500 22px/1.3 NotoRedraw,sans-serif;margin:6px 0 10px">Read it in your own words</h3><p>Your passage appears in both cards above at the same size.</p><button id="reset" type="button">Reset passage</button></div><div><label for="passage" class="eyebrow">Comparison text</label><textarea id="passage" spellcheck="false"></textarea><div id="status" class="status" aria-live="polite"></div></div></div>
-</section>
+  <details class="fold">
+    <summary><span>True italics &amp; Night grade</span><small>-4u zero reflow</small></summary>
+    <div class="fold-body">
+      <div class="italics">
+        <p class="scene">The lantern had gone out an hour ago. <em>Don’t move,</em> Kaien told himself, <em>not yet — he is still listening.</em></p>
+        <div class="pair">
+          <div><span>Faux slant</span><p class="faux">afinum</p></div>
+          <div><span>True italic</span><p class="true-italic">afinum</p></div>
+        </div>
+      </div>
+      <div class="night-grid">
+        <div class="night-card night-day" style="font-family:NotoRedraw,sans-serif">
+          <p class="night-label">Day grade</p>
+          <div class="night-samples">
+            <div style="font-weight:300">Light — Reading calm evening prose.</div>
+            <div style="font-weight:400">Regular — Hamburgers &amp; 1849.</div>
+            <div style="font-weight:500">Medium — Clear labels &amp; accents.</div>
+            <div style="font-weight:600">SemiBold — Buttons &amp; subheadings.</div>
+          </div>
+        </div>
+        <div class="night-card night-dark" style="font-family:NotoRedrawNight,sans-serif">
+          <p class="night-label">Night grade (-4u)</p>
+          <div class="night-samples">
+            <div style="font-weight:300">Light — Reading calm evening prose.</div>
+            <div style="font-weight:400">Regular — Hamburgers &amp; 1849.</div>
+            <div style="font-weight:500">Medium — Clear labels &amp; accents.</div>
+            <div style="font-weight:600">SemiBold — Buttons &amp; subheadings.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
 
-<section aria-labelledby="set-title">
-<div class="eyebrow">Character set</div><h3 id="set-title">Everything Redraw 02 can write</h3>
-<p class="glyphs-all"><span>Capitals</span>ABCDEFGHIJKLMNOPQRSTUVWXYZ<span>Lowercase</span>abcdefghijklmnopqrstuvwxyz<span>Figures &amp; fractions</span>0123456789 ¹ ² ³ ¼ ½ ¾<span>Punctuation and symbols</span>. , : ; ! ? ¡ ¿ … · • - – — ' " ‘ ’ “ ” ‚ „ ‹ › « » ( ) [ ] { } / \ | ¦ _ &amp; @ # % * + − × ÷ ± ¬ = &lt; &gt; ^ ~ ° ª º µ © ® § ¶ $ € £ ¥ ¢ ¤ ` ´ ¨ ¯ ¸<span>Accented and special letters</span>À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï Ð Ñ Ò Ó Ô Õ Ö Ø Ù Ú Û Ü Ý Þ ß à á â ã ä å æ ç è é ê ë ì í î ï ð ñ ò ó ô õ ö ø ù ú û ü ý þ ÿ Ā ā Ă ă Ą ą Ć ć Ĉ ĉ Ċ ċ Č č Ď ď Đ đ Ē ē Ĕ ĕ Ė ė Ę ę Ě ě Ĝ ĝ Ğ ğ Ġ ġ Ģ ģ Ĥ ĥ Ħ ħ Ĩ ĩ Ī ī Ĭ ĭ Į į İ ı Ĳ ĳ Ĵ ĵ Ķ ķ ĸ Ĺ ĺ Ļ ļ Ľ ľ Ŀ ŀ Ł ł Ń ń Ņ ņ Ň ň ŉ Ŋ ŋ Ō ō Ŏ ŏ Ő ő Œ œ Ŕ ŕ Ŗ ŗ Ř ř Ś ś Ŝ ŝ Ş ş Š š Ţ ţ Ť ť Ŧ ŧ Ũ ũ Ū ū Ŭ ŭ Ů ů Ű ű Ų ų Ŵ ŵ Ŷ ŷ Ÿ Ź ź Ż ż Ž ž ſ Ș ș Ț ț Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ<span>Combining marks</span>◌ ◌̀ ◌́ ◌̂ ◌̃ ◌̄ ◌̆ ◌̇ ◌̈ ◌̉ ◌̊ ◌̋ ◌̌ ◌̒ ◌̛ ◌̣ ◌̦ ◌̧ ◌̨ ◌̱</p>
-</section>
-
-<footer><p id="study-scope">Redraw 02, its true italics, its zero-reflow Night optical grade, and its CFF screen autohinting are the promoted current SEIHouse Noto Latin release. Original Balanced (Study B) and Refinement 01 remain preserved unchanged for comparison. Latin only so far; the wider scripts planned for SEIHouse Noto and native-speaker review of the accented letters remain ahead.</p><nav aria-label="Study resources"><a href="../warmth/index.html">Previous comparison</a><a href="../warmth/warmth-01.html">First three studies</a><a href="README.md">Design notes</a><a href="proofs/redraw-glyphs.svg">Every glyph</a><a href="proofs/redraw-glyphs-italic.svg">Every italic glyph</a><a href="proofs/redraw-hinting-small.png">13–15 px screen check</a><a href="../warmth/reference/OFL.txt">Reference license</a></nav></footer>
+  <details class="fold">
+    <summary><span>Character set &amp; reference</span><small>363 glyphs</small></summary>
+    <div class="fold-body">
+      <div class="reference"><div class="text">A familiar warmth. a e g n o r</div><p class="sub">Google Noto Sans 400 yardstick.</p></div>
+      <p class="glyphs-all"><span>Capitals</span>ABCDEFGHIJKLMNOPQRSTUVWXYZ<span>Lowercase</span>abcdefghijklmnopqrstuvwxyz<span>Figures &amp; fractions</span>0123456789 ¹ ² ³ ¼ ½ ¾<span>Punctuation and symbols</span>. , : ; ! ? ¡ ¿ … · • - – — ' " ‘ ’ “ ” ‚ „ ‹ › « » ( ) [ ] { } / \ | ¦ _ &amp; @ # % * + − × ÷ ± ¬ = &lt; &gt; ^ ~ ° ª º µ © ® § ¶ $ € £ ¥ ¢ ¤ ` ´ ¨ ¯ ¸<span>Accented and special letters</span>À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï Ð Ñ Ò Ó Ô Õ Ö Ø Ù Ú Û Ü Ý Þ ß à á â ã ä å æ ç è é ê ë ì í î ï ð ñ ò ó ô õ ö ø ù ú û ü ý þ ÿ Ā ā Ă ă Ą ą Ć ć Ĉ ĉ Ċ ċ Č č Ď ď Đ đ Ē ē Ĕ ĕ Ė ė Ę ę Ě ě Ĝ ĝ Ğ ğ Ġ ġ Ģ ģ Ĥ ĥ Ħ ħ Ĩ ĩ Ī ī Ĭ ĭ Į į İ ı Ĳ ĳ Ĵ ĵ Ķ ķ ĸ Ĺ ĺ Ļ ļ Ľ ľ Ŀ ŀ Ł ł Ń ń Ņ ņ Ň ň ŉ Ŋ ŋ Ō ō Ŏ ŏ Ő ő Œ œ Ŕ ŕ Ŗ ŗ Ř ř Ś ś Ŝ ŝ Ş ş Š š Ţ ţ Ť ť Ŧ ŧ Ũ ũ Ū ū Ŭ ŭ Ů ů Ű ű Ų ų Ŵ ŵ Ŷ ŷ Ÿ Ź ź Ż ż Ž ž ſ Ș ș Ț ț Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ<span>Combining marks</span>◌ ◌̀ ◌́ ◌̂ ◌̃ ◌̄ ◌̆ ◌̇ ◌̈ ◌̉ ◌̊ ◌̋ ◌̌ ◌̒ ◌̛ ◌̣ ◌̦ ◌̧ ◌̨ ◌̱</p>
+      <nav class="res-links" aria-label="Study resources">
+        <a href="../warmth/index.html">Previous comparison</a>
+        <a href="../warmth/warmth-01.html">Warmth studies</a>
+        <a href="README.md">Design notes</a>
+        <a href="proofs/redraw-glyphs.svg">Glyphs SVG</a>
+        <a href="proofs/redraw-glyphs-italic.svg">Italics SVG</a>
+        <a href="proofs/redraw-hinting-small.png">13–15 px check</a>
+        <a href="../warmth/reference/OFL.txt">OFL license</a>
+      </nav>
+    </div>
+  </details>
+</div>
 </main>
+<footer data-slot="app-shell-footer"></footer>
+</div>
 <script>
 const initial='The morning light settled gently over the quiet library. She opened the book and found a world that felt strangely familiar. “Good evening,” it began — and every Wave, Tower and Yard in it was waiting.';
 const supported=new Set(/*CHARSET*/" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſȘșȚțȷ̧̨̛̣̦̱̀́̂̃̄̆̇̈̉̊̋̌̒ẀẁẂẃẄẅỲỳ–—‘’‚“”„•…‹›€−◌"/*END*/+"\n\r");
 const legacy=new Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?-–—'’‘“”\"()/&+=·éáíóúöüñè\n\r");
 const passage=document.querySelector('#passage');
 let fontsLoaded=false,fontsFailed=false;
-function update(){const text=passage.value;document.querySelectorAll('.prose').forEach(el=>el.textContent=text);const chars=[...new Set([...text])];const missing=chars.filter(c=>!supported.has(c));const old=chars.filter(c=>supported.has(c)&&!legacy.has(c));const status=document.querySelector('#status');status.classList.toggle('warning',!!missing.length||fontsFailed);status.textContent=fontsFailed?'The study fonts could not load. Please reopen the comparison.':!fontsLoaded?'Loading study fonts…':missing.length?'Outside Redraw 02’s character set (shown with a fallback): '+missing.join(' '):old.length?'Redraw 02 covers this passage. Refinement 01 has no drawing for: '+old.join(' '):'Both drawings cover every character in this passage.';}
-document.querySelector('#count').textContent=(supported.size-3)+' characters';
+if(document.documentElement.dataset.theme==='day')document.body.classList.remove('dark');
+function update(){const text=passage.value;document.querySelectorAll('.prose').forEach(el=>el.textContent=text);const chars=[...new Set([...text])];const missing=chars.filter(c=>!supported.has(c));const old=chars.filter(c=>supported.has(c)&&!legacy.has(c));const status=document.querySelector('#status');status.classList.toggle('warning',!!missing.length||fontsFailed);status.textContent=fontsFailed?'Study fonts could not load.':!fontsLoaded?'Loading…':missing.length?'Fallback: '+missing.join(' '):old.length?'Redraw 02 covers all; Ref 01 misses: '+old.join(' '):'All characters covered.';}
+document.querySelector('#count').textContent=(supported.size-3)+' glyphs';
 passage.value=initial;passage.addEventListener('input',update);update();
 document.querySelector('#reset').addEventListener('click',()=>{passage.value=initial;update()});
 document.querySelector('#view').addEventListener('change',event=>{document.querySelector('.grid').dataset.view=event.target.value});
 document.querySelector('#size').addEventListener('input',event=>{document.documentElement.style.setProperty('--size',event.target.value+'px');document.querySelector('#sizeValue').value=event.target.value+' px'});
 document.querySelectorAll('.weights button').forEach(button=>button.addEventListener('click',()=>{document.documentElement.style.setProperty('--weight',button.dataset.weight);document.querySelectorAll('.weights button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)))}));
 document.querySelector('#italic').addEventListener('click',event=>{const on=document.body.classList.toggle('italic');event.target.setAttribute('aria-pressed',String(on))});
-document.querySelector('#theme').addEventListener('click',event=>{const dark=document.body.classList.toggle('dark');event.target.setAttribute('aria-pressed',String(dark));event.target.textContent=dark?'View on light':'View on dark'});
-document.querySelector('#zoom').addEventListener('click',event=>{const zoom=document.body.classList.toggle('zoom');event.target.setAttribute('aria-pressed',String(zoom));event.target.textContent=zoom?'Reading samples':'Letter details'});
+document.querySelector('#zoom').addEventListener('click',event=>{const zoom=document.body.classList.toggle('zoom');event.target.setAttribute('aria-pressed',String(zoom));event.target.textContent=zoom?'Reading':'Details'});
 window.fontsReady=Promise.all(['300','400','500','600','700'].flatMap(weight=>[document.fonts.load(weight+' 20px NotoRedraw'),document.fonts.load('italic '+weight+' 20px NotoRedraw')]).concat(['300','400','500','600'].flatMap(weight=>[document.fonts.load(weight+' 20px NotoRedrawNight'),document.fonts.load('italic '+weight+' 20px NotoRedrawNight')])).concat(document.fonts.load('20px NotoRedrawUpright')).concat(document.fonts.load('20px BalancedRefined'))).then(()=>document.fonts.ready).then(()=>{fontsLoaded=true;update()}).catch(()=>{fontsFailed=true;update()});
 </script>
 </body>

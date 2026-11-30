@@ -31,38 +31,38 @@ export const tiers = ["common", "rare", "epic", "legendary"] as const satisfies 
 export const fontFaces = [
   {
     id: "display-edge",
-    label: "Display Edge",
+    label: "Edge",
     note: "Sharp faceted display",
     stack: '"SEIHouse Display Edge", "SEIHouse Sans", sans-serif',
   },
   {
     id: "display-soft",
-    label: "Display Soft",
+    label: "Soft",
     note: "Warm rounded display",
     stack: '"SEIHouse Display Soft", "SEIHouse Sans", sans-serif',
   },
   {
     id: "display-ink",
-    label: "Display Ink",
+    label: "Ink",
     note: "High-contrast notched ink",
     stack: '"SEIHouse Display Ink", "SEIHouse Sans", sans-serif',
   },
   {
     id: "display-wide",
-    label: "Display Wide",
+    label: "Wide",
     note: "Extended banner display",
     stack: '"SEIHouse Display Wide", "SEIHouse Sans", sans-serif',
   },
   {
     id: "sans",
-    label: "SEIHouse Sans 0.42",
+    label: "Sans 0.43",
     note: "Reader & UI humanist sans",
     stack: '"SEIHouse Sans", sans-serif',
   },
   {
     id: "noto",
-    label: "SEIHouse Noto",
-    note: "Redraw 02 reading candidate",
+    label: "Noto",
+    note: "Redraw 02 reading face",
     stack: '"SEIHouse Noto Redraw 02", "SEIHouse Sans", sans-serif',
   },
 ] as const;

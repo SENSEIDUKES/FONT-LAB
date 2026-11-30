@@ -1,0 +1,48 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@seihouse/ui/styles.css";
+
+/* Scan shell components only so standalone pages stay lean and preflight-free */
+@source "./fontlab-shell.tsx";
+@source "./shell-mount.tsx";
+
+@import "./skin.css";
+
+/* Scoped minimal button/link reset strictly inside the @seihouse/ui header & dock chrome
+   so standalone pages keep their own document typography untouched. */
+@layer base {
+  [data-slot="app-shell-header"],
+  [data-slot="app-shell-footer"] {
+    font-family: var(--sh-font-sans);
+    line-height: 1.4;
+    box-sizing: border-box;
+  }
+
+  [data-slot="app-shell-header"] *,
+  [data-slot="app-shell-footer"] * {
+    box-sizing: border-box;
+  }
+
+  [data-slot="app-shell-header"] button,
+  [data-slot="app-shell-footer"] button {
+    font: inherit;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    background-color: transparent;
+  }
+
+  [data-slot="app-shell-header"] a,
+  [data-slot="app-shell-footer"] a {
+    text-decoration: none;
+  }
+}
+
+/* Placeholder chrome height before React hydration so zero CLS occurs */
+[data-fontlab-shell] > [data-slot="app-shell-header"]:empty {
+  min-block-size: calc(3.25rem + var(--sh-safe-top));
+}
+
+[data-fontlab-shell] > [data-slot="app-shell-footer"]:empty {
+  min-block-size: calc(4.75rem + var(--sh-safe-bottom));
+}

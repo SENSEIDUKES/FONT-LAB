@@ -65,40 +65,10 @@
   --lab-readout-ink: #1d2720;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: var(--lab-bg);
-  color: var(--lab-ink);
-  font-family: "SEIHouse Sans", system-ui, -apple-system, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-.sr-only {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .lab-shell {
-  min-block-size: 100dvh;
-  max-inline-size: 86rem;
+  max-inline-size: 76rem;
   margin-inline: auto;
-  padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem) 1.5rem;
 }
 
 /* Studio Topbar */
@@ -264,21 +234,43 @@ body {
   color: var(--lab-muted);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .lab-font-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block-end: 0.5rem;
+}
+
+.lab-font-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .lab-font-pill {
-  min-block-size: 2.25rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 0.45rem;
+  flex: 0 0 auto;
+  min-block-size: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
   border: 1px solid var(--lab-line);
   background: var(--lab-panel-elevated);
   color: var(--lab-ink);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
 }
 

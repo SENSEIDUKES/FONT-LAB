@@ -1,59 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site/shell-ui.css">
+<script>
+  try {
+    if (localStorage.getItem('seihouse.home.theme') === 'day') {
+      document.documentElement.dataset.theme = 'day';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#f5f4ec';
+    }
+  } catch {}
+</script>
+<script type="module" src="../../../site/shell-mount.js"></script>
 <title>SEIHouse Noto — Balanced refinement</title>
 <style>
 @font-face{font-family:BalancedRefined;src:url('fonts/SEIHouseNotoBalanced-Regular.woff2') format('woff2');font-display:block}
 @font-face{font-family:StudyB;src:url('fonts/SEIHouseNotoStudyB-Regular.woff2') format('woff2');font-display:block}
 @font-face{font-family:NotoReference;src:url('reference/NotoSans-Reference.ttf') format('truetype');font-weight:100 900;font-display:block}
-:root{color-scheme:light;--paper:#f4f0e8;--card:#fffcf6;--ink:#273b35;--muted:#65736a;--line:#d9dcd0;--accent:#85632c;--soft:#e8eddf;--size:20px}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,sans-serif}
-body.dark{color-scheme:dark;--paper:#172620;--card:#20352c;--ink:#f1eddd;--muted:#b3c0b2;--line:#405347;--accent:#e3c17d;--soft:#30483b}
-main{max-width:1240px;margin:auto;padding:24px 32px 32px}a{color:inherit;text-underline-offset:4px}.home-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}header{padding-bottom:26px;border-bottom:1px solid var(--line)}
-h1{font:48px/1.15 BalancedRefined,sans-serif;margin:12px 0}header p{font-size:16px;max-width:65ch;margin:8px 0;color:var(--muted)}.chosen{display:inline-block;border:1px solid var(--accent);border-radius:20px;padding:5px 12px;margin-top:8px;color:var(--accent);font-size:12px}
-.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:22px 0}.field{display:flex;align-items:center;gap:10px}.range output{width:42px;color:var(--accent);font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--accent);width:140px;min-height:44px}
-button,select{font:inherit;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:9px 13px}button{cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:27px;min-width:0}.card.refined{border-color:var(--accent)}h2{font:600 19px/1.4 system-ui,sans-serif;margin:5px 0 0}.sub{color:var(--muted);font-size:13px;min-height:40px;margin:12px 0 24px}
-.refined{--face:BalancedRefined}.baseline{--face:StudyB}.drawing{font-family:var(--face),sans-serif;font-weight:400;font-synthesis:none}.hero{font-size:52px;line-height:1.2;margin:0 0 20px;min-height:125px}.details{font-size:52px;line-height:1.4;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;overflow-wrap:anywhere}
-.prose{font-size:var(--size);line-height:1.65;margin:24px 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:200px}.metadata{font-size:14px;border-top:1px solid var(--line);padding-top:17px;color:var(--muted)}.numerals{font-size:22px;margin-top:8px}
-.detail-proof{display:none}.detail-proof .label{font:12px system-ui,sans-serif;color:var(--muted);margin:24px 0 4px}.detail-proof .glyphs{font-size:64px;line-height:1.4;overflow-wrap:anywhere}.detail-proof .pairs{font-size:42px;line-height:1.5;overflow-wrap:anywhere}
-.zoom .detail-proof{display:block}.zoom .reading{display:none}.zoom .sub{margin-bottom:6px}.grid[data-view=refined] .baseline,.grid[data-view=original] .refined{display:none}.grid:not([data-view=compare]){grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
-.changes{padding:22px 0;border-bottom:1px solid var(--line);color:var(--muted)}.changes strong{color:var(--ink)}.changes p{margin:5px 0;max-width:85ch}.editor{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:26px 0}.editor h3{margin:0 0 8px;font-size:16px}.editor p{color:var(--muted);margin:0 0 12px}textarea{width:100%;min-height:130px;resize:vertical;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;font:16px/1.5 system-ui}.status{color:var(--muted);font-size:12px;margin-top:7px}.status.warning{color:var(--accent)}
-.reference{padding:18px 22px;background:var(--soft);border-radius:12px;margin:0 0 26px}.reference summary{cursor:pointer;min-height:44px;align-content:center}.reference .text{font:400 38px/1.4 NotoReference,sans-serif;margin:10px 0}.reference p{color:var(--muted);font-size:12px}.alphabet{font:24px/1.75 BalancedRefined,sans-serif;overflow-wrap:anywhere}
-footer{padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}footer p{max-width:85ch}footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}footer a{display:inline-flex;align-items:center;min-height:44px}
-@media(max-width:780px){main{padding:18px 18px 26px}.grid{grid-template-columns:1fr}.card{padding:23px}h1{font-size:39px}.hero{font-size:46px;min-height:0}.details{font-size:47px}.prose{min-height:0}.sub{min-height:0}.editor{grid-template-columns:1fr;gap:16px}.toolbar{gap:12px}.field:first-child{width:100%}.field:first-child select{flex:1}.detail-proof .glyphs{font-size:58px}}
+:root{--paper:var(--sh-page-background,#172620);--card:var(--sh-surface,#20352c);--ink:var(--sh-text-primary,#f1eddd);--muted:var(--sh-text-muted,#b3c0b2);--line:var(--sh-border,#405347);--accent:var(--fl-noto,#e3c17d);--soft:var(--sh-surface-elevated,#30483b);--size:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+.study-wrap{max-width:1120px;margin:auto;padding:12px 14px 24px;display:grid;gap:12px}
+.study-wrap a{color:inherit;text-underline-offset:4px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.toolbar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.field{display:flex;align-items:center;gap:8px;font-size:13px}
+.range output{width:40px;color:var(--accent);font-variant-numeric:tabular-nums;font-size:12px}
+.study-wrap input[type=range]{accent-color:var(--accent);width:120px;min-height:36px}
+.study-wrap button,.study-wrap select{font:inherit;font-size:13px;min-height:36px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:6px 10px}
+.study-wrap button{cursor:pointer}
+.study-wrap button[aria-pressed=true]{background:var(--accent);color:#1d1609;border-color:var(--accent);font-weight:600}
+.study-wrap :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.card.refined{border-color:var(--accent)}
+.study-wrap h2{font:600 17px/1.3 system-ui,sans-serif;margin:4px 0 0}
+.sub{color:var(--muted);font-size:12.5px;margin:4px 0 12px}
+.refined{--face:BalancedRefined}.baseline{--face:StudyB}
+.drawing{font-family:var(--face),sans-serif;font-weight:400;font-synthesis:none}
+.hero{font-size:clamp(32px,7vw,46px);line-height:1.15;margin:0 0 12px}
+.details{font-size:clamp(30px,7vw,44px);line-height:1.3;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;overflow-wrap:anywhere}
+.prose{font-size:var(--size);line-height:1.6;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.metadata{font-size:13px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted)}
+.numerals{font-size:20px;margin-top:6px}
+.detail-proof{display:none}
+.detail-proof .label{font:11px system-ui,sans-serif;color:var(--muted);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.08em}
+.detail-proof .glyphs{font-size:clamp(38px,9vw,54px);line-height:1.25;overflow-wrap:anywhere}
+.detail-proof .pairs{font-size:clamp(26px,6vw,38px);line-height:1.35;overflow-wrap:anywhere}
+.zoom .detail-proof{display:block}.zoom .reading{display:none}
+.grid[data-view=refined] .baseline,.grid[data-view=original] .refined{display:none}
+.grid:not([data-view=compare]){grid-template-columns:minmax(0,1fr);max-width:720px;margin-inline:auto;width:100%}
+details.fold{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}
+details.fold>summary{cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13.5px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";color:var(--muted);font-size:17px}
+details.fold[open]>summary::after{content:"–"}
+.fold-body{padding-bottom:14px}
+.study-wrap textarea{width:100%;min-height:90px;resize:vertical;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:15px/1.5 system-ui}
+.status{color:var(--muted);font-size:12px;margin-top:6px}.status.warning{color:var(--accent)}
+.reference .text{font:400 32px/1.35 NotoReference,sans-serif;margin:8px 0}
+.alphabet{font:20px/1.65 BalancedRefined,sans-serif;overflow-wrap:anywhere;margin:6px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);padding-top:4px}
+@media(max-width:780px){.study-wrap{padding:10px 12px 20px}.grid{grid-template-columns:1fr}.card{padding:14px}}
 </style>
 </head>
 <body>
-<main>
-<a class="home-link" href="../../../index.html">← Back to Font Lab</a>
-<header><div class="eyebrow">SEIHouse Noto · refinement 01</div><h1>Balanced, refined.</h1><p>The warmth you chose, with smoother curves and a steadier rhythm. Compare the next drawing with the original Balanced.</p><span class="chosen">Chosen foundation: Balanced</span></header>
+<div data-slot="app-shell" data-fontlab-shell data-base="../../../" data-active="lab" data-context="Noto Balanced" data-back-href="../redraw/index.html" data-theme-mode="body-dark" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
+<div class="study-wrap">
 <div class="toolbar">
 <label class="field" for="view">View <select id="view"><option value="refined">Refinement 01</option><option value="original">Original Balanced</option><option value="compare" selected>Compare both</option></select></label>
-<label class="field range" for="size">Reading size <input id="size" type="range" min="15" max="28" value="20"><output id="sizeValue" for="size">20 px</output></label>
-<button id="theme" type="button" aria-pressed="false">View on dark</button><button id="zoom" type="button" aria-pressed="false">Letter details</button>
+<label class="field range" for="size">Size <input id="size" type="range" min="15" max="28" value="19"><output id="sizeValue" for="size">19 px</output></label>
+<button id="zoom" type="button" aria-pressed="false">Letter details</button>
 </div>
 <div class="grid" data-view="compare">
 <section class="card refined" aria-labelledby="refined-title">
-<div class="eyebrow">The next pass</div><h2 id="refined-title">Balanced · Refinement 01</h2><p class="sub">Smoother bowls, clearer openings, more even spacing.<br>The same moderate softness.</p>
+<div class="eyebrow">Refinement 01</div><h2 id="refined-title">Balanced · Refined</h2><p class="sub">Smoother bowls, clearer openings, steadier spacing.</p>
 <div class="reading"><div class="drawing hero">A familiar<br>warmth.</div><p class="drawing details">a e g n o r</p><p class="drawing prose"></p><div class="drawing metadata">Chapter 128 · 12 min read</div><div class="drawing numerals">0123456789</div></div>
-<div class="detail-proof drawing"><p class="label">Curves and openings</p><div class="glyphs">a e g s</div><p class="label">Shoulders and rhythm</p><div class="glyphs">n m h r</div><p class="label">Letters and numbers</p><div class="glyphs">I l 1 O 0</div><p class="label">Spacing in words</p><div class="pairs">To AV Wa<br>minimum river</div></div>
+<div class="detail-proof drawing"><p class="label">Curves</p><div class="glyphs">a e g s</div><p class="label">Shoulders</p><div class="glyphs">n m h r</div><p class="label">Disambiguation</p><div class="glyphs">I l 1 O 0</div><p class="label">Pairs</p><div class="pairs">To AV Wa<br>minimum river</div></div>
 </section>
 <section class="card baseline" aria-labelledby="baseline-title">
-<div class="eyebrow">Chosen foundation · unchanged</div><h2 id="baseline-title">Original Balanced</h2><p class="sub">The B sample you selected.<br>Kept here as a fixed point of comparison.</p>
+<div class="eyebrow">Baseline</div><h2 id="baseline-title">Original Balanced</h2><p class="sub">Selected B study kept as comparison point.</p>
 <div class="reading"><div class="drawing hero">A familiar<br>warmth.</div><p class="drawing details">a e g n o r</p><p class="drawing prose"></p><div class="drawing metadata">Chapter 128 · 12 min read</div><div class="drawing numerals">0123456789</div></div>
-<div class="detail-proof drawing"><p class="label">Curves and openings</p><div class="glyphs">a e g s</div><p class="label">Shoulders and rhythm</p><div class="glyphs">n m h r</div><p class="label">Letters and numbers</p><div class="glyphs">I l 1 O 0</div><p class="label">Spacing in words</p><div class="pairs">To AV Wa<br>minimum river</div></div>
+<div class="detail-proof drawing"><p class="label">Curves</p><div class="glyphs">a e g s</div><p class="label">Shoulders</p><div class="glyphs">n m h r</div><p class="label">Disambiguation</p><div class="glyphs">I l 1 O 0</div><p class="label">Pairs</p><div class="pairs">To AV Wa<br>minimum river</div></div>
 </section>
 </div>
-<section class="changes" aria-label="What changed"><p><strong>What changed:</strong> redrawn curves in a, c, e, g and s; coordinated shoulders in n, m, h and r; and more consistent space around letters. The e, f and t crossbars are slightly lighter.</p><p><strong>What stays:</strong> Balanced’s moderate softness, full curves, and original SEIHouse construction.</p></section>
-<section class="editor"><div><h3>Read it in your own words</h3><p>Your passage appears in both versions. Switch views to compare at the same size.</p><button id="reset" type="button">Reset passage</button></div><div><label for="passage" class="eyebrow">Comparison text</label><textarea id="passage" spellcheck="false"></textarea><div id="status" class="status" aria-live="polite"></div></div></section>
-<details class="reference"><summary>Google Noto Sans reference</summary><div class="text">A familiar warmth. a e g n o r</div><p>Unchanged reference at weight 400. The SEIHouse drawings are original.</p></details>
+<details class="fold">
+<summary>Edit comparison text</summary>
+<div class="fold-body">
+<textarea id="passage" spellcheck="false" aria-label="Comparison text"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><div id="status" class="status" aria-live="polite"></div><button id="reset" type="button">Reset</button></div>
+</div>
+</details>
+<details class="fold reference">
+<summary>Google Noto Sans reference &amp; alphabet</summary>
+<div class="fold-body">
+<div class="text">A familiar warmth. a e g n o r</div>
 <p class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>é á í ó ú ö ü ñ è &amp; 0123456789</p>
-<footer><p id="study-scope">Refinement 01 is a limited Latin prototype. Balanced is the approved design direction; this refinement remains a drawing for review. Broader script coverage is still to come.</p><nav aria-label="Study resources"><a href="warmth-01.html">First three studies</a><a href="README.md">Design notes</a><a href="reference/OFL.txt">Reference license</a></nav></footer>
+</div>
+</details>
+<div class="foot">
+<a href="../redraw/index.html">← Redraw 02</a>
+<a href="warmth-01.html">First three studies</a>
+<a href="README.md">Notes</a>
+<a href="reference/OFL.txt">Reference OFL</a>
+</div>
+</div>
 </main>
+<footer data-slot="app-shell-footer"></footer>
+</div>
 <script>
 const initial='The morning light settled gently over the quiet library. She opened the book and found a world that felt strangely familiar.';
 const supported=new Set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?-–—'’‘“”\"()/&+=·éáíóúöüñè\n\r");
@@ -64,7 +123,6 @@ passage.value=initial;passage.addEventListener('input',update);update();
 document.querySelector('#reset').addEventListener('click',()=>{passage.value=initial;update()});
 document.querySelector('#view').addEventListener('change',event=>{document.querySelector('.grid').dataset.view=event.target.value});
 document.querySelector('#size').addEventListener('input',event=>{document.documentElement.style.setProperty('--size',event.target.value+'px');document.querySelector('#sizeValue').value=event.target.value+' px'});
-document.querySelector('#theme').addEventListener('click',event=>{const dark=document.body.classList.toggle('dark');event.target.setAttribute('aria-pressed',String(dark));event.target.textContent=dark?'View on light':'View on dark'});
 document.querySelector('#zoom').addEventListener('click',event=>{const zoom=document.body.classList.toggle('zoom');event.target.setAttribute('aria-pressed',String(zoom));event.target.textContent=zoom?'Reading samples':'Letter details'});
 window.fontsReady=Promise.all(['BalancedRefined','StudyB','NotoReference'].map(name=>document.fonts.load('20px '+name))).then(()=>document.fonts.ready).then(()=>{fontsLoaded=true;update()}).catch(()=>{fontsFailed=true;update()});
 </script>

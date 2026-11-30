@@ -26,7 +26,7 @@ import {
 
 const sections = [
   { id: "playground", label: "Playground" },
-  { id: "gallery", label: "Elements & ranks" },
+  { id: "gallery", label: "Elements" },
   { id: "moments", label: "Moments" },
   { id: "signatures", label: "Signatures" },
   { id: "context", label: "In context" },
@@ -56,13 +56,6 @@ let requestKey = 0;
 type GridElement = (typeof engineElements)[number]["element"];
 
 export function App() {
-  const [pageTheme, setPageTheme] = useState<"night" | "day">(() => {
-    try {
-      return localStorage.getItem("seihouse-theme") === "day" ? "day" : "night";
-    } catch {
-      return "night";
-    }
-  });
   const [fontId, setFontId] = useState<FontFaceId>("display-edge");
   const [section, setSection] = useState<Section>("playground");
   const [count, setCount] = useState(0);
@@ -80,15 +73,6 @@ export function App() {
 
   const update = (patch: Partial<Settings>) => setSettings((value) => ({ ...value, ...patch }));
   const read = () => setCount((value) => value + 1);
-
-  useEffect(() => {
-    document.documentElement.dataset.pageTheme = pageTheme;
-    try {
-      localStorage.setItem("seihouse-theme", pageTheme);
-    } catch {
-      /* ignore storage errors */
-    }
-  }, [pageTheme]);
 
   useEffect(() => {
     const follow = () => {
@@ -132,142 +116,98 @@ export function App() {
       className="lab-shell"
       style={{ "--lab-title-font": activeFont.stack } as CSSProperties}
     >
-      <header className="lab-topbar">
-        <div className="lab-topbar-left">
-          <a href="../../index.html" className="lab-brand" aria-label="SEIHouse Font Lab Home">
-            <span className="lab-brand-mark" aria-hidden="true">
-              S.
-            </span>
-            <span className="lab-brand-text">
-              <strong>SEIHOUSE</strong>
-              <span>FONT LAB</span>
-            </span>
-          </a>
-          <a href="../../index.html#title-engine" className="lab-back-link">
-            ← Back to Font Lab
-          </a>
-        </div>
-        <nav className="lab-topbar-nav" aria-label="Title Engine workspaces">
-          <a href="../lab/index.html">Display &amp; Living Lab ↗</a>
-          <a href="../../site/display/index.html">Cuts Gallery ↗</a>
-          <a href="../../packages/elemental-title/README.md">Package Guide ↗</a>
+      <h1 className="sr-only">Elemental Title Lab</h1>
+
+      {/* Compact horizontal typeface strip + tabs */}
+      <div
+        className="lab-font-pills"
+        role="group"
+        aria-label="SEIHouse typeface voice"
+      >
+        {fontFaces.map((face) => (
           <button
+            key={face.id}
             type="button"
-            className="lab-theme-toggle"
-            onClick={() => setPageTheme((t) => (t === "night" ? "day" : "night"))}
+            className="lab-font-pill"
+            aria-pressed={fontId === face.id}
+            data-font-choice={face.id}
+            onClick={() => setFontId(face.id)}
           >
-            {pageTheme === "night" ? "Day mode" : "Night mode"}
+            {face.label}
           </button>
-        </nav>
-      </header>
+        ))}
+      </div>
 
-      <main className="lab-main">
-        <section className="lab-hero">
-          <div className="lab-hero-copy">
-            <p className="lab-eyebrow">
-              02 / THE TITLE ENGINE · <code>@seihouse/elemental-title</code> 0.1.0
-            </p>
-            <h1 className="lab-h1">Elemental Title Lab</h1>
-            <p className="lab-lead">
-              Name lettering with an element. Rank sets the color, the familiar sets the element,
-              and bond tier sets the strength. Every element draws behind the letters so the name
-              stays sharp in front.
-            </p>
-          </div>
-
-          <div className="lab-font-bar" role="group" aria-label="SEIHouse typeface voice">
-            <div className="lab-font-bar-head">
-              <span className="lab-font-bar-label">SEIHouse typeface</span>
-              <span className="lab-font-bar-note">{activeFont.note}</span>
-            </div>
-            <div className="lab-font-pills">
-              {fontFaces.map((face) => (
-                <button
-                  key={face.id}
-                  type="button"
-                  aria-pressed={fontId === face.id}
-                  onClick={() => setFontId(face.id)}
-                  className="lab-font-pill"
-                  data-font-choice={face.id}
-                >
-                  {face.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="lab-tabs-wrap">
-          <div
-            role="tablist"
-            aria-label="Elemental Title sections"
-            className="lab-tablist"
-            onKeyDown={onTabKeyDown}
-          >
-            {sections.map(({ id, label }) => {
-              const selected = section === id;
-              return (
-                <button
-                  key={id}
-                  ref={(node) => {
-                    tabRefs.current[id] = node;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`tab-${id}`}
-                  data-section={id}
-                  aria-selected={selected}
-                  tabIndex={selected ? 0 : -1}
-                  className="lab-tab"
-                  onClick={() => openSection(id)}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          {sections.map(({ id }) => {
-            const active = section === id;
+      <div className="lab-tabs-wrap">
+        <div
+          role="tablist"
+          aria-label="Elemental Title sections"
+          className="lab-tablist"
+          onKeyDown={onTabKeyDown}
+        >
+          {sections.map(({ id, label }) => {
+            const selected = section === id;
             return (
-              <div
+              <button
                 key={id}
-                role="tabpanel"
-                id={`panel-${id}`}
-                aria-labelledby={`tab-${id}`}
-                hidden={!active}
+                ref={(node) => {
+                  tabRefs.current[id] = node;
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${id}`}
+                data-section={id}
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                className="lab-tab"
+                onClick={() => openSection(id)}
               >
-                {active ? (
-                  <div className="lab-tabpanel-inner">
-                    {id === "playground" && (
-                      <Playground
-                        settings={settings}
-                        update={update}
-                        count={count}
-                        onRead={read}
-                        fontId={fontId}
-                        onFontChange={setFontId}
-                      />
-                    )}
-                    {id === "gallery" && <Gallery />}
-                    {id === "moments" && <ChoreographyLab />}
-                    {id === "signatures" && <QuillSignatureLab />}
-                    {id === "context" && (
-                      <div className="lab-stack-lg">
-                        <QuillInContext />
-                        <Crowd />
-                      </div>
-                    )}
-                    {id === "edge-cases" && (
-                      <EdgeCases settings={settings} count={count} onRead={read} />
-                    )}
-                  </div>
-                ) : null}
-              </div>
+                {label}
+              </button>
             );
           })}
         </div>
-      </main>
+
+        {sections.map(({ id }) => {
+          const active = section === id;
+          return (
+            <div
+              key={id}
+              role="tabpanel"
+              id={`panel-${id}`}
+              aria-labelledby={`tab-${id}`}
+              hidden={!active}
+            >
+              {active ? (
+                <div className="lab-tabpanel-inner">
+                  {id === "playground" && (
+                    <Playground
+                      settings={settings}
+                      update={update}
+                      count={count}
+                      onRead={read}
+                      fontId={fontId}
+                      onFontChange={setFontId}
+                    />
+                  )}
+                  {id === "gallery" && <Gallery />}
+                  {id === "moments" && <ChoreographyLab />}
+                  {id === "signatures" && <QuillSignatureLab />}
+                  {id === "context" && (
+                    <div className="lab-stack-lg">
+                      <QuillInContext />
+                      <Crowd />
+                    </div>
+                  )}
+                  {id === "edge-cases" && (
+                    <EdgeCases settings={settings} count={count} onRead={read} />
+                  )}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

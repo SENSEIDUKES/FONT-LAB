@@ -2,21 +2,31 @@
 <html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f1311" />
     <title>App Stress Test · SEIHouse Font Lab</title>
-    <meta name="description" content="SEA and SEN app screens set with the four SEIHouse type roles: Title Engine, Elemental Title, SEIHouse Noto and SEIHouse Sans, plus a slot for the future serif." />
+    <meta name="description" content="SEA and SEN app screens set with the four SEIHouse type roles." />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../fonts-sans.css" />
     <link rel="stylesheet" href="../../display/fonts.css" />
+    <link rel="stylesheet" href="../seihouse-ui.css" />
     <link rel="stylesheet" href="./app.css" />
     <script>
       try {
         var saved = JSON.parse(localStorage.getItem("seihouse-app-stress") || "{}");
-        if (saved.theme === "day") document.documentElement.dataset.theme = "day";
+        var homeTheme = localStorage.getItem("seihouse.home.theme");
+        var isDay = saved.theme === "day" || (!saved.theme && homeTheme === "day");
+        if (isDay) {
+          document.documentElement.dataset.theme = "day";
+          document.querySelector('meta[name="color-scheme"]').content = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#f5f4ec";
+        }
       } catch (e) {}
     </script>
   </head>
   <body>
+    <a class="fl-skip" href="#main">Skip to content</a>
     <div id="app-stress-root"></div>
     <script type="module" src="./app.js"></script>
   </body>

@@ -1,28 +1,13 @@
 # Font Lab website
 
-The repository has a workshop homepage at [`index.html`](../index.html) organized into two
-clear studio sections—**01 / Regular & Reading Fonts** and **02 / The Title Engine**—plus a
-dedicated **Version History & Side-by-Side Compare** page at [`site/versions/index.html`](../site/versions/index.html).
+All public Font Lab pages share a viewport-locked (`100dvh`, `overflow: hidden`) app shell built with real `@seihouse/ui` primitives (`SEIAppShell`, `SEIAppHeader`, `SEIBottomNavigation variant="dock"`, `SEISegmentedControl`, `SEICard`, `SEIBadge`, `SEIButton`, `SEIFilterChip`, `SEISelect`, `SEISlider`, `SEIDisclosure`, and `attachOverlayScrollbar`) so only the middle `<main>` region scrolls and content never sits behind the header or floating bottom dock.
 
-- **Section 01 — Regular & Reading Fonts:** Showcases the current **SEIHouse Sans 0.42**
-  release with a live interactive specimen (weight, real italic, size, Night-mode optical
-  grade status, and a Quick Compare dropdown for older milestones), workspace cards for the
-  Reader Lab, 3-chapter reading test, Literata/Rubik benchmark, and version archive, plus a
-  companion card for **SEIHouse Noto (`Balanced · Redraw 02`, current Latin release)** linking directly to
-  `noto/studies/redraw/index.html`.
-- **Section 02 — The Title Engine:** Showcases **SEIHouse Display 0.1**, **Living Titles 0.1.3**,
-  and **Elemental Title 0.1.0** with interactive cut tabs (**Soft, Edge, Ink, Wide**), a live
-  title tester, workspace cards for the Display Lab, Elemental Title Lab (`display/elemental/index.html`),
-  finished cut gallery, and NovelExpanded living-title cover mock, plus direct `.otf` starter downloads.
-- **App stress test (`site/app-stress/index.html`):** SEA and SEN app screens set with the
-  four type roles together (Title Engine, Elemental Title, SEIHouse Noto, SEIHouse Sans, plus a
-  labelled stand-in for the future serif), with a SEIHouse Noto close-up sheet. Rebuild with
-  `node site/build_app_stress.mjs` after `npm ci` in `display/`.
-- **Version History & Compare (`site/versions/index.html`):** Tracks and compares every
-  preserved release across **SEIHouse Sans** (`0.6` through `0.42`, 17 versions),
-  **Title Engine / Display** (7 milestones across Soft, Edge, Ink, and Wide), and
-  **SEIHouse Noto** (Studies A, B, C, `Balanced · Refinement 01`, and `Redraw 02`). Fonts are loaded on
-  demand via `FontFace` so visitors only download the two versions they are actively comparing.
+- **Homepage (`index.html`):** Mobile-first three-section workspace (**Fonts** → Normal / Title / Special, **Lab**, and **Download** → Current / Legacy) built from `site/src/home-app.tsx` and SSR-prerendered into `index.html`.
+- **Version History & Compare (`site/versions/index.html`):** Compares preserved releases across **SEIHouse Sans** (`0.6` through `0.43`), **Display**, and **SEIHouse Noto** with on-demand `FontFace` loading.
+- **App stress test (`site/app-stress/index.html`) & Elemental Title Lab (`display/elemental/index.html`):** Built on the same `FontLabShell` (`site/src/fontlab-shell.tsx`).
+- **Standalone & generated Labs/Specimens (`lab/`, `display/`, `site/display/`, `noto/studies/`, `docs/proofs/display-step6/`):** Mount the same `@seihouse/ui` `SEIAppHeader`, `SEIBottomNavigation`, and overlay scrollbar via `site/shell-ui.css` and `site/shell-mount.js`.
+
+To rebuild the checked-in `@seihouse/ui` CSS, JS bundles, and SSR-prerendered HTML after editing `site/src/`, `site/app-stress/src/`, or `display/elemental/src/`, run `node site/build_site_ui.mjs` (requires the sibling `SENSEIDUKES/UI` package built via `pnpm build:package` and `npm ci --prefix display`). `node site/build_app_stress.mjs` and `node display/build_elemental_lab.mjs` delegate to the same script. Production Vercel deploys stay static and zero-dependency via `node build_site.mjs`.
 
 ## Deploy to Vercel
 

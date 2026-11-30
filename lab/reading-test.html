@@ -1,10 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
 <title>SEIReader · Three Chapters</title>
+<link rel="stylesheet" href="../site/shell-ui.css">
+<script>
+  try {
+    if (localStorage.getItem('seihouse.home.theme') === 'day') {
+      document.documentElement.dataset.theme = 'day';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#f5f4ec';
+    }
+  } catch {}
+</script>
+<script type="module" src="../site/shell-mount.js"></script>
 <style>
 @font-face{font-family:SEIReader;src:url('../fonts/SEIReader-Light.woff2') format('woff2');font-style:normal;font-weight:300;font-display:swap}
 @font-face{font-family:SEIReader;src:url('../fonts/SEIReader-LightItalic.woff2') format('woff2');font-style:italic;font-weight:300;font-display:swap}
@@ -22,91 +35,93 @@
 @font-face{font-family:"SEIReader Night";src:url('../fonts/SEIReader-ItalicNight.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"SEIReader Night";src:url('../fonts/SEIReader-MediumNight.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
 @font-face{font-family:"SEIReader Night";src:url('../fonts/SEIReader-MediumItalicNight.woff2') format('woff2');font-style:italic;font-weight:500;font-display:swap}
-:root{color-scheme:dark;--bg:#111419;--paper:#191d24;--ink:#e6e8e9;--muted:#a7afb6;--border:#3a4148;--accent:#a5c4cf;--control:#252c34;--focus:#b7dfe9;--seireader-regular-family:"SEIReader Night",SEIReader;--seireader-grade:-4;font-synthesis:none}
-:root[data-theme="day"]{color-scheme:light;--bg:#e8e5dd;--paper:#faf8f2;--ink:#242931;--muted:#4f5963;--border:#bfc3c4;--accent:#28546a;--control:#f1f2ee;--focus:#245b76;--seireader-regular-family:SEIReader;--seireader-grade:0}
+:root{--bg:var(--sh-page-background,#111419);--paper:var(--sh-surface,#191d24);--ink:var(--sh-text-primary,#e6e8e9);--muted:var(--sh-text-muted,#a7afb6);--border:var(--sh-border,#3a4148);--accent:var(--fl-sans,#75c3a8);--control:var(--sh-surface-elevated,#252c34);--focus:var(--sh-focus-ring,#b7dfe9);--seireader-regular-family:"SEIReader Night",SEIReader;--seireader-grade:-4;font-synthesis:none}
+:root[data-theme="day"]{--seireader-regular-family:SEIReader;--seireader-grade:0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-button,select,textarea{font:inherit}
-button,select,textarea{color:var(--ink);background:var(--control);border:1px solid var(--border);border-radius:.45rem}
-button{cursor:pointer;padding:.55rem .8rem}
-button:hover{border-color:var(--accent)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.toolbar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--border);padding:.7rem max(1rem,env(safe-area-inset-right)) .7rem max(1rem,env(safe-area-inset-left))}
-.toolbar-inner{max-width:72rem;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
-.brand{font-weight:650;letter-spacing:.03em;margin-right:auto}
-.toolbar label{display:flex;align-items:center;gap:.45rem;font-size:.875rem}
-.toolbar select{padding:.5rem;min-width:9rem}
-.toolbar button{min-width:5rem}
-.shell{max-width:72rem;margin:auto;padding:clamp(1.2rem,4vw,3rem) 1rem 5rem}
-.intro,.chapter,.summary{background:var(--paper);border:1px solid var(--border);border-radius:1rem;margin:0 auto 2rem;max-width:78ch;padding:clamp(1.25rem,5vw,3.2rem)}
-.intro h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15;margin:0 0 .7rem}
-.intro p,.intro li{line-height:1.6;color:var(--muted)}
-.intro a,.chapter-nav a{color:var(--accent)}
-.chapter-nav{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.2rem}
-.diagnostic{margin-top:1.5rem;padding:1rem;border:1px solid var(--border);border-radius:.6rem}
-.diagnostic h2{font:600 .9rem/1.3 system-ui,sans-serif;margin:0 0 .5rem}
-.diagnostic p{margin:.35rem 0;color:var(--ink);font-family:var(--reading-family,var(--seireader-regular-family,SEIReader)),serif;font-weight:var(--reading-weight,400);font-variant-emoji:text}
+.shell button,.shell select,.shell textarea{font:inherit;color:var(--ink);background:var(--control);border:1px solid var(--border);border-radius:.45rem}
+.shell button{cursor:pointer;padding:.45rem .8rem}
+.shell button:hover{border-color:var(--accent)}
+.shell :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.shell{max-width:48rem;margin:auto;padding:12px 12px 24px;display:grid;gap:12px}
+.bar{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.bar label{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.bar select{padding:.35rem .55rem;font-size:.84rem}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:6px}
+.chapter-nav a{color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:600;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--border);background:var(--control)}
+.chapter-nav a:hover{border-color:var(--accent)}
+details.diag-fold{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:0 14px}
+details.diag-fold>summary{cursor:pointer;list-style:none;min-height:40px;display:flex;align-items:center;justify-content:space-between;font-size:.84rem;font-weight:600}
+details.diag-fold>summary::-webkit-details-marker{display:none}
+details.diag-fold>summary::after{content:"+";color:var(--muted);font-size:1.1rem}
+details.diag-fold[open]>summary::after{content:"–"}
+.diag-body{padding-bottom:12px;display:grid;gap:10px}
+.chapter,.summary{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:clamp(1rem,4vw,2.4rem)}
+.diagnostic{padding:.85rem;border:1px solid var(--border);border-radius:.6rem}
+.diagnostic h2{font:600 .8rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 .45rem}
+.diagnostic p{margin:.3rem 0;color:var(--ink);font-family:var(--reading-family,var(--seireader-regular-family,SEIReader)),serif;font-weight:var(--reading-weight,400);font-variant-emoji:text}
 .diagnostic .small13{font-size:13px}.diagnostic .small15{font-size:15px}.diagnostic .small17{font-size:17px}.diagnostic .small20{font-size:20px}
 .diagnostic .s150{font-size:15px}.diagnostic .s172{font-size:17.2px}.diagnostic .s185{font-size:18.5px}.diagnostic .s200{font-size:20px}.diagnostic .s220{font-size:22px}
 .diagnostic .icons{overflow-wrap:anywhere}.diagnostic .light{font-family:SEIReader,serif;font-weight:300}.diagnostic .emoji-default{font-variant-emoji:normal}
-.chapter{scroll-margin-top:5rem}
-.chapter-head{text-align:center;margin-bottom:2.6rem}
-.chapter-head .eyebrow{font:600 .75rem/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.chapter-head h2{font-family:SEIReader,serif;font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.2;font-weight:600;margin:.65rem 0}
-.chapter-head .subtitle{font:italic 1rem/1.45 var(--seireader-regular-family,SEIReader),serif;color:var(--muted)}
-.prose{font-family:var(--reading-family,var(--seireader-regular-family,SEIReader)),serif;font-size:20px;line-height:1.4;font-weight:var(--reading-weight,400);font-synthesis:none;font-variant-emoji:text;max-width:60ch;margin:auto}
-.prose p{margin:0 0 1.08em}
+.chapter{scroll-margin-top:.75rem}
+.chapter-head{text-align:center;margin-bottom:1.6rem}
+.chapter-head .eyebrow{font:600 .72rem/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.chapter-head h2{font-family:SEIReader,serif;font-size:clamp(1.45rem,4.5vw,2rem);line-height:1.2;font-weight:600;margin:.45rem 0}
+.chapter-head .subtitle{font:italic .95rem/1.4 var(--seireader-regular-family,SEIReader),serif;color:var(--muted);margin:0}
+.prose{font-family:var(--reading-family,var(--seireader-regular-family,SEIReader)),serif;font-size:19px;line-height:1.45;font-weight:var(--reading-weight,400);font-synthesis:none;font-variant-emoji:text;max-width:60ch;margin:auto;overflow-wrap:break-word}
+.prose p{margin:0 0 1em}
 .prose p:last-child{margin-bottom:0}
-.prose .system{margin:1.25em 0;padding:.65em .8em;border-left:3px solid var(--accent);background:var(--control);font-size:.95em}
-.prose .scene{margin:1.5em 0;text-align:center;letter-spacing:.3em;color:var(--muted)}
-.feedback{max-width:60ch;margin:3rem auto 0;border-top:1px solid var(--border);padding-top:1.6rem;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem}
-.feedback h3{font-size:1.1rem;margin:0 0 .45rem}
-.feedback p{color:var(--muted);margin:.2rem 0 1.2rem;line-height:1.5}
-.field{display:grid;gap:.4rem;margin:0 0 1rem}
+.prose .system{margin:1.1em 0;padding:.6em .75em;border-left:3px solid var(--accent);background:var(--control);font-size:.94em}
+.prose .scene{margin:1.3em 0;text-align:center;letter-spacing:.3em;color:var(--muted)}
+.feedback{max-width:60ch;margin:2rem auto 0;border-top:1px solid var(--border);padding-top:1.2rem;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.88rem}
+.feedback h3{font-size:1rem;margin:0 0 .35rem}
+.feedback p{color:var(--muted);margin:.15rem 0 .9rem;line-height:1.45}
+.field{display:grid;gap:.35rem;margin:0 0 .85rem}
 .field label{font-weight:600}
-.field textarea{width:100%;min-height:5.5rem;resize:vertical;padding:.7rem;line-height:1.5}
-.field select{width:max-content;max-width:100%;padding:.55rem}
-.save-status{min-height:1.4em;color:var(--muted);font-size:.82rem}
-.summary h2{margin:0 0 .55rem}
-.summary p{color:var(--muted);line-height:1.55}
-.summary textarea{display:block;width:100%;min-height:14rem;margin:1rem 0;padding:.8rem;line-height:1.45;resize:vertical}
-.summary .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
-@media(max-width:600px){.toolbar-inner{gap:.5rem}.brand{width:100%}.toolbar label{flex:1}.toolbar select{min-width:0;max-width:100%}.chapter,.intro,.summary{border-radius:.6rem}.prose{overflow-wrap:break-word}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.field textarea{width:100%;min-height:4.5rem;resize:vertical;padding:.6rem;line-height:1.45}
+.field select{width:max-content;max-width:100%;padding:.45rem}
+.save-status{min-height:1.3em;color:var(--muted);font-size:.8rem}
+.summary h2{margin:0 0 .4rem;font-size:1.1rem}
+.summary p{color:var(--muted);line-height:1.5;margin:0}
+.summary textarea{display:block;width:100%;min-height:10rem;margin:.8rem 0;padding:.7rem;line-height:1.4;resize:vertical}
+.summary .actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-top:.75rem}
 </style>
 </head>
 <body>
-<header class="toolbar"><div class="toolbar-inner">
-  <a href="../index.html" style="color:var(--ink)">← Font Lab home</a>
-  <span class="brand">SEIReader · Reading Test</span>
-  <label for="weight">Weight <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select></label>
-  <button id="theme" type="button" aria-pressed="false">Day mode</button>
-</div></header>
-<main class="shell">
-<section class="intro" aria-labelledby="page-title">
-  <h1 id="page-title">Three chapters, one reading test</h1>
-  <p>Read naturally, then record where the letters slow you down. This page loads the full SEIReader WOFF2 files from <code>../fonts/</code>. The chapter text is set at 20px, 1.4 line height, and a measure of about 60 characters. Night is the initial theme. Your notes stay in this browser until you copy them.</p>
-  <nav class="chapter-nav" aria-label="Chapters"><a href="#chapter-1">I · The Bell Beneath the Rain</a><a href="#chapter-2">II · The Debt of a Name</a><a href="#chapter-3">III · The Door of Small Mercies</a></nav>
-  <div class="diagnostic" aria-label="Quick glyph check">
-    <h2>Quick glyph check · 13 / 15 / 17 / 20px</h2>
-    <p class="small13">13px · To AV P. “A · office flame · Hlbdfk · Áurea Iñés João</p>
-    <p class="small15">15px · To AV P. “A · office flame · Hlbdfk · Éloi Müller Søren</p>
-    <p class="small17">17px · To AV P. “A · office flame · Hlbdfk · Þóra façade</p>
-    <p class="small20">20px · <i>affinity and reflection</i> · ☯ ⚡ ▲ ♥ Ⓢ</p>
-    <p class="small17 light">Light comment · “A fine flame,” said Áurea. ☯ ⚡ ▲ ♥</p>
-    <p class="small17 icons emoji-default">Normal emoji setting · ☯ ⚡ ▲ ♥ Ⓢ · U+E000–E00F: &#xE000; &#xE001; &#xE002; &#xE003; &#xE004; &#xE005; &#xE006; &#xE007; &#xE008; &#xE009; &#xE00A; &#xE00B; &#xE00C; &#xE00D; &#xE00E; &#xE00F;</p>
-    <p class="small17 icons">Text emoji setting · ☯ ⚡ ▲ ♥ Ⓢ · U+E000–E00F: &#xE000; &#xE001; &#xE002; &#xE003; &#xE004; &#xE005; &#xE006; &#xE007; &#xE008; &#xE009; &#xE00A; &#xE00B; &#xE00C; &#xE00D; &#xE00E; &#xE00F;</p>
-  </div>
-  <div class="diagnostic" aria-label="App text size steps">
-    <h2>App size steps · 15 / 17.2 / 18.5 / 20 / 22px</h2>
-    <p class="s150">15px · The note asked for a minimum of three witnesses.</p>
-    <p class="s172">17.2px · The note asked for a minimum of three witnesses.</p>
-    <p class="s185">18.5px · The note asked for a minimum of three witnesses.</p>
-    <p class="s200">20px · The note asked for a minimum of three witnesses.</p>
-    <p class="s220">22px · The note asked for a minimum of three witnesses.</p>
+<div data-slot="app-shell" data-fontlab-shell data-base="../" data-active="lab" data-context="Reading Test" data-back-href="../index.html#lab" data-theme-mode="home" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
+<div class="shell">
+<section class="bar" aria-label="Reading test controls">
+  <div class="bar-row">
+    <nav class="chapter-nav" aria-label="Chapters"><a href="#chapter-1">Ch I</a><a href="#chapter-2">Ch II</a><a href="#chapter-3">Ch III</a><a href="#summary-section">Notes</a></nav>
+    <label for="weight">Weight <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select></label>
   </div>
 </section>
+<details class="diag-fold">
+  <summary>Glyph &amp; size step check (13–22px)</summary>
+  <div class="diag-body">
+    <div class="diagnostic" aria-label="Quick glyph check">
+      <h2>Quick glyph check · 13 / 15 / 17 / 20px</h2>
+      <p class="small13">13px · To AV P. “A · office flame · Hlbdfk · Áurea Iñés João</p>
+      <p class="small15">15px · To AV P. “A · office flame · Hlbdfk · Éloi Müller Søren</p>
+      <p class="small17">17px · To AV P. “A · office flame · Hlbdfk · Þóra façade</p>
+      <p class="small20">20px · <i>affinity and reflection</i> · ☯ ⚡ ▲ ♥ Ⓢ</p>
+      <p class="small17 light">Light comment · “A fine flame,” said Áurea. ☯ ⚡ ▲ ♥</p>
+      <p class="small17 icons emoji-default">Normal emoji setting · ☯ ⚡ ▲ ♥ Ⓢ · U+E000–E00F: &#xE000; &#xE001; &#xE002; &#xE003; &#xE004; &#xE005; &#xE006; &#xE007; &#xE008; &#xE009; &#xE00A; &#xE00B; &#xE00C; &#xE00D; &#xE00E; &#xE00F;</p>
+      <p class="small17 icons">Text emoji setting · ☯ ⚡ ▲ ♥ Ⓢ · U+E000–E00F: &#xE000; &#xE001; &#xE002; &#xE003; &#xE004; &#xE005; &#xE006; &#xE007; &#xE008; &#xE009; &#xE00A; &#xE00B; &#xE00C; &#xE00D; &#xE00E; &#xE00F;</p>
+    </div>
+    <div class="diagnostic" aria-label="App text size steps">
+      <h2>App size steps · 15 / 17.2 / 18.5 / 20 / 22px</h2>
+      <p class="s150">15px · The note asked for a minimum of three witnesses.</p>
+      <p class="s172">17.2px · The note asked for a minimum of three witnesses.</p>
+      <p class="s185">18.5px · The note asked for a minimum of three witnesses.</p>
+      <p class="s200">20px · The note asked for a minimum of three witnesses.</p>
+      <p class="s220">22px · The note asked for a minimum of three witnesses.</p>
+    </div>
+  </div>
+</details>
 <article class="chapter" id="chapter-1" aria-labelledby="chapter-1-title">
   <header class="chapter-head"><div class="eyebrow">Chapter One</div><h2 id="chapter-1-title">The Bell Beneath the Rain</h2><p class="subtitle">A debt can be counted. A promise cannot.</p></header>
   <div class="prose">
@@ -213,25 +228,21 @@ button:hover{border-color:var(--accent)}
     <div class="save-status" role="status" aria-live="polite"></div>
   </form>
 </article>
-<section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">Collect your notes</h2><p>Feedback is saved locally as you type. Copy All Feedback gathers all three chapters into one block for an issue, message, or test report. The text also appears below for manual copying.</p><div class="actions"><button id="copy-all" type="button">Copy All Feedback</button><span id="copy-status" role="status" aria-live="polite"></span></div><textarea id="all-feedback" readonly aria-label="All chapter feedback"></textarea></section>
+<section class="summary" id="summary-section" aria-labelledby="summary-title"><h2 id="summary-title">Collect your notes</h2><p>Notes save locally as you type. Copy all three chapters into one block below.</p><div class="actions"><button id="copy-all" type="button">Copy All Feedback</button><span id="copy-status" role="status" aria-live="polite"></span></div><textarea id="all-feedback" readonly aria-label="All chapter feedback"></textarea></section>
+</div>
 </main>
+<footer data-slot="app-shell-footer"></footer>
+</div>
 <script>
 (() => {
   const key = 'seireader-reading-test-v1';
   const chapterNames = ['The Bell Beneath the Rain', 'The Debt of a Name', 'The Door of Small Mercies'];
   const fields = ['tiring', 'snags', 'symbols', 'comfort'];
   const weight = document.getElementById('weight');
-  const theme = document.getElementById('theme');
   const status = document.getElementById('copy-status');
   const output = document.getElementById('all-feedback');
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { saved = {}; }
-  function applyTheme(value) {
-    const day = value === 'day';
-    document.documentElement.dataset.theme = day ? 'day' : 'night';
-    theme.textContent = day ? 'Night mode' : 'Day mode';
-    theme.setAttribute('aria-pressed', String(day));
-  }
   function persist() {
     try { localStorage.setItem(key, JSON.stringify(saved)); return true; }
     catch { document.querySelectorAll('.save-status').forEach(el => el.textContent = 'Local storage is unavailable; copy your notes before closing this page.'); return false; }
@@ -241,11 +252,11 @@ button:hover{border-color:var(--accent)}
     document.documentElement.style.setProperty('--reading-weight', weight.value);
     document.documentElement.style.setProperty('--reading-family', isNightGrade ? '"SEIReader Night", SEIReader' : 'SEIReader');
   }
-  applyTheme(saved.theme || 'night');
   if (['300','400','500','600','700'].includes(String(saved.weight))) weight.value = String(saved.weight);
   syncReadingFont();
   weight.addEventListener('change', () => { syncReadingFont(); saved.weight = weight.value; persist(); });
-  theme.addEventListener('click', () => { saved.theme = document.documentElement.dataset.theme === 'day' ? 'night' : 'day'; applyTheme(saved.theme); syncReadingFont(); persist(); });
+  window.addEventListener('fontlab:theme', syncReadingFont);
+  window.addEventListener('storage', syncReadingFont);
   document.querySelectorAll('form.feedback').forEach((form, index) => {
     const id = String(index + 1);
     const record = saved[id] || {};

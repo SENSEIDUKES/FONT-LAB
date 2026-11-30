@@ -34,126 +34,131 @@ def load_spacing(cut):
 spacing_exports = [load_spacing(cut) for cut in presets]
 
 HTML = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="night"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="__FAVICON__" type="image/svg+xml">
 <title>SEIHouse Display Lab</title>
+<link rel="stylesheet" href="__SHELL_CSS__">
+<script type="module" src="__SHELL_JS__"></script>
 <style>
-:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#0d0f13; --panel:#151922; --line:#262c38; --ink:#eef1f6; --mute:#8d95a6; --accent:#8fa2ff; }
-html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+:root{
+  --bg:var(--sh-page-background,#0d0f13); --panel:var(--sh-surface,#151922); --line:var(--sh-border,#262c38);
+  --ink:var(--sh-text-primary,#eef1f6); --mute:var(--sh-text-muted,#8d95a6); --accent:var(--fl-display,#d98a5b);
+}
 *{ box-sizing:border-box; }
 body{ margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
-.wrap{ display:grid; grid-template-columns:330px minmax(0,1fr); gap:18px; padding:18px; max-width:1500px; margin:0 auto; }
-@media (max-width:900px){ .wrap{ grid-template-columns:minmax(0,1fr); padding:12px; } }
-h1{ font-size:20px; margin:0 0 2px; } .sub{ color:var(--mute); font-size:13px; margin:0 0 14px; }
-aside{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px; min-width:0; align-self:start; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; }
-@media (max-width:900px){ aside{ position:static; max-height:none; overflow:visible; } }
-.sec{ border-bottom:1px solid var(--line); padding:10px 0; display:grid; gap:9px; }
-.sec:last-child{ border-bottom:0; }
-.sec h2{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:0; }
+#shape-proof{ position:fixed; top:0; left:0; z-index:9999; }
+.wrap{ display:grid; grid-template-columns:320px minmax(0,1fr); gap:14px; padding:14px 16px 24px; max-width:1460px; margin:0 auto; }
+@media (max-width:900px){ .wrap{ grid-template-columns:minmax(0,1fr); padding:10px 12px 20px; gap:10px; } }
+.wrap aside{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px; min-width:0; align-self:start; position:sticky; top:10px; max-height:calc(100dvh - 150px); overflow:auto; }
+@media (max-width:900px){ .wrap aside{ position:static; max-height:none; overflow:visible; padding:10px 12px; } }
+.sec{ border-bottom:1px solid var(--line); padding:8px 0; display:grid; gap:7px; }
+.sec:first-child{ padding-top:0; }
+.sec:last-child{ border-bottom:0; padding-bottom:0; }
+.sec h2{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0; }
 .row{ display:flex; flex-wrap:wrap; gap:6px; }
-.pill{ font:inherit; font-size:13px; padding:6px 11px; max-width:100%; overflow-wrap:anywhere; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
-.pill[aria-pressed="true"]{ background:var(--ink); color:#0d0f13; border-color:var(--ink); }
+.pill{ font:inherit; font-size:12.5px; padding:5px 10px; max-width:100%; overflow-wrap:anywhere; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+.pill[aria-pressed="true"]{ background:var(--ink); color:#0d0f13; border-color:var(--ink); font-weight:600; }
 .pill:disabled{opacity:.45;cursor:not-allowed}
-.pill.primary{ background:var(--accent); color:#0d0f13; border-color:var(--accent); font-weight:600; }
-.pill:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-label.ctl{ display:grid; gap:3px; min-width:0; font-size:13px; color:var(--mute); }
+.pill.primary{ background:var(--accent); color:#1a1009; border-color:var(--accent); font-weight:600; }
+.pill:focus-visible, .wrap input:focus-visible, .wrap textarea:focus-visible, .wrap select:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+label.ctl{ display:grid; gap:3px; min-width:0; font-size:12.5px; color:var(--mute); }
 label.ctl span{ display:flex; justify-content:space-between; } label.ctl output{ color:var(--ink); }
-input[type=range]{ width:100%; min-width:0; margin:0; accent-color:var(--accent); }
-input[type=text], textarea, select{ width:100%; min-width:0; font:inherit; background:#0d0f13; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:7px 9px; }
-textarea{ min-height:84px; resize:vertical; }
-.hint{ font-size:12px; color:var(--mute); }
-main{ display:grid; gap:16px; min-width:0; }
-.card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; min-width:0; }
-.card h2{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
-.covers{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
-@media (max-width:1100px){ .covers{ grid-template-columns:1fr; } }
+.wrap input[type=range]{ width:100%; min-width:0; margin:0; accent-color:var(--accent); }
+.wrap input[type=text], .wrap textarea, .wrap select{ width:100%; min-width:0; font:inherit; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 9px; }
+.wrap textarea{ min-height:76px; resize:vertical; }
+.hint{ font-size:12px; color:var(--mute); margin:0; }
+.lab-stage{ display:grid; gap:12px; min-width:0; }
+.card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 14px; min-width:0; }
+.card h2{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 8px; }
+.covers{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+@media (max-width:720px){ .covers{ grid-template-columns:1fr; } }
 .cover{ aspect-ratio:1/1; min-width:0; border-radius:12px; padding:7%; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; position:relative; }
 .cover > div{ min-width:0; max-width:100%; }
 .cover .mark{ align-self:flex-end; opacity:.9; }
 .run{ display:flex; flex-wrap:wrap; align-items:flex-start; min-width:0; max-width:100%; } .run svg{ display:block; overflow:visible; flex:none; max-width:100%; height:auto; }
-.tracks{ display:grid; gap:6px; }
+.tracks{ display:grid; gap:5px; }
 .tracks .tr{ display:grid; grid-template-columns:2.2em minmax(0,1fr); align-items:start; color:var(--ink); }
-.tracks .num{ color:var(--mute); font-size:14px; padding-top:6px; }
-.all{ display:grid; gap:12px; } .all .hint{ margin-bottom:2px; }
-.out{ font:12px/1.4 ui-monospace,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; background:#0d0f13; border:1px solid var(--line); border-radius:8px; padding:8px; max-height:160px; overflow:auto; }
+.tracks .num{ color:var(--mute); font-size:13px; padding-top:5px; }
+.all{ display:grid; gap:10px; } .all .hint{ margin-bottom:2px; }
+.out{ font:12px/1.4 ui-monospace,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px; max-height:140px; overflow:auto; }
 [hidden]{display:none!important}
-.living-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.living-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
 .living-controls>div,.living-axes{grid-column:1/-1;min-width:0}
-.living-controls input[type=number],.living-controls input[type=file]{width:100%;min-width:0;max-width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px}
-.living-controls input[type=color]{width:100%;height:36px;border:1px solid var(--line);background:transparent}
-.living-axes{display:flex;flex-wrap:wrap;gap:12px;border:1px solid var(--line);border-radius:8px}
-.living-stage{margin:16px 0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:repeating-conic-gradient(#252a34 0% 25%,#1b2029 0% 50%) 0/20px 20px}
-.living-stage svg{display:block;width:100%;height:auto;max-height:420px}
-.living-approval{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}
-.living-actions{margin:12px 0;align-items:center} #lt-progress{width:100%} #living-title a{color:var(--accent)}
-.kind{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.04em;text-transform:none;vertical-align:1px;border:1px solid}
+.living-controls input[type=number],.living-controls input[type=file]{width:100%;min-width:0;max-width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+.living-controls input[type=color]{width:100%;height:34px;border:1px solid var(--line);background:transparent}
+.living-axes{display:flex;flex-wrap:wrap;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.living-stage{margin:12px 0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:repeating-conic-gradient(#252a34 0% 25%,#1b2029 0% 50%) 0/20px 20px}
+.living-stage svg{display:block;width:100%;height:auto;max-height:380px}
+.living-approval{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;display:grid;gap:8px}
+.living-actions{margin:10px 0;align-items:center} #lt-progress{width:100%} #living-title a{color:var(--accent)}
+.kind{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;letter-spacing:.04em;text-transform:none;vertical-align:1px;border:1px solid}
 .kind-static{color:#8fe3b0;border-color:#2f6b4a} .kind-live{color:#f2c46d;border-color:#6b5427} .kind-motion{color:#c9a8ff;border-color:#4f3a7a}
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
 @media (max-width:1100px){ .kinds{grid-template-columns:1fr; } }
-.kinds li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;align-content:start}
+.kinds li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:3px;align-content:start}
 .kinds li .kind{margin-left:0;justify-self:start}
 .static-sample{overflow-wrap:anywhere;min-width:0}
-.lab-actions{margin:4px 0 10px} #job-status:empty{display:none} .downloads a{color:var(--accent)}
-.static-sample .chap{font-size:30px;line-height:1.15;margin:4px 0 12px}
-.static-sample .big{font-size:clamp(40px,7vw,84px);line-height:1.08}
-.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:6px}
-.top h1{order:-1;margin:0} .back{color:var(--mute);font-size:13px;text-decoration:none} .back:hover{color:var(--ink)}
-.ctls{display:grid;gap:9px}
+.lab-actions{margin:4px 0 8px} #job-status:empty{display:none} .downloads a{color:var(--accent)}
+.static-sample .chap{font-size:26px;line-height:1.15;margin:4px 0 10px}
+.static-sample .big{font-size:clamp(34px,7vw,72px);line-height:1.08}
+.ctls{display:grid;gap:8px}
 details.sec>summary,details.fold>summary,details.legend>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 details>summary::-webkit-details-marker{display:none}
-details.sec>summary{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;min-height:28px}
+details.sec>summary{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;min-height:26px}
 details.sec>summary small{text-transform:none;letter-spacing:0;font-weight:400;opacity:.8}
 details.sec>summary::after,details.fold>summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s}
 details[open].sec>summary::after,details[open].fold>summary::after{transform:rotate(-135deg)}
-details.sec{display:block} details.sec>:not(summary){margin-top:9px}
-details.fold>summary h2{margin:0} details.fold[open]>summary{margin-bottom:10px}
+details.sec{display:block} details.sec>:not(summary){margin-top:8px}
+details.fold>summary h2{margin:0} details.fold[open]>summary{margin-bottom:8px}
 details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px}
-.toolbar .title-field{flex:1 1 220px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px}
+.toolbar .title-field{flex:1 1 200px}
 .toolbar .legend{flex:1 1 100%}
 .toolbar .legend>summary .kind{margin-left:0}
-.toolbar .legend[open]>summary{margin-bottom:10px}
+.toolbar .legend[open]>summary{margin-bottom:8px}
 .quick{display:none}
 @media (max-width:900px){
-  .quick{display:block;position:sticky;top:0;z-index:3;margin:0 -14px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+  .quick{display:block;margin:-2px 0 6px;padding:6px 0;border-bottom:1px solid var(--line);overflow:hidden}
   .quick:not(.wrap) .run{flex-wrap:nowrap}
 }
 @media (prefers-reduced-motion:reduce){ details>summary::after{transition:none} }
 </style>
 <link rel="stylesheet" href="__DISPLAY_FONTS_CSS__"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="clips"></defs></svg>
+<div data-slot="app-shell" data-fontlab-shell data-base="__BASE__" data-active="lab" data-context="Display Lab" data-back-href="__BACK__" data-theme-mode="none" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
 <div class="wrap">
 <aside aria-label="Cut settings">
-  <div class="top"><a class="back" href="../../index.html">← Font Lab</a><h1>Display Lab</h1></div>
   <div class="quick" id="quick" aria-hidden="true"></div>
   <div class="sec"><h2>Cut</h2>
     <div class="row" id="presets" role="group" aria-label="Starting cuts"></div>
     <div class="row" id="saved" role="group" aria-label="Saved cuts"></div>
-    <div class="row"><button type="button" class="pill primary" id="save" disabled>Save cut</button><button type="button" class="pill" id="reset">Reset sliders</button></div>
+    <div class="row"><button type="button" class="pill primary" id="save" disabled>Save cut</button><button type="button" class="pill" id="reset">Reset</button></div>
     <div class="hint" id="savemsg" aria-live="polite">Loading drafts…</div>
     <p class="hint" id="draftwarning" hidden></p>
   </div>
-  <details class="sec" open><summary>Shape</summary>
+  <details class="sec" data-desktop-open><summary>Shape</summary>
     <div class="row" role="group" aria-label="Corners"><button type="button" class="pill" data-k="corners" data-v="soft">Soft corners</button><button type="button" class="pill" data-k="corners" data-v="cut">Cut corners</button></div>
     <div class="row" role="group" aria-label="Ends"><button type="button" class="pill" data-k="ends" data-v="round">Round ends</button><button type="button" class="pill" data-k="ends" data-v="flat">Flat ends</button></div>
     <div class="row" role="group" aria-label="Joins"><button type="button" class="pill" data-k="joins" data-v="round">Round joins</button><button type="button" class="pill" data-k="joins" data-v="sharp">Sharp joins</button></div>
-    <label><input type="checkbox" id="overshoot"> Overshoot (round letters dip slightly past the lines)</label>
+    <label><input type="checkbox" id="overshoot"> Overshoot</label>
     <div class="row" role="group" aria-label="Letter u"><button type="button" class="pill" data-k="uFoot" data-v="false">Plain u</button><button type="button" class="pill" data-k="uFoot" data-v="true">u with foot</button></div>
     <div id="ctl-shape" class="ctls"></div>
   </details>
-  <details class="sec" open><summary>Pen</summary><div id="ctl-pen" class="ctls"></div>
+  <details class="sec" data-desktop-open><summary>Pen</summary><div id="ctl-pen" class="ctls"></div>
     <div class="row" role="group" aria-label="Pen shape"><button type="button" class="pill" data-k="pen" data-v="oval">Oval pen</button><button type="button" class="pill" data-k="pen" data-v="nib">Flat nib</button></div>
     <p class="hint" id="pen-hint"></p>
     <div class="row" role="group" aria-label="Slanted letters"><button type="button" class="pill" data-k="italicForms" data-v="false">Tilted upright</button><button type="button" class="pill" data-k="italicForms" data-v="true">True italic</button></div>
-    <p class="hint">True italic redraws d f h i m n u with pen exit strokes. Pair it with some slant.</p>
   </details>
-  <details class="sec" open><summary>Spacing</summary><div id="ctl-space" class="ctls"></div>
+  <details class="sec" data-desktop-open><summary>Spacing</summary><div id="ctl-space" class="ctls"></div>
     <label><input type="checkbox" id="cpsp"> Capital spacing (cpsp)</label>
     <p class="hint" id="spacing-status" aria-live="polite"></p>
   </details>
-  <details class="sec"><summary>Letter designs <small>optional</small></summary><div id="ctl-alternates" class="ctls"></div>
-    <p class="hint">Swap single forms like a/g, R, K or W. Every preset uses plain W/w; crossed W is the optional ss04 design.</p></details>
+  <details class="sec"><summary>Letter designs <small>optional</small></summary><div id="ctl-alternates" class="ctls"></div></details>
   <details class="sec"><summary>Artist &amp; tracks</summary>
     <label class="ctl"><span>Artist</span><input type="text" id="t-artist" value="SENSEI" maxlength="40"></label>
     <label class="ctl"><span>Tracks (one per line)</span><textarea id="t-tracks">Pavilion
@@ -163,41 +168,46 @@ Oath (Interlude)
 Bloom</textarea></label>
   </details>
   <details class="sec"><summary>Name &amp; export</summary>
-    <label class="ctl"><span>Name of this cut</span><input type="text" id="cutname" maxlength="40" autocomplete="off"></label>
+    <label class="ctl"><span>Cut name</span><input type="text" id="cutname" maxlength="40" autocomplete="off"></label>
     <div class="row"><button type="button" class="pill" id="download">Download JSON</button><button type="button" class="pill" id="copy">Copy JSON</button></div>
-    <p class="hint">Saved drafts stay in this browser. Download or copy the JSON to build a font or move your cut.</p>
     <div class="out" id="out" tabindex="0"></div>
   </details>
 </aside>
-<main>
+<div class="lab-stage">
   <div class="card toolbar">
     <label class="ctl title-field"><span>Title</span><input type="text" id="t-title" value="The Last Lotus" maxlength="60"></label>
     <div class="row" role="group" aria-label="Cover colors" id="palettes"></div>
-    <details class="legend"><summary><span class="kind kind-static">Static font</span><span class="kind kind-live">Live drawing</span><span class="kind kind-motion">Animated</span> <span class="hint">What do these mean?</span></summary>
+    <details class="legend"><summary><span class="kind kind-static">Static</span><span class="kind kind-live">Live</span><span class="kind kind-motion">Motion</span></summary>
       <ul class="kinds">
-        <li><span class="kind kind-static">Static font</span><strong>The built font file</strong><span class="hint">Fixed WOFF2/OTF. This is what the Reader loads for chapter titles. It changes only when the cut is rebuilt.</span></li>
-        <li><span class="kind kind-live">Live drawing</span><strong>Your sliders, drawn now</strong><span class="hint">The engine draws your current settings. It becomes a font only after you download the JSON and build the cut.</span></li>
-        <li><span class="kind kind-motion">Animated</span><strong>Living Title</strong><span class="hint">A separate player that redraws the title every frame. It is not a font file. The Reader does not run it yet.</span></li>
+        <li><span class="kind kind-static">Static font</span><strong>Built WOFF2/OTF</strong><span class="hint">Fixed file loaded by apps. Updates on rebuild.</span></li>
+        <li><span class="kind kind-live">Live drawing</span><strong>Current sliders</strong><span class="hint">Drawn live from your settings before building.</span></li>
+        <li><span class="kind kind-motion">Animated</span><strong>Living Title</strong><span class="hint">Separate frame player, not a static font file.</span></li>
       </ul>
     </details>
   </div>
-  <section class="card"><h2>Album cover <span class="kind kind-live">Live drawing</span></h2><div class="covers"><div class="cover" id="cover1"></div><div class="cover" id="cover2"></div></div></section>
-  <section class="card" id="static-font" aria-labelledby="static-heading"><h2 id="static-heading">Built font file <span class="kind kind-static">Static font</span></h2>
+  <section class="card"><h2>Album cover <span class="kind kind-live">Live</span></h2><div class="covers"><div class="cover" id="cover1"></div><div class="cover" id="cover2"></div></div></section>
+  <section class="card" id="static-font" aria-labelledby="static-heading"><h2 id="static-heading">Built font file <span class="kind kind-static">Static</span></h2>
     <p class="hint" id="static-status" aria-live="polite"></p>
     <div class="row lab-actions" id="lab-actions" hidden>
-      <button type="button" class="pill primary" id="build-font">Build font from these sliders</button>
+      <button type="button" class="pill primary" id="build-font">Build font from sliders</button>
       <button type="button" class="pill" id="promote-cut" hidden></button>
     </div>
     <p class="hint" id="job-status" role="status" aria-live="polite"></p>
     <div class="static-sample" id="static-sample"></div>
   </section>
-  <section class="card"><h2>Track list <span class="kind kind-live">Live drawing</span></h2><div class="tracks" id="tracks"></div></section>
-  <section class="card"><h2>Poster line <span class="kind kind-live">Live drawing</span></h2><div id="poster"></div></section>
-  <section class="card"><h2>All cuts side by side <span class="kind kind-live">Live drawing</span></h2><div class="all" id="all"></div></section>
-  <details class="card fold" id="spec-card"><summary><h2>Every letter <span class="kind kind-live">Live drawing</span></h2></summary><div id="spec" style="display:grid;gap:8px"></div></details>
+  <details class="card fold" data-desktop-open><summary><h2>Track list <span class="kind kind-live">Live</span></h2></summary><div class="tracks" id="tracks"></div></details>
+  <details class="card fold" data-desktop-open><summary><h2>Poster line <span class="kind kind-live">Live</span></h2></summary><div id="poster"></div></details>
+  <details class="card fold"><summary><h2>All cuts side by side <span class="kind kind-live">Live</span></h2></summary><div class="all" id="all"></div></details>
+  <details class="card fold" id="spec-card"><summary><h2>Every letter <span class="kind kind-live">Live</span></h2></summary><div id="spec" style="display:grid;gap:8px"></div></details>
 __LIVING_PANEL__
-</main>
 </div>
+</div>
+</main>
+<footer data-slot="app-shell-footer"></footer>
+</div>
+<script>
+if(matchMedia('(min-width:901px)').matches){document.querySelectorAll('details[data-desktop-open]').forEach(d=>d.open=true);}
+</script>
 <script>
 __ENGINE__
 </script>
@@ -492,6 +502,10 @@ $('save').addEventListener('click', async () => {
 })();
 $('spec-card').addEventListener('toggle', renderSpec);
 $('reset').addEventListener('click', () => { const name = CUT.name; CUT = JSON.parse(ORIGIN); CUT.name = name; load(); setMsg('Sliders reset'); });
+document.querySelectorAll('details.card.fold').forEach(d => {
+  if(d.id === 'spec-card' || d.id === 'living-title') return;
+  d.addEventListener('toggle', () => { if(d.open) renderAll(); });
+});
 renderPalettes(); load();
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderAll); });
 </script>
@@ -506,10 +520,21 @@ if($('living-title').open) void LivingTitleUI.prepare();
 else $('living-title').addEventListener('toggle', () => { if($('living-title').open && !LivingTitleUI.inspect().prepared) void LivingTitleUI.prepare(); });
 </script></body></html>"""
 out = os.environ.get('LAB_OUT', os.path.join(HERE, 'lab', 'index.html'))
-media_url = os.path.relpath(os.path.join(HERE, 'lab', 'living-media.js'), os.path.dirname(os.path.abspath(out))).replace('\\', '/')
-license_url = os.path.relpath(os.path.join(HERE, 'lab', 'living-media-LICENSE.txt'), os.path.dirname(os.path.abspath(out))).replace('\\', '/')
-fonts_css = os.path.relpath(os.path.join(HERE, 'fonts.css'), os.path.dirname(os.path.abspath(out))).replace('\\', '/')
-html = (HTML.replace('__DISPLAY_FONTS_CSS__', fonts_css).replace('__ENGINE__', draft_helper + '\n' + engine + '\n' + stroke_geometry + '\n' + spacing_helper)
+out_dir = os.path.dirname(os.path.abspath(out))
+repo_root = os.path.dirname(HERE)
+rel = lambda *parts: os.path.relpath(os.path.join(repo_root, *parts), out_dir).replace('\\', '/')
+base_rel = os.path.relpath(repo_root, out_dir).replace('\\', '/')
+base_href = './' if base_rel == '.' else base_rel.rstrip('/') + '/'
+media_url = os.path.relpath(os.path.join(HERE, 'lab', 'living-media.js'), out_dir).replace('\\', '/')
+license_url = os.path.relpath(os.path.join(HERE, 'lab', 'living-media-LICENSE.txt'), out_dir).replace('\\', '/')
+fonts_css = os.path.relpath(os.path.join(HERE, 'fonts.css'), out_dir).replace('\\', '/')
+html = (HTML.replace('__DISPLAY_FONTS_CSS__', fonts_css)
+        .replace('__SHELL_CSS__', rel('site', 'shell-ui.css'))
+        .replace('__SHELL_JS__', rel('site', 'shell-mount.js'))
+        .replace('__FAVICON__', rel('site', 'favicon.svg'))
+        .replace('__BASE__', base_href)
+        .replace('__BACK__', base_href + 'index.html#lab')
+        .replace('__ENGINE__', draft_helper + '\n' + engine + '\n' + stroke_geometry + '\n' + spacing_helper)
         .replace('__PRESETS__', json.dumps(presets, ensure_ascii=False))
         .replace('__SPACING__', json.dumps(spacing_exports, ensure_ascii=False, separators=(',', ':')))
         .replace('__LIVING_PANEL__', open(os.path.join(HERE, 'living-panel.html'), encoding='utf-8').read().replace('living-media-LICENSE.txt', license_url))
@@ -518,6 +543,6 @@ html = (HTML.replace('__DISPLAY_FONTS_CSS__', fonts_css).replace('__ENGINE__', d
         .replace('__MEDIA_URL__', json.dumps(media_url))
         .replace('__LIVING_CORE__', open(os.path.join(HERE, 'living.js'), encoding='utf-8').read())
         .replace('__LIVING_UI__', open(os.path.join(HERE, 'living-ui.js'), encoding='utf-8').read()))
-os.makedirs(os.path.dirname(out), exist_ok=True)
+os.makedirs(out_dir, exist_ok=True)
 open(out, 'w', encoding='utf-8').write(html)
 print('display lab', len(html))

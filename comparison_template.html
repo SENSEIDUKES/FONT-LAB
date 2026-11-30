@@ -1,102 +1,164 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>SEIHouse Sans __VERSION__ · reference preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+<title>SEIHouse Sans __VERSION__ · 148-Language Compare</title>
+<link rel="stylesheet" href="../site/shell-ui.css">
+<script>
+  try {
+    if (localStorage.getItem('seihouse.home.theme') === 'day') {
+      document.documentElement.dataset.theme = 'day';
+      document.querySelector('meta[name="color-scheme"]').content = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#f5f4ec';
+    }
+  } catch {}
+</script>
+<script type="module" src="../site/shell-mount.js"></script>
 <style>
 __FONTS__
-:root{color-scheme:dark;--bg:#14131a;--panel:#1d1b24;--fg:#e8e3db;--muted:#b6afc4;--line:#494151;--accent:#b9a5ee}
-body.day{color-scheme:light;--bg:#faf7f0;--panel:#fffdf8;--fg:#29252b;--muted:#64596b;--line:#dbd3df;--accent:#67449d}
-*{box-sizing:border-box}body{margin:0;padding:32px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1660px;margin:auto}h1{font-size:30px;line-height:1.2;margin:0 0 12px}h2{font:600 18px/1.3 system-ui;margin:0 0 6px;color:var(--accent)}
-.intro{max-width:90ch;color:var(--muted)}.controls{display:flex;gap:14px 18px;flex-wrap:wrap;align-items:center;padding:20px 0;position:sticky;top:0;background:var(--bg);z-index:1}
-button,select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
-button{cursor:pointer}label{display:flex;align-items:center;gap:8px}input[type=checkbox]{accent-color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.grid.stacked{grid-template-columns:1fr;max-width:700px;margin:auto}.card{min-width:0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.card.candidate{border-color:var(--accent)}.caption{font-size:13px;color:var(--muted);margin:0 0 20px}
-.large{font-size:clamp(32px,2.9vw,48px);line-height:1.35;font-weight:var(--weight,400);border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
-.identity{font-size:.75em}.sample{font-size:20px;line-height:1.4;font-weight:var(--weight,400);font-synthesis:none;font-kerning:normal;letter-spacing:0;overflow-wrap:break-word}
-.paragraph-inspection{margin:1em 0}.paragraph-inspection summary{font:600 14px/1.4 system-ui,sans-serif;cursor:pointer}.paragraph-inspection .caption{font:14px/1.4 system-ui,sans-serif}
-.sample p{margin:0 0 1em}.sample p:last-child{margin:0}.words{padding-top:16px;border-top:1px solid var(--line)}
-.noliga{font-variant-ligatures:none}.proof{margin-top:32px}.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.proof-case{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.proof-case h3{font:600 14px/1.4 system-ui;margin:0 0 12px;color:var(--muted)}.proof-case p{margin:0 0 .6em}.proof-text{font-synthesis:none;font-kerning:normal;font-variant-ligatures:common-ligatures;letter-spacing:0;line-height:1.4;overflow-wrap:break-word}.proof-text .noliga{font-variant-ligatures:none}.proof-status{color:var(--muted)}
-.Candidate{font-family:var(--candidate-family,Candidate)}.proof-text.Candidate{font-family:Candidate}body:not(.day) .proof-text.Candidate:is([data-weight="300"],[data-weight="400"],[data-weight="500"]){font-family:CandidateNight,Candidate}.Baseline{font-family:Baseline}.Literata{font-family:Literata;font-optical-sizing:none;font-variation-settings:'opsz' 20}.Rubik{font-family:Rubik}
-.metrics{overflow:auto;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px}
-.metrics h2{margin-bottom:12px}footer{margin-top:24px;color:var(--muted);max-width:100ch}footer p{margin:.8em 0}a{color:var(--accent)}
-details{margin:20px 0}summary{cursor:pointer;color:var(--fg)}.study-notes{max-width:90ch}code{font-size:.92em}
-.tnum{font-variant-numeric:tabular-nums}.figure-label{display:block;font-family:system-ui,sans-serif;font-size:12px;font-style:normal;font-weight:400;color:var(--muted);margin-top:12px}
-@media(max-width:1250px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.large{font-size:44px}}
-@media(max-width:760px){body{padding:18px}.grid,.proof-grid{grid-template-columns:1fr}.large{font-size:40px}.controls{position:static}.card{padding:22px}}
+:root{--bg:var(--sh-page-background,#14131a);--panel:var(--sh-surface,#1d1b24);--fg:var(--sh-text-primary,#e8e3db);--muted:var(--sh-text-muted,#b6afc4);--line:var(--sh-border,#494151);--accent:var(--fl-sans,#75c3a8)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+.cmp-wrap{max-width:1520px;margin:auto;padding:12px 14px 24px;display:grid;gap:12px}
+.cmp-wrap h2{font:600 16px/1.3 system-ui;margin:0 0 4px;color:var(--accent)}
+.controls-bar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.controls-row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.controls-bar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.controls-bar select{font:inherit;font-size:13px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:100%}
+.controls-bar input[type=checkbox]{accent-color:var(--accent)}
+.cmp-wrap :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.more-ctl>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.more-ctl>summary::-webkit-details-marker{display:none}
+details.more-ctl>summary::after{content:"+";font-size:15px}
+details.more-ctl[open]>summary::after{content:"–"}
+.more-body{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid.stacked{grid-template-columns:1fr;max-width:700px;margin:auto;width:100%}
+.card{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card.candidate{border-color:var(--accent)}
+.caption{font-size:12px;color:var(--muted);margin:0 0 12px}
+.large{font-size:clamp(28px,2.8vw,42px);line-height:1.3;font-weight:var(--weight,400);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.identity{font-size:.75em}
+.sample{font-size:19px;line-height:1.4;font-weight:var(--weight,400);font-synthesis:none;font-kerning:normal;letter-spacing:0;overflow-wrap:break-word}
+.paragraph-inspection{margin:.85em 0}
+.paragraph-inspection summary{font:600 13px/1.4 system-ui,sans-serif;cursor:pointer;color:var(--muted)}
+.paragraph-inspection .caption{font:13px/1.4 system-ui,sans-serif}
+.sample p{margin:0 0 .85em}
+.sample p:last-child{margin:0}
+.words{padding-top:12px;border-top:1px solid var(--line)}
+.noliga{font-variant-ligatures:none}
+details.cmp-fold{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.cmp-fold>summary{cursor:pointer;list-style:none;min-height:42px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;color:var(--fg)}
+details.cmp-fold>summary::-webkit-details-marker{display:none}
+details.cmp-fold>summary::after{content:"+";color:var(--muted);font-size:17px}
+details.cmp-fold[open]>summary::after{content:"–"}
+.cmp-fold-body{padding-bottom:14px}
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.proof-case{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;min-width:0}
+.proof-case h3{font:600 13px/1.3 system-ui;margin:0 0 8px;color:var(--muted)}
+.proof-case p{margin:0 0 .5em}
+.proof-text{font-synthesis:none;font-kerning:normal;font-variant-ligatures:common-ligatures;letter-spacing:0;line-height:1.4;overflow-wrap:break-word}
+.proof-text .noliga{font-variant-ligatures:none}
+.proof-status{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.Candidate{font-family:var(--candidate-family,Candidate)}
+.proof-text.Candidate{font-family:Candidate}
+body:not(.day) .proof-text.Candidate:is([data-weight="300"],[data-weight="400"],[data-weight="500"]){font-family:CandidateNight,Candidate}
+.Baseline{font-family:Baseline}
+.Literata{font-family:Literata;font-optical-sizing:none;font-variation-settings:'opsz' 20}
+.Rubik{font-family:Rubik}
+.metrics-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+.cmp-wrap a{color:var(--accent)}
+.study-notes{max-width:80ch;font-size:13px;color:var(--muted)}
+.study-notes p{margin:.6em 0}
+code{font-size:.9em}
+.tnum{font-variant-numeric:tabular-nums}
+.figure-label{display:block;font-family:system-ui,sans-serif;font-size:11.5px;font-style:normal;font-weight:400;color:var(--muted);margin-top:10px}
+@media(max-width:1250px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cmp-wrap{padding:10px 12px 20px}.grid,.proof-grid{grid-template-columns:1fr}.card{padding:14px}}
 </style>
 </head>
 <body>
-<main>
-<a href="../index.html">← Font Lab home</a>
-<h1>Literata + Rubik + SEIHouse = SEIHouse Sans</h1>
-<p class="intro">Keep SEIHouse Sans's distinctive softness and character. Compare the current __VERSION__ family with preserved SEIReader __BASELINE__, Literata, and Rubik. Choose a supported language and inspect upright, italic, and composed/decomposed text. The established reading samples remain below.</p>
-<div class="controls" aria-label="Comparison reading settings">
-  <button id="theme" type="button" aria-pressed="false">Day</button>
-  <label for="size">Text size <select id="size"><option>13</option><option>15</option><option>17</option><option selected>20</option></select>px</label>
-  <label for="leading">Line height <select id="leading"><option selected>1.4</option><option>1.5</option><option>1.6</option></select></label>
-  <label for="weight">Weight <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select></label>
-  <label for="language">Language <select id="language">__LANGUAGE_OPTIONS__</select></label>
-  <label for="space">__VERSION__ word space <select id="space"><option value="0.205">0.205 em · original</option><option value="0.220" selected>0.220 em · candidate</option><option value="0.230">0.230 em · roomier</option></select></label>
-  <label><input id="matched" type="checkbox"> Match lowercase height</label>
-  <label><input id="stacked" type="checkbox"> Full reading width</label>
-  <label><input id="kerning" type="checkbox" checked> Optical pair spacing</label>
-</div>
+<div data-slot="app-shell" data-fontlab-shell data-base="../" data-active="lab" data-context="Compare" data-back-href="../index.html#lab" data-theme-mode="body-day" class="fl-app-shell">
+<header data-slot="app-shell-header"></header>
+<main data-slot="app-shell-main">
+<div class="cmp-wrap">
+<section class="controls-bar" aria-label="Comparison reading settings">
+  <div class="controls-row">
+    <label for="language">Language <select id="language">__LANGUAGE_OPTIONS__</select></label>
+    <label for="weight">Weight <select id="weight"><option value="300">Light</option><option value="400" selected>Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select></label>
+  </div>
+  <details class="more-ctl" data-desktop-open>
+    <summary>Size, spacing &amp; layout options</summary>
+    <div class="more-body">
+      <label for="size">Size <select id="size"><option>13</option><option>15</option><option>17</option><option selected>20</option></select>px</label>
+      <label for="leading">Leading <select id="leading"><option selected>1.4</option><option>1.5</option><option>1.6</option></select></label>
+      <label for="space">Word space <select id="space"><option value="0.205">0.205 em</option><option value="0.220" selected>0.220 em</option><option value="0.230">0.230 em</option></select></label>
+      <label><input id="matched" type="checkbox"> Match x-height</label>
+      <label><input id="stacked" type="checkbox"> Full width</label>
+      <label><input id="kerning" type="checkbox" checked> Kerning</label>
+    </div>
+  </details>
+</section>
 <div class="grid" id="comparison-grid">
   <article class="card candidate" aria-labelledby="candidate-title">
-    <h2 id="candidate-title">SEIHouse Sans __VERSION__</h2><p class="caption">Current family · Latin Extended-A, Cyrillic, Greek and Vietnamese</p>
+    <h2 id="candidate-title">SEIHouse Sans __VERSION__</h2><p class="caption">Current · Latin Ext-A, Cyrillic, Greek, Vietnamese</p>
     <div class="large Candidate">0123<br>‘ “ ! ?<br><span class="identity">r v w y · a e c s</span></div>
     <div class="sample Candidate" data-family="Candidate"></div>
   </article>
   <article class="card" aria-labelledby="baseline-title">
-    <h2 id="baseline-title">SEIReader __BASELINE__</h2><p class="caption">Preserved foundation · new encoded letters may use fallback here</p>
+    <h2 id="baseline-title">SEIReader __BASELINE__</h2><p class="caption">Preserved foundation · earlier coverage</p>
     <div class="large Baseline">0123<br>‘ “ ! ?<br><span class="identity">r v w y · a e c s</span></div>
     <div class="sample Baseline" data-family="Baseline"></div>
   </article>
   <article class="card" aria-labelledby="literata-title">
-    <h2 id="literata-title">Literata</h2><p class="caption">Reading reference · optical size 20</p>
+    <h2 id="literata-title">Literata</h2><p class="caption">Reading reference · opsz 20</p>
     <div class="large Literata">0123<br>‘ “ ! ?<br><span class="identity">r v w y · a e c s</span></div>
     <div class="sample Literata" data-family="Literata"></div>
   </article>
   <article class="card" aria-labelledby="rubik-title">
-    <h2 id="rubik-title">Rubik</h2><p class="caption">Shape reference · softly rounded corners</p>
+    <h2 id="rubik-title">Rubik</h2><p class="caption">Shape reference · soft corners</p>
     <div class="large Rubik">0123<br>‘ “ ! ?<br><span class="identity">r v w y · a e c s</span></div>
     <div class="sample Rubik" data-family="Rubik"></div>
   </article>
 </div>
-<section class="proof" aria-labelledby="proof-title">
-  <h2 id="proof-title">Small text · Light / Regular / Medium · 13 / 15 / 17px</h2>
-  <p>These fixed-size samples use the same Day/Night and optical pair-spacing toggles. They keep their labeled size and weight when the controls above change. Compare upright and real italic, open letters, accents, and joins on your own screen at normal zoom.</p>
-  <p id="proof-status" class="proof-status" role="status">Loading candidate and baseline fonts…</p>
-  <details><summary>Open the small-text comparison</summary><div id="proof-grid" class="proof-grid"></div></details>
-</section>
-<div class="metrics">
-  <h2>Measured proportions · Regular 400</h2>
-  <table><thead><tr><th scope="col">Font</th><th scope="col">x-height / em</th><th scope="col">Cap / em</th><th scope="col">x / cap</th><th scope="col">Built-in word space / em</th></tr></thead><tbody id="metric-rows"></tbody></table>
+<details class="cmp-fold">
+  <summary>Small text · Light / Regular / Medium · 13 / 15 / 17px</summary>
+  <div class="cmp-fold-body">
+    <p id="proof-status" class="proof-status" role="status">Loading candidate and baseline fonts…</p>
+    <div id="proof-grid" class="proof-grid"></div>
+  </div>
+</details>
+<details class="cmp-fold">
+  <summary>Measured proportions · Regular 400</summary>
+  <div class="cmp-fold-body metrics-wrap">
+    <table><thead><tr><th scope="col">Font</th><th scope="col">x-height / em</th><th scope="col">Cap / em</th><th scope="col">x / cap</th><th scope="col">Word space / em</th></tr></thead><tbody id="metric-rows"></tbody></table>
+  </div>
+</details>
+<details class="cmp-fold">
+  <summary>Study notes &amp; licenses</summary>
+  <div class="cmp-fold-body study-notes">
+    <p>Phase 4 preserves every licensed 0.36 outline, advance, approved pair value and design setting while adding Latin Extended-A, common Slavic Cyrillic, monotonic Greek, and Vietnamese. Baseline __BASELINE__ and reference fonts may use browser fallback for unsupported glyphs.</p>
+    <p>References: <a href="https://github.com/google/fonts/tree/main/ofl/literata">Literata 3.103</a> and <a href="https://github.com/google/fonts/tree/main/ofl/rubik">Rubik 2.300</a> (SIL OFL). SEIReader / SEIHouse Sans is an original SEIHouse design.</p>
+  </div>
+</details>
 </div>
-<footer>
-<p>The same text, column width, color, and selected weight are used in every card. Matching lowercase height uses the Regular outline of <code>x</code> as the reference. Equal weight numbers can still look different in darkness. Word-space trials affect only the candidate.</p>
-<details><summary>What changed and how to read this comparison</summary><div class="study-notes">
-<p>The first language batch added 94 encoded letters for Polish, Czech, Hungarian, Romanian, Turkish, Hausa, Kurdish (Kurmanji, Latin), Māori, Igbo, and Uzbek (Latin). Their pinned CLDR main, auxiliary, and index alphabets, both cases, and canonical forms are audited in every style and Latin extended subset. Turkish retains the dot in <code>fi</code> words; Romanian legacy cedillas use comma forms under <code>lang="ro"</code>. Hungarian uppercase digraphs get extra clearance under <code>lang="hu"</code>. The language selector sets the actual text language.</p>
-<p>Phase 4 preserves every licensed 0.36 outline, advance, approved pair value and design setting. The 0.35 stroke-join repair carries forward. The foundation, numeric features, joins, and cursor stops carry forward. Phase 4 adds complete Latin Extended-A, common Slavic Cyrillic, monotonic Greek and full Vietnamese. Baseline __BASELINE__ and the reference fonts can use browser fallback for unsupported characters; those rows are not evidence of encoded coverage. Alphabet and shaping coverage is separate from native-reader or device certification. Vietnamese includes all encoded tones and horn vowels; polytonic Greek and other scripts remain outside this batch.</p>
-<p>Compare 20px at 1.4 and 1.5 line height, then 13/15/17px at Regular and Medium. Use <em>Full reading width</em> for longer lines. The sample can help identify differences; sustained reading and the <a href="https://fonts.google.com/knowledge/readability_and_accessibility/how_type_influences_readability">readability guidance</a> still call for feedback from readers.</p>
-<p><a href="https://m3.material.io/styles/typography/applying-type">Material's body-text guidance</a> suggests around 1.5 line height. <a href="https://fonts.google.com/knowledge/using_type/using_web_fonts#optimizing-font-loading">Google's web-font guide</a> covers weight/style mapping and font loading. This page embeds the real fonts and makes no network font requests.</p>
-</div></details>
-<p>References: <a href="https://github.com/google/fonts/tree/main/ofl/literata">Literata 3.103</a> and <a href="https://github.com/google/fonts/tree/main/ofl/rubik">Rubik 2.300</a>, under the SIL Open Font License. Licenses and source hashes are kept in <code>references/</code>. SEIReader is an original SEIHouse design.</p>
-</footer>
 </main>
+<footer data-slot="app-shell-footer"></footer>
+</div>
 <script>
 'use strict';
+if(matchMedia('(min-width:900px)').matches){document.querySelectorAll('details[data-desktop-open]').forEach(d=>d.open=true);}
 const metrics=__METRICS__;
 const names={Candidate:'SEIHouse Sans __VERSION__',Baseline:'SEIReader __BASELINE__',Literata:'Literata',Rubik:'Rubik'};
 const paragraphText='The gate will remain closed until morning, Iñés said. Lian placed Mei’s entry beside the lamp and read it again. The note asked for a minimum of three witnesses before anyone opened the inner court. Two parallel paths followed the river, where willow branches moved in the wind. He listened for the murmur beneath the bridge, then turned back to the ledger.';
 const straightParagraphText=paragraphText.replace('Mei’s', "Mei's");
-const paragraphSample=`<details class="paragraph-inspection"><summary>Paragraph spacing · sentence endings, apostrophes, narrow letters</summary><p class="caption">Curly apostrophe · upright and real italic</p><p lang="en">${paragraphText}</p><p lang="en"><em>${paragraphText}</em></p><p class="caption">Straight apostrophe · upright and real italic</p><p lang="en">${straightParagraphText}</p><p lang="en"><em>${straightParagraphText}</em></p></details>`;
+const paragraphSample=`<details class="paragraph-inspection"><summary>Paragraph spacing · apostrophes &amp; narrow letters</summary><p class="caption">Curly apostrophe · upright and real italic</p><p lang="en">${paragraphText}</p><p lang="en"><em>${paragraphText}</em></p><p class="caption">Straight apostrophe · upright and real italic</p><p lang="en">${straightParagraphText}</p><p lang="en"><em>${straightParagraphText}</em></p></details>`;
 const sample=`<p>“Lian,” Iñés said, “follow the river along the parallel paths. Listen for the murmur under the bridge.” Willow branches moved everywhere in the wind. The climate had turned cold, and the travelers carried only the minimum they needed. Mei’s blade rested beside the notice. Entry into the inner court would wait until dawn, when the elders returned from the valley.</p><p><em>If the gate remained closed, where would the river lead? A weary rival had followed him through the twilight. Lian could hear the murmur, but he could see no one.</em></p><p>“Entry 12?” Mei asked. “I counted 312 steps; you counted 314.” The ledger read 1,234.56, then 8.50%—a minimum increase of ¼. “Wait… don’t move!” <em>Was it 6, 8, or 9? He couldn’t tell from the faded inscription.</em></p><p class="words">“Mei’s,” ‘Lian,’ "Iñés" · don’t! Why?<br>(Chapter 12); 3:14—5:09…<br><em>“Mei’s,” ‘Lian,’ "Iñés" · don’t! Why?</em><span class="figure-label">Proportional figures · default</span>0123456789 · 1,234.56 · 6089<br><em>0123456789 · 8.50%</em><span class="figure-label">Tabular figures · tnum</span><span class="tnum">0123456789 · 1,234.56 · 6089<br><em>0123456789 · 8.50%</em></span><br>½ ¼ ¾ · 1⁄2 · ² ₃</p><p class="words">minimum · murmur · river<br>climate · parallel · everywhere<br><em>minimum · murmur · river</em><br><em>climate · parallel · everywhere</em><br>iv vi ir ri ll yw tw ur um · <em>iv vi ir ri ll yw tw ur um</em><br>rival · arrival · vivid · willow<br>weary · yearly · twilight<br><em>rival · arrival · vivid · willow</em><br><em>weary · yearly · twilight</em></p><p class="words">Lian · Iñés · blade · Entry<br>Mei's · Mei’s · <em>acquittal</em><br><em>Lian · Iñés · blade · Entry · Mei’s</em><br>ri rn cl li · <em>ri rn cl li</em><br>office · affinity · flame · reflection<br><span class="noliga">fi fl · office · reflection (joins off)</span><br>ñ ù ú û ü · To AV P. “A 0123456789</p>`;
 const byId=id=>document.getElementById(id);
 const languages=__LANGUAGES__;
@@ -123,8 +185,9 @@ Promise.all([...['Candidate','Baseline'].flatMap(family=>[300,400,500].flatMap(w
 byId('metric-rows').innerHTML=Object.entries(metrics).map(([name,m])=>`<tr><th scope="row">${names[name]}</th><td>${m.x.toFixed(3)}</td><td>${m.cap.toFixed(3)}</td><td>${(100*m.x/m.cap).toFixed(1)}%</td><td>${m.space.toFixed(3)}</td></tr>`).join('');
 function update(){
   const size=Number(byId('size').value);
+  const isDay=document.body.classList.contains('day')||document.documentElement.dataset.theme==='day';
   document.documentElement.style.setProperty('--weight',byId('weight').value);
-  document.documentElement.style.setProperty('--candidate-family',(!document.body.classList.contains('day')&&['300','400','500'].includes(byId('weight').value))?'CandidateNight, Candidate':'Candidate');
+  document.documentElement.style.setProperty('--candidate-family',(!isDay&&['300','400','500'].includes(byId('weight').value))?'CandidateNight, Candidate':'Candidate');
   document.querySelectorAll('.sample').forEach(el=>{
     const family=el.dataset.family;
     const scale=byId('matched').checked?metrics.Candidate.inkX/metrics[family].inkX:1;
@@ -137,12 +200,8 @@ function update(){
   byId('comparison-grid').classList.toggle('stacked',byId('stacked').checked);
 }
 ['size','leading','weight','space','matched','stacked','kerning'].forEach(id=>byId(id).addEventListener('change',update));
-byId('theme').addEventListener('click',()=>{
-  const day=document.body.classList.toggle('day');
-  byId('theme').textContent=day?'Night':'Day';
-  byId('theme').setAttribute('aria-pressed',String(day));
-  update();
-});
+window.addEventListener('fontlab:theme',update);
+window.addEventListener('storage',update);
 update();
 </script>
 </body>

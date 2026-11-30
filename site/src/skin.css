@@ -1,0 +1,381 @@
+/* ==========================================================================
+   SEIHouse Font Lab — Studio Skin & Viewport-Locked App Shell
+   Composes directly on @seihouse/ui tokens, bottom-navigation.css,
+   overlay-scrollbar.css, and skin-slots.css without forking any primitive.
+   ========================================================================== */
+
+:root,
+:root[data-theme="night"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sh-font-sans: "SEIHouseNotoBalanced", SEIReader, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sh-font-display: SEIReader, "SEIHouseNotoBalanced", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sh-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+
+  --sh-radius-control: 9999px;
+  --sh-radius-field: 0.625rem;
+  --sh-radius-card: 1.15rem;
+  --sh-radius-panel: 1.25rem;
+
+  --sh-page-background: #0e1210;
+  --sh-surface: #151b18;
+  --sh-surface-elevated: #1c2420;
+  --sh-surface-raised: #242e29;
+  --sh-text-primary: #eef1e8;
+  --sh-text-muted: #a6b2a7;
+  --sh-text-subtle: #829084;
+  --sh-border: rgba(235, 242, 232, 0.11);
+  --sh-border-strong: rgba(235, 242, 232, 0.22);
+
+  --sh-glass-bg: rgba(16, 21, 18, 0.84);
+  --sh-glass-border: rgba(235, 242, 232, 0.13);
+  --sh-glass-sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.01) 46%);
+
+  --sh-focus-ring: #c5dfaa;
+  --sh-focus-offset: #0e1210;
+
+  --sh-interactive-primary: #c5dfaa;
+  --sh-interactive-primary-hover: #d4eab9;
+  --sh-interactive-on-primary: #121b14;
+  --sh-interactive-text: #c5dfaa;
+  --sh-interactive-surface: rgba(235, 242, 232, 0.055);
+  --sh-interactive-surface-hover: rgba(235, 242, 232, 0.1);
+  --sh-interactive-surface-active: rgba(235, 242, 232, 0.15);
+  --sh-interactive-selected: rgba(197, 223, 170, 0.17);
+  --sh-interactive-selected-hover: rgba(197, 223, 170, 0.24);
+  --sh-interactive-selected-border: rgba(197, 223, 170, 0.45);
+  --sh-interactive-selected-text: #dcf2c3;
+
+  --sh-field-surface: rgba(0, 0, 0, 0.26);
+  --sh-field-border: rgba(235, 242, 232, 0.14);
+  --sh-field-border-hover: rgba(235, 242, 232, 0.28);
+  --sh-field-border-focus: rgba(197, 223, 170, 0.55);
+
+  --sh-progress-track: rgba(235, 242, 232, 0.14);
+  --sh-control-track: rgba(235, 242, 232, 0.14);
+  --sh-control-thumb: #eef1e8;
+  --sh-control-thumb-border: rgba(14, 18, 16, 0.4);
+
+  --sh-shadow-button-solid: 0 8px 22px rgba(0, 0, 0, 0.26);
+  --sh-elevation-card: 0 12px 32px rgba(0, 0, 0, 0.26);
+  --sh-elevation-dock: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Track accents (Sans sage, Noto warm amber, Display lavender, Special sky) */
+  --fl-sans: #c5dfaa;
+  --fl-sans-ink: #121b14;
+  --fl-sans-soft: rgba(197, 223, 170, 0.14);
+  --fl-sans-border: rgba(197, 223, 170, 0.36);
+
+  --fl-noto: #e5c37f;
+  --fl-noto-ink: #1d1609;
+  --fl-noto-soft: rgba(229, 195, 127, 0.14);
+  --fl-noto-border: rgba(229, 195, 127, 0.36);
+
+  --fl-display: #d7bdfa;
+  --fl-display-ink: #1a1226;
+  --fl-display-soft: rgba(215, 189, 250, 0.14);
+  --fl-display-border: rgba(215, 189, 250, 0.36);
+
+  --fl-special: #8cd4ff;
+  --fl-special-ink: #0a1b29;
+  --fl-special-soft: rgba(140, 212, 255, 0.14);
+  --fl-special-border: rgba(140, 212, 255, 0.36);
+
+  --sh-atmosphere:
+    radial-gradient(ellipse 38rem 18rem at 14% 0%, rgba(197, 223, 170, 0.06), transparent 72%),
+    radial-gradient(ellipse 34rem 16rem at 86% 2%, rgba(229, 195, 127, 0.045), transparent 72%);
+
+  /* SEIBottomNavigation dock skin tokens */
+  --sei-bottom-nav-border: rgba(235, 242, 232, 0.14);
+  --sei-bottom-nav-opaque: #171e1a;
+  --sei-bottom-nav-fill: rgba(21, 27, 24, 0.9);
+  --sei-bottom-nav-sheen: var(--sh-glass-sheen);
+  --sei-bottom-nav-backdrop: blur(18px) saturate(1.25);
+  --sei-bottom-nav-shadow: var(--sh-elevation-dock);
+  --sei-bottom-nav-text: var(--sh-text-muted);
+  --sei-bottom-nav-hover-text: var(--sh-text-primary);
+  --sei-bottom-nav-hover: var(--sh-interactive-surface-hover);
+  --sei-bottom-nav-press: var(--sh-interactive-surface-active);
+  --sei-bottom-nav-selected: var(--sh-interactive-selected);
+  --sei-bottom-nav-selected-text: var(--sh-interactive-selected-text);
+  --sei-bottom-nav-selected-shadow: inset 0 0 0 1px var(--sh-interactive-selected-border);
+}
+
+:root[data-theme="day"],
+:root[data-theme="light"],
+:root[data-page-theme="day"] {
+  color-scheme: light;
+
+  --sh-page-background: #f5f4ec;
+  --sh-surface: #ffffff;
+  --sh-surface-elevated: #ecece2;
+  --sh-surface-raised: #e2e3d7;
+  --sh-text-primary: #18211b;
+  --sh-text-muted: #4b594e;
+  --sh-text-subtle: #5c6a5f;
+  --sh-border: rgba(24, 33, 27, 0.13);
+  --sh-border-strong: rgba(24, 33, 27, 0.25);
+
+  --sh-glass-bg: rgba(245, 244, 236, 0.88);
+  --sh-glass-border: rgba(24, 33, 27, 0.12);
+  --sh-glass-sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.22) 52%);
+
+  --sh-focus-ring: #254b27;
+  --sh-focus-offset: #f5f4ec;
+
+  --sh-interactive-primary: #254b27;
+  --sh-interactive-primary-hover: #1d3c1f;
+  --sh-interactive-on-primary: #f7f8f2;
+  --sh-interactive-text: #254b27;
+  --sh-interactive-surface: rgba(24, 33, 27, 0.05);
+  --sh-interactive-surface-hover: rgba(24, 33, 27, 0.09);
+  --sh-interactive-surface-active: rgba(24, 33, 27, 0.14);
+  --sh-interactive-selected: #ddebd4;
+  --sh-interactive-selected-hover: #cfe2c3;
+  --sh-interactive-selected-border: #89ad7b;
+  --sh-interactive-selected-text: #1c3a1d;
+
+  --sh-field-surface: rgba(24, 33, 27, 0.035);
+  --sh-field-border: rgba(24, 33, 27, 0.24);
+  --sh-field-border-hover: rgba(24, 33, 27, 0.4);
+  --sh-field-border-focus: rgba(37, 75, 39, 0.5);
+
+  --sh-progress-track: rgba(24, 33, 27, 0.16);
+  --sh-control-track: rgba(24, 33, 27, 0.2);
+  --sh-control-thumb: #ffffff;
+  --sh-control-thumb-border: rgba(24, 33, 27, 0.32);
+
+  --sh-shadow-button-solid: 0 6px 16px rgba(37, 75, 39, 0.18);
+  --sh-elevation-card: 0 8px 24px rgba(24, 33, 27, 0.06);
+  --sh-elevation-dock: 0 10px 28px rgba(24, 33, 27, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  --fl-sans: #254b27;
+  --fl-sans-ink: #f7f8f2;
+  --fl-sans-soft: rgba(37, 75, 39, 0.1);
+  --fl-sans-border: rgba(37, 75, 39, 0.3);
+
+  --fl-noto: #7c561a;
+  --fl-noto-ink: #fdfaf2;
+  --fl-noto-soft: rgba(124, 86, 26, 0.1);
+  --fl-noto-border: rgba(124, 86, 26, 0.3);
+
+  --fl-display: #553580;
+  --fl-display-ink: #fbf8ff;
+  --fl-display-soft: rgba(85, 53, 128, 0.1);
+  --fl-display-border: rgba(85, 53, 128, 0.3);
+
+  --fl-special: #0f5696;
+  --fl-special-ink: #f5faff;
+  --fl-special-soft: rgba(15, 86, 150, 0.1);
+  --fl-special-border: rgba(15, 86, 150, 0.3);
+
+  --sh-atmosphere:
+    radial-gradient(ellipse 38rem 18rem at 14% 0%, rgba(37, 75, 39, 0.05), transparent 72%),
+    radial-gradient(ellipse 34rem 16rem at 86% 2%, rgba(124, 86, 26, 0.045), transparent 72%);
+
+  --sei-bottom-nav-border: rgba(24, 33, 27, 0.13);
+  --sei-bottom-nav-opaque: #ffffff;
+  --sei-bottom-nav-fill: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   Viewport-Locked App Shell Lock (100dvh, overflow: hidden)
+   Only [data-slot="app-shell-main"] scrolls; header & dock never cover content.
+   ========================================================================== */
+
+html {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-synthesis: none;
+}
+
+body {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--sh-page-background);
+  color: var(--sh-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .fl-app-shell {
+    display: grid;
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--sh-page-background);
+    background-image: var(--sh-atmosphere);
+    color: var(--sh-text-primary);
+  }
+
+  .fl-app-shell > [data-slot="app-shell-header"] {
+    position: relative;
+    z-index: var(--sh-z-sticky);
+    flex-shrink: 0;
+    border-block-end: 1px solid var(--sh-glass-border);
+    background-color: var(--sh-glass-bg);
+    -webkit-backdrop-filter: blur(var(--sh-blur-md)) saturate(1.2);
+    backdrop-filter: blur(var(--sh-blur-md)) saturate(1.2);
+  }
+
+  .fl-app-shell > [data-slot="app-shell-main"] {
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fl-app-shell > [data-slot="app-shell-footer"] {
+    position: relative;
+    z-index: var(--sh-z-sticky);
+    flex-shrink: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--sh-border) 55%, transparent);
+    background-color: var(--sh-page-background);
+  }
+
+  /* Brand mark inside SEIAppHeader */
+  .fl-brand-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.5rem;
+    background: var(--fl-sans);
+    color: var(--fl-sans-ink);
+    font-family: SEIReader, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    flex-shrink: 0;
+  }
+
+  .fl-brand-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .fl-brand-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--sh-text-primary);
+  }
+
+  .fl-brand-sub {
+    font-size: 0.5625rem;
+    letter-spacing: 0.18em;
+    color: var(--sh-text-muted);
+  }
+
+  .fl-mobile-context {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sh-text-muted);
+    max-inline-size: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Active non-color indicator bar on SEIBottomNavigation dock tabs (WCAG 1.4.1) */
+  .sei-bottom-navigation [data-slot="bottom-nav-tab"] {
+    position: relative;
+  }
+
+  .sei-bottom-navigation [data-slot="bottom-nav-tab"][data-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0.2rem;
+    inset-inline: 32%;
+    border-block-end: 2px solid currentColor;
+    border-radius: 999px;
+  }
+
+  /* Skip link */
+  .fl-skip {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 60;
+    padding: 0.55rem 0.9rem;
+    border-radius: var(--sh-radius-md);
+    background: var(--sh-text-primary);
+    color: var(--sh-page-background);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-220%);
+  }
+  .fl-skip:focus {
+    transform: none;
+  }
+}
+
+@layer utilities {
+  /* Track-themed accents for SEIBadge / SEIButton */
+  .fl-pill--sans {
+    background-color: var(--fl-sans);
+    border-color: var(--fl-sans);
+    color: var(--fl-sans-ink);
+  }
+  .fl-pill--sans:hover {
+    background-color: var(--fl-sans);
+    border-color: var(--fl-sans);
+    color: var(--fl-sans-ink);
+    filter: brightness(1.06);
+  }
+  .fl-pill--noto {
+    background-color: var(--fl-noto);
+    border-color: var(--fl-noto);
+    color: var(--fl-noto-ink);
+  }
+  .fl-pill--noto:hover {
+    background-color: var(--fl-noto);
+    border-color: var(--fl-noto);
+    color: var(--fl-noto-ink);
+    filter: brightness(1.06);
+  }
+  .fl-pill--display {
+    background-color: var(--fl-display);
+    border-color: var(--fl-display);
+    color: var(--fl-display-ink);
+  }
+  .fl-pill--display:hover {
+    background-color: var(--fl-display);
+    border-color: var(--fl-display);
+    color: var(--fl-display-ink);
+    filter: brightness(1.06);
+  }
+  .fl-pill--special {
+    background-color: var(--fl-special);
+    border-color: var(--fl-special);
+    color: var(--fl-special-ink);
+  }
+  .fl-pill--special:hover {
+    background-color: var(--fl-special);
+    border-color: var(--fl-special);
+    color: var(--fl-special-ink);
+    filter: brightness(1.06);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fl-app-shell > [data-slot="app-shell-header"] {
+    background-color: var(--sh-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
