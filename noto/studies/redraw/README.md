@@ -3,7 +3,7 @@
 Owner brief: **a warmer version of Google Noto Sans**, as an original family. On
 2026-11-12 the owner asked for SEIHouse Noto to be reimagined: more professional,
 with its own flavour intact. On 2026-11-29 the owner promoted Redraw 02 as the
-**current SEIHouse Noto Latin release** (`version 0.014`, `status: "current"`, 18 faces);
+**current SEIHouse Noto Latin release** (`version 0.015`, `status: "current"`, 18 faces);
 historical studies in `../warmth/` remain preserved unchanged for comparison.
 
 ![Redraw 02 beside Refinement 01](proofs/redraw-compare.png)
@@ -35,7 +35,7 @@ replaces that construction:
 | Proportions | x-height 530, capitals 717, ascender 710 | x-height 520, capitals 700, ascender 744 |
 | Spacing | Grouped sidebearings, 34 pairs | Shape-based sidebearings, automatic kerning |
 | Weights | Regular | Light, Regular, Medium, SemiBold, Bold, each with a true italic, plus a Night grade for Light through SemiBold |
-| Characters | 94 | 363 (complete printable Basic Latin, Latin-1 and Latin Extended-A, Romanian, Welsh, everyday symbols, dotted circle `◌` and 19 combining marks) |
+| Characters | 94 | 489 printable / 491 encoded (complete Basic Latin, Latin-1, Extended-A, Vietnamese `U+1EA0–1EF9` + `ƠơƯư`, Irish/Scottish Gaelic/Asturian/Walloon/Lithuanian/Yoruba/Igbo/Obolo precomposed Latin, everyday symbols, `◌` and 19 combining marks — 114/148 CLDR 48 locales NFC-complete) |
 
 ## What stays (the SEIHouse flavour)
 
@@ -200,14 +200,18 @@ line breaks locked together:
 
 ![Combining marks and stacking proof](proofs/redraw-marks.png)
 
-- **Repertoire (`363` printable characters)**: adds 19 zero-advance combining marks
-  (`U+0300`–`U+0304`, `U+0306`–`U+030C`, `U+0312`, `U+031B` horn, `U+0323` dot below,
-  `U+0326`–`U+0328`, `U+0331` macron below) and dotted circle `◌` (`U+25CC`), plus
-  unencoded `u012F.dotless` so `į` drops its dot cleanly under above-base marks.
-- **Canonical composition and `locl`**: `GSUB` `ccmp` composes all 173 canonical
-  base+mark pairs (including Latvian `g` + `U+0312` → `ģ`) and swaps `i`, `j`, `į` to
-  dotless bases before above marks; `locl` maps both precomposed and decomposed Romanian/Moldovan
-  `Ş ş Ţ ț` to `Ș ș Ț ț`.
+- **Repertoire (`489` printable characters / `491` encoded codepoints, `494` glyphs)**: includes all
+  19 zero-advance combining marks (`U+0300`–`U+0304`, `U+0306`–`U+030C`, `U+0312`, `U+031B` horn,
+  `U+0323` dot below, `U+0326`–`U+0328`, `U+0331` macron below), dotted circle `◌` (`U+25CC`),
+  complete precomposed Vietnamese (`U+1EA0`–`U+1EF9` + `Ơ ơ Ư ư`), precomposed Latin for Irish,
+  Scottish Gaelic, Asturian, Walloon, Lithuanian, Kalaallisut, Yoruba, Igbo, Nigerian Pidgin, and
+  Obolo, plus unencoded `u012F.dotless` and `i.below.dotless` so `į` and `ị` drop their upper dot
+  cleanly under above-base marks.
+- **Canonical composition, `VietnameseStacks` and `locl`**: `GSUB` `ccmp` composes all 2-part
+  canonical base+mark pairs (including horned `Ơ ơ Ư ư` and Latvian `g` + `U+0312` → `ģ`),
+  completes all 60 3-part Vietnamese vowel+tone stacks via `VietnameseStacks` (from NFD, canonical
+  prefixes, or structural parents + tone), and swaps `i`, `j`, `į`, `ị` to dotless bases before
+  above marks; `locl` maps both precomposed and decomposed Romanian/Moldovan `Ş ş Ţ ț` to `Ș ș Ț ț`.
 - **Anchors and stacking (`GDEF`, `mark`, `mkmk`, `kern`)**: `GDEF` classifies bases (`1`)
   and combining marks (`3`); every base letter (and `◌`) carries `top`, `bottom`, and
   where needed `horn` and `ogonek` anchors, sheared at 10° in italics and centered on the
@@ -227,17 +231,20 @@ line breaks locked together:
   share their base's kerning, with exceptions where an accent meets an overhang.
 - `optical.py` — the eye-reviewed optical spacing pass applied on top of `spacing.py`.
 - `build.py` — fonts, `manifest.json`, the glyph sheet, and the page's character list.
+- `../../verify/` & `../../config/coverage-ledger.json` — audits all 18 faces against `languages.json`
+  and the two-axis Unicode 16.0/17.0 & CLDR 48 coverage ledger (`114/148` locales NFC-complete).
 
 ```sh
 pip install -r requirements.txt
 python noto/studies/redraw/build.py
-python -m unittest tests.test_noto_redraw
+python -m noto.verify
+python -m unittest tests.test_noto_redraw tests.test_noto_verify
 ```
 
 ## Screen autohinting and 13–15 px rendering check
 
 All 18 faces (`Light`, `Regular`, `Medium`, `SemiBold`, `Bold`, true italics, and Night grades) are
-autohinted for crisp small-text rendering in real apps (`version 0.014`):
+autohinted for crisp small-text rendering in real apps (`version 0.015`):
 
 ![13–15 px screen check & autohinting](proofs/redraw-hinting-small.png)
 
@@ -246,7 +253,7 @@ autohinted for crisp small-text rendering in real apps (`version 0.014`):
   forms) expose true top/bottom and left/right stems rather than solid bounds.
 - **Family stem snapping & alignment zones**: `CFF` `Private` carries `BlueValues` / `OtherBlues`
   plus `StdVW`, `StdHW`, `StemSnapV`, and `StemSnapH` across lowercase, figure, capital, and
-  crossbar thicknesses, followed by Adobe `otfautohint` across all 365 contour glyphs.
+  crossbar thicknesses, followed by Adobe `otfautohint` across all 492 contour glyphs.
 - **13–15 px check**: verified at 13, 14, and 15 px in FreeType, native Windows WPF, and
   Windows Chrome & Edge DirectWrite (1× 96 DPI and 2× 192 DPI, Day and Night) for even stem
   density, suppressed `o/e` overshoots flush with `n/x`, open counters down to 13 px Bold,
@@ -254,7 +261,7 @@ autohinted for crisp small-text rendering in real apps (`version 0.014`):
 
 ## Scope and honest limits
 
-Latin release (`version 0.014`, `status: "current"`, 18 faces).
+Latin release (`version 0.015`, `status: "current"`, 18 faces).
 
 - Heavier weights thin horizontal crossbars and open enclosed loops (`a, e, g, s, B, 8`).
   For natural letterforms and even texture at 14–18 px across all weights, lowercase
@@ -262,12 +269,13 @@ Latin release (`version 0.014`, `status: "current"`, 18 faces).
   and open descender loop; `e` extends its lower stroke cleanly under the right side
   of its eye; `a` pairs an angled upper-left terminal with a smooth downward-flowing
   waist; and `s` calms its diagonal spine weight.
-- Printable Basic Latin, Latin-1 Supplement and Latin Extended-A are complete (alongside
-  Romanian `Ș ș Ț ț`, Welsh `Ẁ–Ẅ Ỳ ỳ`, dotted circle `◌`, 19 combining marks, and everyday
-  typography symbols). Precomposed extended blocks (Extended-B, precomposed Vietnamese
-  `U+1EA0–U+1EF9`) and non-Latin scripts are not encoded yet; decomposed sequences using
-  those 19 marks shape through `ccmp`, `mark` and `mkmk`. The exact set is in `manifest.json`;
-  the comparison page reports any character it has to borrow.
+- Printable Basic Latin, Latin-1 Supplement, Latin Extended-A, Vietnamese (`U+1EA0–U+1EF9` +
+  `Ơ ơ Ư ư`), and precomposed Latin for all existing Latin base letters in `languages.json` are
+  complete (`114/148` pinned CLDR 48 locales NFC- and NFD-complete, tracked in
+  `noto/config/coverage-ledger.json`). The remaining 34 locales in `languages.json` require new
+  base strokes or lexical apostrophes (27 Pan-African/extended Latin locales, 6 Cyrillic, 1 Greek)
+  and are explicitly recorded as `L0` in `noto/config/coverage-ledger.json`. The exact character set
+  is in `manifest.json`; the comparison page reports any character it has to borrow.
 - Accented letters, combining-mark attachment, and mark-to-mark stacking are rule-built and
   verified automatically for `NFC == NFD`, contour clearance, and zero clipping; native-reader
   review is still ahead.

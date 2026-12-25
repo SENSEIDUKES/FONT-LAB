@@ -359,7 +359,7 @@ NOTO_VERSIONS = [
         'shortTitle': 'Promoted 5-weight Latin release: SemiBold, italics, Night grades & screen autohinting',
         'date': '2026-11-29',
         'current': True,
-        'summary': 'Promoted current SEIHouse Noto Latin release on the Balanced foundation: five weights (Light, Regular, Medium, SemiBold, Bold) with true italics, a zero-reflow Night optical grade across Light through SemiBold, CFF screen autohinting verified at 13–15 px, automatic kerning with an eye-reviewed optical pass, and 363 characters with complete combining-mark attachment and mark-to-mark stacking.',
+        'summary': 'Promoted current SEIHouse Noto Latin release on the Balanced foundation: five weights (Light, Regular, Medium, SemiBold, Bold) with true italics, a zero-reflow Night optical grade across Light through SemiBold, CFF screen autohinting verified at 13–15 px, automatic kerning with an eye-reviewed optical pass, and 489 printable characters (114/148 pinned CLDR 48 locales NFC-complete across every existing Latin base, including full Vietnamese) with complete combining-mark attachment and mark-to-mark stacking.',
         'highlights': [
             'Keeps Balanced softness, full bowls, refined two-storey a and g, extended e tail, and hooked l',
             'Five weights (Light, Regular, Medium, SemiBold, Bold) with open counters down to 13–16 px',
@@ -369,7 +369,7 @@ NOTO_VERSIONS = [
             'Closer re, ry, ll, and ow in words such as returned, every, gallery, and willow',
             'Skim pass: a tucked l hook and a lighter a knot, so paragraphs read as evenly as Google Noto Sans',
             'Rhythm pass: t, v, w, y, l and A V X Y Z spaced by their bodies, not their tips, so words keep an even beat like Google Noto Sans',
-            'Complete printable Latin-1 & Extended-A, everyday typography symbols, and 19 combining marks with precomposed/decomposed parity and mark-to-mark stacking',
+            '489 printable characters: complete Latin-1, Extended-A, precomposed Vietnamese (U+1EA0–1EF9 + ƠơƯư), Celtic/Romance/Baltic/West-African precomposed Latin (114/148 CLDR 48 locales NFC-complete), VietnameseStacks ccmp, i.below.dotless, and 19 combining marks',
             'True italics at all five weights plus a zero-reflow Night optical grade for Light through SemiBold',
         ],
         'faces': [(f'noto/studies/redraw/fonts/SEIHouseNoto-{name}.woff2', name, weight, slant, is_night)

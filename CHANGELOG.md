@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-25 · SEIHouse Noto 0.015 — Batch 1 precomposed NFC coverage (`114/148` locales), `VietnameseStacks`, `i.below.dotless` & `noto/verify`
+
+- **126 precomposed NFC codepoints (`491` encoded / `494` glyphs across all 18 faces, zero new base strokes)**: Added complete precomposed Vietnamese (`U+1EA0–U+1EF9` plus horned `Ơ ơ Ư ư`), Pinyin/Walloon/Obolo caron vowels (`Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ`), grave `Ǹ ǹ`, and precomposed dot-above, dot-below, and acute consonants for Irish, Scottish Gaelic, Asturian, Yoruba, Igbo, Lithuanian, Kalaallisut, Nigerian Pidgin, and Obolo (`Ḃ ḃ Ḋ ḋ Ḟ ḟ Ḥ ḥ Ḷ ḷ Ḿ ḿ Ṁ ṁ Ṅ ṅ Ṗ ṗ Ṡ ṡ Ṣ ṣ Ṫ ṫ`), while keeping 100% of existing 365 characters and metrics unchanged.
+- **`VietnameseStacks` & `i.below.dotless` in `GSUB` `ccmp`**: Added horn precomposition in `PrecomposedBelow`, `VietnameseStacks` two-tier composition across all 60 3-part Vietnamese vowel+tone characters (matching NFD, canonical prefixes, and structural parents + tone), and unencoded `i.below.dotless` (`sub u1ECB' @TOP by i.below.dotless;` with `@k_u0069` kerning inheritance) so Igbo/Pan-African `ị́`/`ị̀` drop their upper dot cleanly without losing kerning.
+- **Coverage ledger & `noto/verify` (`114/148` CLDR 48 locales NFC-complete)**: Added `noto/config/coverage-ledger.json` tracking all 168 Unicode 16.0 (+4 Unicode 17.0) scripts by UAX #31 breadth tier (`S`, `1`, `2`, `3A`, `3B`) and honest depth level (`L0`–`L4`) alongside all 148 pinned CLDR 48 locales in `languages.json`, wired to `python -m noto.verify` and `tests/test_noto_verify.py`.
+
 ## 2026-11-29 · SEIHouse Noto — Promoted to current release, SemiBold (600), CFF autohinting & 13–15 px screen check
 
 - **Promoted `Balanced · Redraw 02` (`0.014`, `status: "current"`)** as the active SEIHouse Noto Latin release across `noto/DESIGN.md`, `index.html`, `noto/studies/redraw/`, and `site/versions.json`, while keeping historical Warmth studies (`A`, `B`, `C`, and `Refinement 01`) preserved byte-for-byte.
