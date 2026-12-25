@@ -160,12 +160,24 @@ def locale_required_forms(locale: dict) -> tuple[set[int], set[int]]:
     return nfc_chars, nfd_chars
 
 
+EXPECTED_STYLES = frozenset({
+    'Light', 'Regular', 'Medium', 'SemiBold', 'Bold',
+    'Light Italic', 'Italic', 'Medium Italic', 'SemiBold Italic', 'Bold Italic',
+    'Light Night', 'Regular Night', 'Medium Night', 'SemiBold Night',
+    'Light Italic Night', 'Italic Night', 'Medium Italic Night', 'SemiBold Italic Night',
+})
+
+
 def missing_ink(path: pathops.Path) -> float:
     """Detect un-unioned contour overlaps where NonZero and EvenOdd fills disagree."""
     if not list(path.verbs):
         return 0.0
-    nonzero = pathops.simplify(path, fix_winding=True)
-    evenodd = pathops.op(path, pathops.Path(), pathops.PathOp.XOR, fix_winding=True)
+    nonzero_src = pathops.Path(path)
+    nonzero_src.fillType = pathops.FillType.WINDING
+    nonzero = pathops.simplify(nonzero_src, fix_winding=True)
+    evenodd_src = pathops.Path(path)
+    evenodd_src.fillType = pathops.FillType.EVEN_ODD
+    evenodd = pathops.simplify(evenodd_src, fix_winding=True)
     return abs(pathops.op(nonzero, evenodd, pathops.PathOp.DIFFERENCE, fix_winding=True).area)
 
 
@@ -425,11 +437,19 @@ def verify(
     assert ledger['summary']['scripts_by_depth'] == actual_depth_counts
 
     # 2. Load all 18 built faces (OTF + WOFF2) and verify manifest & table parity
-    assert len(manifest['fonts']) == 18
+    manifest_styles = [entry['style'] for entry in manifest['fonts']]
+    assert len(manifest_styles) == len(set(manifest_styles)) == len(EXPECTED_STYLES), (
+        f'Manifest must contain {len(EXPECTED_STYLES)} unique styles without duplicates'
+    )
+    assert set(manifest_styles) == EXPECTED_STYLES, (
+        f'Manifest styles mismatch: missing={sorted(EXPECTED_STYLES - set(manifest_styles))}, '
+        f'unexpected={sorted(set(manifest_styles) - EXPECTED_STYLES)}'
+    )
     handles: dict[str, FontHandle] = {}
     try:
         for entry in manifest['fonts']:
             style = entry['style']
+            assert style not in handles, (style, 'duplicate style in manifest')
             psname = entry['psname']
             otf_path = fonts_dir / f'{psname}.otf'
             woff2_path = fonts_dir / f'{psname}.woff2'
@@ -638,7 +658,7 @@ def verify(
     report = {
         'family': manifest['family'],
         'version': manifest['version'],
-        'faces_verified': len(manifest['fonts']),
+        'faces_verified': len(handles),
         'encoded_codepoints': 491,
         'glyphs_per_face': 494,
         'batch_1_added_codepoints': len(BATCH_1_CODEPOINTS),

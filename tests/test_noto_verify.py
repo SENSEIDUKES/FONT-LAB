@@ -55,6 +55,36 @@ class NotoVerifyTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 verify(ledger_path=bad_path)
 
+            # 4. Replacing one style with a duplicate valid style in manifest.json must fail.
+            from noto.verify import MANIFEST_PATH
+            bad_manifest = copy.deepcopy(json.loads(MANIFEST_PATH.read_text(encoding='utf-8')))
+            reg_night = next(f for f in bad_manifest['fonts'] if f['style'] == 'Regular Night')
+            for i, f in enumerate(bad_manifest['fonts']):
+                if f['style'] == 'Light Night':
+                    bad_manifest['fonts'][i] = copy.deepcopy(reg_night)
+                    break
+            bad_manifest_path = Path(tmp) / 'bad-manifest.json'
+            bad_manifest_path.write_text(json.dumps(bad_manifest), encoding='utf-8')
+            with self.assertRaises(AssertionError):
+                verify(manifest_path=bad_manifest_path)
+
+    def test_missing_ink_detects_same_winding_overlaps(self):
+        import pathops
+        from noto.verify.coverage import missing_ink
+
+        overlapping = pathops.Path()
+        pen = overlapping.getPen()
+        for x0 in (0, 5):
+            pen.moveTo((x0, 0))
+            pen.lineTo((x0 + 10, 0))
+            pen.lineTo((x0 + 10, 10))
+            pen.lineTo((x0, 10))
+            pen.closePath()
+        self.assertAlmostEqual(missing_ink(overlapping), 50.0, delta=0.1)
+
+        clean = pathops.simplify(overlapping, fix_winding=True)
+        self.assertAlmostEqual(missing_ink(clean), 0.0, delta=0.01)
+
 
 if __name__ == '__main__':
     unittest.main()
