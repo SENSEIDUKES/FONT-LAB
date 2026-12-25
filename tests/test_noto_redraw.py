@@ -69,12 +69,13 @@ class RedrawTests(unittest.TestCase):
             self.assertEqual(report['glyphs'], entry['glyphs'], report['style'])
 
     def test_every_glyph_is_a_clean_outline_inside_the_line(self):
-        required = (set(range(0x20, 0x7F)) | (set(range(0xA0, 0x100)) - {0xAD}) | set(range(0x100, 0x180)))
+        required = (set(range(0x20, 0x7F)) | (set(range(0xA0, 0x100)) - {0xAD}) | set(range(0x100, 0x180))
+                    | {0x01A0, 0x01A1, 0x01AF, 0x01B0} | set(range(0x1EA0, 0x1EFA)))
         for style, font in self.fonts.items():
             cmap = font.getBestCmap()
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
-            self.assertGreaterEqual(len(cmap), 365)
-            self.assertFalse(required - set(cmap), f'{style} missing Latin-1/Extended-A codepoints')
+            self.assertGreaterEqual(len(cmap), 491)
+            self.assertFalse(required - set(cmap), f'{style} missing Latin/Vietnamese codepoints')
             for name in font.getGlyphOrder():
                 with self.subTest(style=style, glyph=name):
                     advance = font['hmtx'][name][0]
@@ -86,8 +87,13 @@ class RedrawTests(unittest.TestCase):
                     x0, y0, x1, y1 = path.bounds
                     self.assertGreater(x1-x0, 20)
                     self.assertGreater(y1-y0, 20)
-                    self.assertGreaterEqual(y0, font['hhea'].descent)
-                    self.assertLessEqual(y1, font['hhea'].ascent)
+                    code = int(name[1:], 16) if len(name) == 5 and name.startswith('u') else None
+                    stacked_cap = (code is not None and 0x1EA0 <= code <= 0x1EF9
+                                   and chr(code).isupper() and len(unicodedata.normalize('NFD', chr(code))) == 3)
+                    min_y = -font['OS/2'].usWinDescent if name == 'u1EF5' else font['hhea'].descent
+                    max_y = font['OS/2'].usWinAscent if stacked_cap else font['hhea'].ascent
+                    self.assertGreaterEqual(y0, min_y)
+                    self.assertLessEqual(y1, max_y)
                     if gdef.get(name) == 3:
                         self.assertEqual(advance, 0)
                         self.assertGreater(x0, -260)
@@ -397,8 +403,13 @@ class ItalicTests(unittest.TestCase):
                     continue
                 path = outline(font, name)
                 x0, y0, x1, y1 = path.bounds
-                self.assertGreaterEqual(y0, font['hhea'].descent, f'{style} {name}')
-                self.assertLessEqual(y1, font['hhea'].ascent, f'{style} {name}')
+                code = int(name[1:], 16) if len(name) == 5 and name.startswith('u') else None
+                stacked_cap = (code is not None and 0x1EA0 <= code <= 0x1EF9
+                               and chr(code).isupper() and len(unicodedata.normalize('NFD', chr(code))) == 3)
+                min_y = -font['OS/2'].usWinDescent if name == 'u1EF5' else font['hhea'].descent
+                max_y = font['OS/2'].usWinAscent if stacked_cap else font['hhea'].ascent
+                self.assertGreaterEqual(y0, min_y, f'{style} {name}')
+                self.assertLessEqual(y1, max_y, f'{style} {name}')
                 if gdef.get(name) == 3:
                     self.assertEqual(font['hmtx'][name][0], 0, f'{style} {name}')
                     self.assertGreater(x0, -260, f'{style} {name}')
@@ -772,7 +783,9 @@ class CombiningMarkTests(unittest.TestCase):
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
             self.assertIn(0x25CC, cmap, f'{style} missing dotted circle')
             self.assertIn('u012F.dotless', font.getGlyphOrder(), f'{style} missing u012F.dotless')
+            self.assertIn('i.below.dotless', font.getGlyphOrder(), f'{style} missing i.below.dotless')
             self.assertEqual(gdef['u012F.dotless'], 1, style)
+            self.assertEqual(gdef['i.below.dotless'], 1, style)
             self.assertEqual(gdef[cmap[0x25CC]], 1, style)
             for code in self.MARKS:
                 self.assertIn(code, cmap, f'{style} missing U+{code:04X}')
@@ -787,7 +800,9 @@ class CombiningMarkTests(unittest.TestCase):
     def test_precomposed_and_decomposed_text_shape_identically(self):
         extra = ['Tö', 'Vé', 'Wá', 'fï', 'Zażółć gęślą jaźń.', 'Příliš žluťoučký kůň.',
                  'ģķļņŗ ĢĶĻŅŖ', 'ďťľĽ ĎŤŇŘŠČŽ', 'ÂÃÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝ',
-                 'Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ Ș ș Ț ț']
+                 'Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ Ș ș Ț ț',
+                 'Tưởng tượng, đường phố, vườn cây, thuyền trưởng.',
+                 'Ḃḃ Ḋḋ Ḟḟ Ḥḥ Ḷḷ Ḿḿ Ṁṁ Ṅṅ Ṗṗ Ṡṡ Ṣṣ Ṫṫ Ǎǎ Ǐǐ Ǒǒ Ǔǔ Ǹǹ']
         for style in self.ALL_STYLES:
             cmap = self.fonts[style].getBestCmap()
             for code in cmap:
@@ -827,7 +842,7 @@ class CombiningMarkTests(unittest.TestCase):
                   'u\u031b\u0323', 'ự', 'u\u0308\u030c', 'ǚ', 'A\u0302\u0301', 'Ấ', '\u25cc\u0302\u0301']
         non_connecting = ['x\u0301', 'n\u0304', 'm\u0300', 'g\u0303', 'x\u0323', 'b\u0331', 'b\u0307', 'd\u0307',
                           't\u0308', 'f\u0307', 'y\u0323', 'g\u0323', 'p\u0323', 'M\u0301', 'V\u0303',
-                          'i\u0309', 'j\u0301', 'i\u0323\u0309', 'j\u0323\u0301', 'į\u0304', 'i\u0328\u0304',
+                          'i\u0309', 'j\u0301', 'i\u0323\u0309', 'ị\u0301', 'j\u0323\u0301', 'į\u0304', 'i\u0328\u0304',
                           'x\u0302\u0301', 'x\u0306\u0300', 'x\u0308\u0304', 'x\u0302\u0301\u0323',
                           'x\u0323\u0331', 'X\u0302\u0301', 'a\u0302\u0301', 'e\u0323\u0302\u0301',
                           'u\u0308\u030c', 'A\u0302\u0301', '\u25cc\u0301', '\u25cc\u0309', '\u25cc\u0323',
@@ -848,12 +863,16 @@ class CombiningMarkTests(unittest.TestCase):
             for cl in ('x\u0302\u0301', 'x\u0323\u0331', '\u25cc\u0302\u0301'):
                 self.assertNotEqual(self.shape(style, cl), self.shape(style, cl, mkmk=False), f'{style} {cl}')
             # Dotless substitution and canonical order equivalence.
-            for text, dotless_name in [('i\u0309', 'u0131'), ('i\u0307', 'u0131'), ('j\u0301', 'u0237'),
-                                       ('j\u030c', 'u0237'), ('i\u0323\u0309', 'u0131'), ('j\u0323\u0301', 'u0237'),
+            self.assertEqual(self.shape(style, 'i\u0309')[0][0], 'u1EC9', style)
+            for text, dotless_name in [('i\u030b', 'u0131'), ('i\u0307', 'u0131'), ('j\u0301', 'u0237'),
+                                       ('j\u030c', 'u0237'), ('i\u0323\u0309', 'i.below.dotless'),
+                                       ('ị\u0301', 'i.below.dotless'), ('i\u0323\u0301', 'i.below.dotless'),
+                                       ('j\u0323\u0301', 'u0237'),
                                        ('į\u0304', 'u012F.dotless'), ('i\u0328\u0304', 'u012F.dotless')]:
                 shaped = self.shape(style, text)
                 self.assertEqual(shaped[0][0], dotless_name, f'{style} {text}')
             self.assertEqual(self.shape(style, 'i\u0323\u0309'), self.shape(style, 'i\u0309\u0323'), style)
+            self.assertEqual(self.shape(style, 'ị\u0309'), self.shape(style, 'i\u0323\u0309'), style)
             self.assertEqual(self.shape(style, 'j\u0323\u0301'), self.shape(style, 'j\u0301\u0323'), style)
             self.assertEqual(self.shape(style, 'į\u0304'), self.shape(style, 'i\u0328\u0304'), style)
             # No contour overlap between base and marks or between stacked marks.

@@ -2644,7 +2644,7 @@
           "shortTitle": "Promoted 5-weight Latin release: SemiBold, italics, Night grades & screen autohinting",
           "date": "2026-11-29",
           "current": true,
-          "summary": "Promoted current SEIHouse Noto Latin release on the Balanced foundation: five weights (Light, Regular, Medium, SemiBold, Bold) with true italics, a zero-reflow Night optical grade across Light through SemiBold, CFF screen autohinting verified at 13–15 px, automatic kerning with an eye-reviewed optical pass, and 363 characters with complete combining-mark attachment and mark-to-mark stacking.",
+          "summary": "Promoted current SEIHouse Noto Latin release on the Balanced foundation: five weights (Light, Regular, Medium, SemiBold, Bold) with true italics, a zero-reflow Night optical grade across Light through SemiBold, CFF screen autohinting verified at 13–15 px, automatic kerning with an eye-reviewed optical pass, and 489 printable characters (114/148 pinned CLDR 48 locales NFC-complete across every existing Latin base, including full Vietnamese) with complete combining-mark attachment and mark-to-mark stacking.",
           "highlights": [
             "Keeps Balanced softness, full bowls, refined two-storey a and g, extended e tail, and hooked l",
             "Five weights (Light, Regular, Medium, SemiBold, Bold) with open counters down to 13–16 px",
@@ -2654,7 +2654,7 @@
             "Closer re, ry, ll, and ow in words such as returned, every, gallery, and willow",
             "Skim pass: a tucked l hook and a lighter a knot, so paragraphs read as evenly as Google Noto Sans",
             "Rhythm pass: t, v, w, y, l and A V X Y Z spaced by their bodies, not their tips, so words keep an even beat like Google Noto Sans",
-            "Complete printable Latin-1 & Extended-A, everyday typography symbols, and 19 combining marks with precomposed/decomposed parity and mark-to-mark stacking",
+            "489 printable characters: complete Latin-1, Extended-A, precomposed Vietnamese (U+1EA0–1EF9 + ƠơƯư), Celtic/Romance/Baltic/West-African precomposed Latin (114/148 CLDR 48 locales NFC-complete), VietnameseStacks ccmp, i.below.dotless, and 19 combining marks",
             "True italics at all five weights plus a zero-reflow Night optical grade for Light through SemiBold"
           ],
           "capabilities": {
@@ -2680,8 +2680,8 @@
               "weight": 300,
               "style": "normal",
               "night": false,
-              "bytes": 32196,
-              "sha256": "b1f0d73358b1447f1d990aecef28856db99a8b018e79e7c3c2c59e5b8acdf815"
+              "bytes": 38856,
+              "sha256": "8e5a2f6feca860e9f9defb3e0f26c4ff3f8133feacfa0e285640f4270c5329e4"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-Regular.woff2",
@@ -2689,8 +2689,8 @@
               "weight": 400,
               "style": "normal",
               "night": false,
-              "bytes": 31264,
-              "sha256": "d774686ee5a37dd4d743b58ffdf8eb681ecea4426f0cafb435d0280c0dc102b1"
+              "bytes": 37800,
+              "sha256": "4a5a8a29b1934a50ed3ed329bb23bc1986ad630898af7e1b19613ce6140e9c38"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-Medium.woff2",
@@ -2698,8 +2698,8 @@
               "weight": 500,
               "style": "normal",
               "night": false,
-              "bytes": 33236,
-              "sha256": "a3b523ad97e2d8319ee34736927603d931e5282c7bf7320be0f966cec3355963"
+              "bytes": 40228,
+              "sha256": "8d80688d05722a8a3608c707960677d5908f59f69eaec161cb43b3f59877460b"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-SemiBold.woff2",
@@ -2707,8 +2707,8 @@
               "weight": 600,
               "style": "normal",
               "night": false,
-              "bytes": 33648,
-              "sha256": "4f5e33d023e6c65af43630a52cf8df431c370b9ad1c31891371936fe2c81cf01"
+              "bytes": 40712,
+              "sha256": "d84ba457824e96627f7b5adf3e51f235c8b7568e289b60d326569d248ca33973"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-Bold.woff2",
@@ -2716,8 +2716,8 @@
               "weight": 700,
               "style": "normal",
               "night": false,
-              "bytes": 34392,
-              "sha256": "cfa4fc1e96919f497555f61fc7a5b693d81b24f70ccc19dd1afb04190058b093"
+              "bytes": 41544,
+              "sha256": "288af6408cd527ffac521837863f63a8e551b246f1a63e86085dbbb0de460a8b"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-LightItalic.woff2",
@@ -2725,8 +2725,8 @@
               "weight": 300,
               "style": "italic",
               "night": false,
-              "bytes": 32812,
-              "sha256": "ef0dcc516e25fc4b096f6be30d8fea286ce1529c3204cb035e036fce23bff9cc"
+              "bytes": 39400,
+              "sha256": "5e07717d8ecc86d2f950349e49961aee167592108d9f309d41d7de0a4394cf77"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-Italic.woff2",
@@ -2734,8 +2734,8 @@
               "weight": 400,
               "style": "italic",
               "night": false,
-              "bytes": 33508,
-              "sha256": "51209b56e3bd63f08d885de0338628b3fe1da5475b6e87fcde4cefa4679156f2"
+              "bytes": 40028,
+              "sha256": "d7b8b0f83d71d83b34cde6a92323274cd85b6d97c98ea30b6c23d888f093b618"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-MediumItalic.woff2",
@@ -2743,8 +2743,8 @@
               "weight": 500,
               "style": "italic",
               "night": false,
-              "bytes": 34028,
-              "sha256": "d23a8a13182651b26a94eca9f6f212f4b507174ad51f8585064b7aa40bff1549"
+              "bytes": 41160,
+              "sha256": "4272d2b33e3f77ca7c0d89e5500b4c76a0951dc685e720028c5e3899d9e072b9"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-SemiBoldItalic.woff2",
@@ -2752,8 +2752,8 @@
               "weight": 600,
               "style": "italic",
               "night": false,
-              "bytes": 34620,
-              "sha256": "b766851ba1e713796c59993a094659f36dade0c2147ad03ab53b819678064405"
+              "bytes": 41524,
+              "sha256": "cd3ee2d7386103c5c2563b9688860575c9e2bcb0b28abbf1937ddb838b6a4096"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-BoldItalic.woff2",
@@ -2761,8 +2761,8 @@
               "weight": 700,
               "style": "italic",
               "night": false,
-              "bytes": 36080,
-              "sha256": "7d963c358dec0d14721bd78985d6949f3b53aa2f34408f02c0bff34753bc2bc6"
+              "bytes": 43184,
+              "sha256": "00adf3fc7b10d48f87076b7ebdd558d4194ccebe5f43325d484f58d55301c72a"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-LightNight.woff2",
@@ -2770,8 +2770,8 @@
               "weight": 300,
               "style": "normal",
               "night": true,
-              "bytes": 32196,
-              "sha256": "54f02c50a335cc57e05afae617ea3ede4ec55bf273eee0cec12ce95c7f0f32d3"
+              "bytes": 39060,
+              "sha256": "67ce4eda8a01c720ea718971f73d952d17f34e9feeae16f13b0fe92dd9ea48f0"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-RegularNight.woff2",
@@ -2779,8 +2779,8 @@
               "weight": 400,
               "style": "normal",
               "night": true,
-              "bytes": 31124,
-              "sha256": "821da0fc6aa9efa1c4181cfe71520bf996bf36c7184f738ea5be3dc3f08d6757"
+              "bytes": 37792,
+              "sha256": "fc30988bf35d946804024b7d81cb65161b93842d081dca491349a70bddb50fc5"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-MediumNight.woff2",
@@ -2788,8 +2788,8 @@
               "weight": 500,
               "style": "normal",
               "night": true,
-              "bytes": 33156,
-              "sha256": "aab0a062f38e3db458633830a8b695e2a70af1ad74750a48b4c1c24930d8c1c9"
+              "bytes": 40252,
+              "sha256": "f0cf205741d249fd747f42932d9c8729a784280b0aec368208a0e9b24c8da3b1"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-SemiBoldNight.woff2",
@@ -2797,8 +2797,8 @@
               "weight": 600,
               "style": "normal",
               "night": true,
-              "bytes": 33628,
-              "sha256": "9bfa97b9910ab0899aeea38f15d7c38a3302ceeadb84913de26b20a62dbbb1ff"
+              "bytes": 40440,
+              "sha256": "db43b6f60975d0a910e0a5b966fbc9acd59b492a19870805b92d3e99e3442668"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-LightItalicNight.woff2",
@@ -2806,8 +2806,8 @@
               "weight": 300,
               "style": "italic",
               "night": true,
-              "bytes": 33140,
-              "sha256": "c5650eeef02bf7b0b30e357c871b221738ca7ba199f01d117d30e429ed947bbe"
+              "bytes": 39760,
+              "sha256": "16ad9fb1bfe479fe92a1a001ece22d3a3c88bc5f862b7ea61115c592dc4206e5"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-ItalicNight.woff2",
@@ -2815,8 +2815,8 @@
               "weight": 400,
               "style": "italic",
               "night": true,
-              "bytes": 33692,
-              "sha256": "a435d1fdf22db4580ab4a5538f67b7b273eb3f3b781d94e45a5de06d96c83f02"
+              "bytes": 40272,
+              "sha256": "15cd93b61a9bdacffd66c67331b976b8e993d0b6b88253eb8b4ea5a378f83e96"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-MediumItalicNight.woff2",
@@ -2824,8 +2824,8 @@
               "weight": 500,
               "style": "italic",
               "night": true,
-              "bytes": 34388,
-              "sha256": "82656daa33694358a6ce46ea4c1cafb1dd2fe42d377b97cfc387d73659c84bce"
+              "bytes": 41236,
+              "sha256": "197b860df1dcc230c8b8c3f9b033036a668cc65989c0b8d3d809a16f3fdb11cf"
             },
             {
               "path": "noto/studies/redraw/fonts/SEIHouseNoto-SemiBoldItalicNight.woff2",
@@ -2833,8 +2833,8 @@
               "weight": 600,
               "style": "italic",
               "night": true,
-              "bytes": 34516,
-              "sha256": "779d7d7d4ecaec38d8aca7287f84348223e2946728053c47ec249479b7ac21bc"
+              "bytes": 41404,
+              "sha256": "5acbb59e0cbee1710f2b46551e2e9638fb76e586d211331ad4aa3c7bb286104d"
             }
           ]
         },

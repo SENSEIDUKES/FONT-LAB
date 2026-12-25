@@ -732,7 +732,13 @@ MARK_CLASS = {
     0x328: 'ogonek',
 }
 BELOW = {'dotbelow', 'commabelow', 'cedilla', 'ogonek', 'macronbelow'}
-RANGES = [(0xC0, 0x17F), (0x218, 0x21B), (0x1E80, 0x1E85), (0x1EF2, 0x1EF3)]
+RANGES = [
+    (0xC0, 0x17F), (0x1A0, 0x1A1), (0x1AF, 0x1B0), (0x1CD, 0x1D4), (0x1F8, 0x1F9),
+    (0x218, 0x21B),
+    (0x1E02, 0x1E03), (0x1E0A, 0x1E0B), (0x1E1E, 0x1E1F), (0x1E24, 0x1E25), (0x1E36, 0x1E37),
+    (0x1E3E, 0x1E41), (0x1E44, 0x1E45), (0x1E56, 0x1E57), (0x1E60, 0x1E63), (0x1E6A, 0x1E6B),
+    (0x1E80, 0x1E85), (0x1EA0, 0x1EF9),
+]
 
 
 def extended(sh, comma, R):
@@ -754,8 +760,8 @@ def extended(sh, comma, R):
         tilde=ribbon("M-146 26 C-122 96 -66 112 -8 74 C46 38 102 36 146 112", flat(62), {0: .82, 1: 1.12, 2: .82}),
         dieresis=union(oval(-146, 14, -54, 106, .62), oval(54, 14, 146, 106, .62)),
         dot=oval(-50, 12, 50, 112, .62),
-        hookabove=ribbon("M-60 92 C-48 134 -20 146 6 146 C38 146 58 122 58 96 C58 68 34 54 0 42 L0 8",
-                         flat(44), {0: .9, 1: 1.0, 2: .9, 3: .9}),
+        hookabove=union(ribbon("M-60 92 C-48 134 -20 146 6 146 C38 146 58 122 58 96 C58 68 34 54 0 42 L0 8",
+                               flat(44), {0: .9, 1: 1.0, 2: .9, 3: .9})),
         macron=rect(-118, 36, 118, 36+62*wt),
         breve=ribbon("M-110 138 C-110 66 -62 32 0 32 C62 32 110 66 110 138", flat(56), {0: .8, 1: 1.1, 2: .8}),
         ring=ribbon(oval_d(-70+26, 6+26, 70-26, 146-26, .57), flat(52)),
@@ -772,6 +778,11 @@ def extended(sh, comma, R):
     narrow_dots = union(oval(-112, 14, -22, 104, .62), oval(22, 14, 112, 104, .62))
     apostrophe = poly((0, 0), (70*wt, 0), (46*wt, -176), (12*wt, -176))
     composed_meta = {}
+
+    def horn_pos(base, x1):
+        return {'o': (x1-76, X-72), 'u': (x1-s*.35, X-36),
+                'O': (x1-100, CAP-92), 'U': (x1-S*.35, CAP-44),
+                '\u25cc': (x1-36, X-56)}[base]
 
     # Where a mark sits on its base, measured from the base's ink box.
     def anchor(base, kind, x0, x1):
@@ -793,34 +804,45 @@ def extended(sh, comma, R):
         if base not in g or kind not in mark:
             return
         width, path = g[base]
-        x0, _, x1, y1 = path.bounds
-        if base in sh.ghosts:          # italic: place the accent over the letter, not its exit stroke
-            x0, _, x1, _ = sh.ghosts[base].bounds
+        _, _, _, parent_y1 = path.bounds
+        root_base, parent_kind, parent_left = composed_meta.get(base, (base, None, 0))
+        _, root_path = g[root_base]
+        _, root_y0, _, root_y1 = root_path.bounds
+        x0, _, x1, _ = sh.ghosts[root_base].bounds if root_base in sh.ghosts else root_path.bounds
+        x0, x1 = x0 + parent_left, x1 + parent_left
         shape = mark[kind]
-        if kind == 'caron' and base in 'dtlL':
-            lift = ASC if base in 'dl' else CAP if base == 'L' else 728
-            x = {'d': x1+22, 'l': x1+22, 'L': x0+S+34, 't': x0+222}[base]
-            g[ch] = (width + (0 if base in 'tL' else 62), union(path, soften(move(apostrophe, x, lift), lc)))
-            composed_meta[ch] = (base, kind, 0)
+        if kind == 'caron' and root_base in 'dtlL' and parent_kind is None:
+            lift = ASC if root_base in 'dl' else CAP if root_base == 'L' else 728
+            x = {'d': x1+22, 'l': x1+22, 'L': x0+S+34, 't': x0+222}[root_base]
+            g[ch] = (width + (0 if root_base in 'tL' else 62), union(path, soften(move(apostrophe, x, lift), lc)))
+            composed_meta[ch] = (root_base, kind, 0)
             return
-        if kind == 'cedilla' and base in 'gkKlLnNrRG':
+        if kind == 'cedilla' and root_base in 'gkKlLnNrRG' and parent_kind is None:
             kind, shape = 'commabelow', below
-            if base == 'g':
+            if root_base == 'g':
                 g[ch] = (width, union(path, soften(move(turned, anchor('g', 'acute', x0, x1), X+312), lc)))
                 composed_meta[ch] = ('g', 'commaturnedabove', 0)
                 return
-        x = anchor(base, kind, x0, x1)
-        if kind not in BELOW and x1-x0 < 150:
-            # A one-stem base carries a narrower accent, so neighbours' accents stay apart.
-            shape = narrow_dots if kind == 'dieresis' else shape.transform(.8, 0, 0, 1, 0, 0) if kind != 'dot' else shape
-        if kind in BELOW:
-            dy = 6 if kind == 'ogonek' and base == 'a' and sh.italic and sh.grade else 0
-            placed = move(shape, x, dy)
-        elif y1 <= X+OV+12:
-            placed = move(shape, x, X+62)
+        if kind == 'horn':
+            hx, hy = horn_pos(root_base, x1)
+            placed = move(shape, hx, hy)
         else:
-            flatter = shape.transform(1, 0, 0, .86, 0, 0)
-            placed = move(flatter, x, (CAP if base.isupper() else ASC)+38)
+            x = anchor(root_base, kind, x0, x1)
+            if kind not in BELOW and x1-x0 < 150:
+                # A one-stem base carries a narrower accent, so neighbours' accents stay apart.
+                shape = narrow_dots if kind == 'dieresis' else shape.transform(.8, 0, 0, 1, 0, 0) if kind != 'dot' else shape
+            if kind in BELOW:
+                dy = (6 if kind == 'ogonek' and root_base == 'a' and sh.italic and sh.grade
+                      else 0 if root_y0 >= -20 else root_y0 - 20)
+                placed = move(shape, x, dy)
+            elif parent_kind in ('circumflex', 'breve'):
+                stacked = shape.transform(.82, 0, 0, .76, 0, 0)
+                placed = move(stacked, x, parent_y1 + 24 - stacked.bounds[1])
+            elif root_y1 <= X+OV+12:
+                placed = move(shape, x, X+62)
+            else:
+                flatter = shape.transform(1, 0, 0, .86, 0, 0)
+                placed = move(flatter, x, (CAP if root_base.isupper() else ASC)+38)
         left = 0
         if kind not in BELOW:
             # Keep every accent inside its own advance, widening the letter if it must.
@@ -830,8 +852,9 @@ def extended(sh, comma, R):
             if left or right:
                 path, placed, width = move(path, left), move(placed, left), round(width+left+right)
         g[ch] = (width, union(path, soften(placed, lc)))
-        composed_meta[ch] = (base, kind, left)
-        sh.groups[ch] = base if base not in 'ıȷ' else {'ı': 'i', 'ȷ': 'j'}[base]
+        meta_kind = parent_kind if (parent_kind in ('circumflex', 'breve') and kind in BELOW) else kind
+        composed_meta[ch] = (root_base, meta_kind, parent_left + left)
+        sh.groups[ch] = root_base if root_base not in 'ıȷ' else {'ı': 'i', 'ȷ': 'j'}[root_base]
 
     for first, last in RANGES:
         for code in range(first, last+1):
@@ -944,7 +967,7 @@ def extended(sh, comma, R):
             for a in (math.pi*2*k/12 for k in range(12))]
     put('\u25cc', dots, 54, 54)
 
-    # Unencoded dotless i-ogonek for ccmp substitution when a top mark follows u012F.
+    # Unencoded dotless i-ogonek and dotless i-dotbelow for ccmp substitution before top marks.
     ix0, _, ix1, _ = (sh.ghosts['i'] if 'i' in sh.ghosts else g['i'][1]).bounds
     ux0, _, ux1, _ = (sh.ghosts['ı'] if 'ı' in sh.ghosts else g['ı'][1]).bounds
     stem_dx = (ix0+ix1)/2 - (ux0+ux1)/2
@@ -952,6 +975,9 @@ def extended(sh, comma, R):
     ogonek_placed = move(mark['ogonek'], anchor('i', 'ogonek', ix0, ix1), 0)
     sh.extras['u012F.dotless'] = (g['į'][0], union(i_dotless_aligned, soften(ogonek_placed, lc)))
     composed_meta['u012F.dotless'] = ('i', 'ogonek', 0)
+    dotbelow_placed = move(mark['dotbelow'], anchor('i', 'dotbelow', ix0, ix1), 0)
+    sh.extras['i.below.dotless'] = (g['ị'][0], union(i_dotless_aligned, soften(dotbelow_placed, lc)))
+    composed_meta['i.below.dotless'] = ('i', 'dotbelow', 0)
 
     # Zero-advance combining marks and their attachment/stacking anchors.
     for code, kind in MARKS.items():
@@ -990,9 +1016,7 @@ def extended(sh, comma, R):
         if ch in 'aeiouyAEIOUYı\u25cc':
             anchors['ogonek'] = (anchor(ch, 'ogonek', x0, x1), 0)
         if ch in 'ouOU\u25cc':
-            anchors['horn'] = {'o': (x1-s*.42, X-56), 'u': (x1-s*.35, X-36),
-                               'O': (x1-S*.42, CAP-68), 'U': (x1-S*.35, CAP-44),
-                               '\u25cc': (x1-36, X-56)}[ch]
+            anchors['horn'] = horn_pos(ch, x1)
         sh.base_anchors[ch] = anchors
 
     for ch, (orig_base, kind, left_shift) in composed_meta.items():
@@ -1000,10 +1024,10 @@ def extended(sh, comma, R):
         _, real_y0, _, real_y1 = path.bounds
         base_anc = sh.base_anchors[orig_base]
         anchors = {ak: (ax+left_shift, ay) for ak, (ax, ay) in base_anc.items()}
-        if ch == 'u012F.dotless':
+        if ch in ('u012F.dotless', 'i.below.dotless'):
             anchors['top'] = (base_anc['top'][0], X+62)
             anchors['bottom'] = (base_anc['bottom'][0], real_y0-20)
-        elif kind in BELOW:
+        elif kind in BELOW or kind == 'horn':
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         elif kind in ('bar', 'slash'):
             anchors['top'] = (anchors['top'][0], max(base_anc['top'][1], real_y1+(28 if kind == 'slash' else 34)))
