@@ -2,10 +2,10 @@
 
 ## Owner decision — 2026-11-29 (promotion & SemiBold)
 
-**Redraw 02 (`studies/redraw/`, version 0.016) is promoted as the current SEIHouse Noto Latin release.**
-It carries forward the approved **Balanced (study B)** character ("a warmer version of Google Noto Sans") into a modulated five-weight family (`Light`, `Regular`, `Medium`, `SemiBold`, `Bold`) with true italics, zero-reflow Night optical grades across `Light` through `SemiBold`, complete European, Vietnamese, Pan-African & extended Latin precomposed + combining-mark shaping (`141/141` pinned CLDR 48 Latin locales — `141/148` total — NFC/NFD-complete), and CFF screen autohinting verified at 13–15 px.
+**Redraw 02 (`studies/redraw/`, version 0.017) is promoted as the current SEIHouse Noto Latin, Cyrillic, and Greek release.**
+It carries forward the approved **Balanced (study B)** character ("a warmer version of Google Noto Sans") into a modulated five-weight family (`Light`, `Regular`, `Medium`, `SemiBold`, `Bold`) with true cursive Latin and Cyrillic italics, zero-reflow Night optical grades across `Light` through `SemiBold`, complete European, Vietnamese, Pan-African Latin, Slavic Cyrillic, and Monotonic Greek precomposed + combining-mark shaping (**`148/148` pinned CLDR 48 locales NFC/NFD-complete**), and CFF screen autohinting verified at 13–15 px.
 
-Original Balanced (`Study B`), `Refinement 01`, and exploratory studies `A` and `C` remain preserved byte-for-byte in `studies/warmth/` for historical comparison. Wider Unicode script coverage and native-speaker language review remain ahead.
+Original Balanced (`Study B`), `Refinement 01`, and exploratory studies `A` and `C` remain preserved byte-for-byte in `studies/warmth/` for historical comparison. Wider Unicode script coverage (beyond `Latn`, `Cyrl`, and `Grek`) and native-speaker language review remain ahead.
 
 ## Earlier owner decision — 2026-10-28 (foundation)
 
@@ -48,12 +48,12 @@ Compare using the same size, weight, colors, and passage. Review both full parag
 and enlarged letter details. The comparison is the default Noto test page in the
 Font Lab navigation; the first three studies remain accessible from its footer.
 
-## Redraw 02 — current Latin release (promoted)
+## Redraw 02 — current release (promoted)
 
 On 2026-11-12 the owner asked for SEIHouse Noto to be reimagined: more professional,
 keeping its flavour. On 2026-11-29 the owner promoted Redraw 02 as the active SEIHouse Noto
 release, added screen autohinting, and added a `SemiBold` (`600`) weight across upright, italic,
-and Night grade. Source and outputs: `studies/redraw/` (version 0.016, `status: "current"`, 18 faces).
+and Night grade. Source and outputs: `studies/redraw/` (version 0.017, `status: "current"`, 18 faces).
 
 - New construction: stroke thickness follows direction (88 upright / 74 horizontal
   at Regular) and tapers where arches and bowls meet a stem. The constant 74-unit
@@ -70,23 +70,24 @@ and Night grade. Source and outputs: `studies/redraw/` (version 0.016, `status: 
   .585 full curve, two-storey a and g, hooked l, distinct I / l / 1.
 - Changed from Balanced: vertical proportions (x-height 520, capitals 700,
   ascender 744), the 1.025 horizontal factor (letters are drawn to width instead),
-  and all spacing, which is now shape-based with automatic kerning.
-- 518 printable characters / 520 encoded codepoints (`523` glyphs): complete printable Basic Latin,
-  Latin-1 Supplement and Latin Extended-A (including `¤ ¦ § ¨ © ª ¬ ® ¯ ² ³ ´ µ ¶ ¸ ¹ º ¼ ½ ¾` and
-  `ĸ Ĳ ĳ Ŀ ŀ ŉ Ŋ ŋ ſ`), complete precomposed Vietnamese (`U+1EA0–U+1EF9` plus horned `Ơ ơ Ư ư`),
-  precomposed Celtic/Romance/Baltic/West-African Latin (`Ǎ–ǔ`, `Ǹ ǹ`,
-  `Ḃ ḃ Ḋ ḋ Ḟ ḟ Ḥ ḥ Ḷ ḷ Ḿ ḿ Ṁ ṁ Ṅ ṅ Ṗ ṗ Ṡ ṡ Ṣ ṣ Ṫ ṫ`), all 29 Batch 2 Pan-African and extended
-  Latin base/modifier atoms (`Ɓ ɓ Ɔ ɔ Ɖ ɖ Ɗ ɗ Ə ə Ɛ ɛ Ƒ ƒ Ɣ ɣ Ƙ ƙ Ɲ ɲ Ʋ ʋ Ƴ ƴ Ɑ ɑ ẞ ʻ ʼ`),
-  Romanian comma-below (`Ș ș Ț ț`), Welsh accents (`Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ`), everyday typography symbols,
-  dotted circle (`◌`), and all 19 Latin combining marks (`U+0300–U+0304`, `U+0306–U+030C`, `U+0312`,
-  `U+031B`, `U+0323`, `U+0326–U+0328`, `U+0331`) with `GDEF`, `ccmp` canonical composition,
-  `VietnameseStacks` two-tier composition, dotless substitution (including `u012F.dotless` and
-  `i.below.dotless`), Romanian/Moldovan `locl`, Hungarian (`HUN`) `TT`/`TY` and Makhuwa (`MAK`)
-  `TT` locale kerning, `mark` attachment anchors, independent above/below `mkmk` stacking,
-  `IgnoreMarks` kerning, separated `Š`/`Č`/`ť` carons, and `STAT` / `OS/2` / `CFF` stem metadata —
-  audited by `noto/verify` against `languages.json` and `noto/config/coverage-ledger.json`
-  (`141/141` pinned CLDR 48 Latin locales NFC/NFD-complete; `141/148` total, leaving only 6 Cyrillic
-  and 1 Greek locale in `languages.json` explicitly `L0`).
+  and all spacing, which is now shape-based with script-scoped automatic kerning.
+- 685 printable characters / 687 encoded codepoints (`698` glyphs): complete printable Basic Latin,
+  Latin-1 Supplement and Latin Extended-A, complete precomposed Vietnamese (`U+1EA0–U+1EF9` plus
+  horned `Ơ ơ Ư ư`), precomposed Celtic/Romance/Baltic/West-African Latin, all 29 Batch 2
+  Pan-African and extended Latin base/modifier atoms (`Ɓ ɓ Ɔ ɔ Ɖ ɖ Ɗ ɗ Ə ə Ɛ ɛ Ƒ ƒ Ɣ ɣ Ƙ ƙ Ɲ ɲ Ʋ ʋ Ƴ ƴ Ɑ ɑ ẞ ʻ ʼ`),
+  all 98 Slavic Cyrillic codepoints (`U+0400–U+045F` + `Ґ ґ` for `be, bg, mk, ru, sr, uk`, with true
+  cursive Cyrillic italics, dotless `u0456.dotless`/`u0458.dotless`, and mandatory Serbian/Macedonian
+  `SRB`/`MKD` `locl` alternates), all 69 Monotonic Greek codepoints (`U+0386–U+03CE` for `el`, with
+  calligraphic lowercase, serifless `Ι`, upper-left capital tonos, and `GreekDialytikaTonos` `ccmp`
+  for `ΐ`/`ΰ`), everyday typography symbols, dotted circle (`◌`), and all 19 combining marks
+  (`U+0300–U+0304`, `U+0306–U+030C`, `U+0312`, `U+031B`, `U+0323`, `U+0326–U+0328`, `U+0331`) with
+  `GDEF`, `ccmp` canonical composition, `VietnameseStacks`, `GreekDialytikaTonos`, dotless
+  substitution, Romanian/Moldovan & Serbian/Macedonian `locl`, Hungarian (`HUN`) `TT`/`TY` and
+  Makhuwa (`MAK`) `TT` locale kerning, `mark` attachment anchors, independent above/below `mkmk`
+  stacking, `IgnoreMarks` kerning, and `STAT` / `OS/2` / `CFF` stem metadata — audited by
+  `noto/verify` against `languages.json` and `noto/config/coverage-ledger.json` (**`148/148` pinned
+  CLDR 48 locales NFC/NFD-complete**; `Latn`, `Cyrl`, and `Grek` at `L2`, all remaining Unicode
+  scripts explicitly `L0`).
 - Night optical grade (`NIGHT_GRADE = -4`): `Light Night`, `Regular Night`,
   `Medium Night`, `SemiBold Night`, `Light Italic Night`, `Italic Night`,
   `Medium Italic Night`, and `SemiBold Italic Night` thin strokes by 4 upright units

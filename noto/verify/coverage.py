@@ -1,10 +1,10 @@
 """Audit SEIHouse Noto against languages.json and noto/config/coverage-ledger.json.
 
 Verifies two-axis script breadth/depth accounting (Unicode 16.0/17.0 & CLDR 48),
-141/148 NFC+NFD locale completeness (100% of pinned CLDR 48 Latin locales),
-VietnameseStacks ccmp composition, i.below.dotless & u012F.dotless dot removal,
-HUN/MAK locale kerning, Day/Night zero-reflow parity, outline integrity, and
-positioned ink clearance/clipping across all 18 faces.
+148/148 NFC+NFD locale completeness (100% of pinned CLDR 48 Latin, Cyrillic, and
+Greek locales), VietnameseStacks & GreekDialytikaTonos ccmp composition, dotless
+base substitution, ROM/MOL & SRB/MKD locl, HUN/MAK locale kerning, Day/Night
+zero-reflow parity, outline integrity, and positioned ink clearance across all 18 faces.
 """
 from __future__ import annotations
 
@@ -31,13 +31,15 @@ REDRAW_ROOT = NOTO_ROOT / 'studies' / 'redraw'
 MANIFEST_PATH = REDRAW_ROOT / 'manifest.json'
 FONTS_DIR = REDRAW_ROOT / 'fonts'
 
-# Batch 0 baseline locales (103), Batch 1 NFC locales (11 -> 114/148), Batch 2 Latin atom locales (27 -> 141/148).
+# Batch 0 baseline (103), Batch 1 NFC (11 -> 114), Batch 2 Latin atoms (27 -> 141), Batch 3 Cyrl+Grek (7 -> 148/148).
 BATCH_1_LOCALES = frozenset({'ann', 'ast', 'ga', 'gd', 'ig', 'kl', 'lt', 'pcm', 'vi', 'wa', 'yo'})
 BATCH_2_LOCALES = frozenset({
     'ak', 'az', 'bm', 'br', 'bss', 'cho', 'cic', 'dje', 'dua', 'ee', 'ewo', 'ff',
     'gaa', 'gl', 'ha', 'khq', 'kkj', 'kpe', 'ln', 'lu', 'mgo', 'nds', 'nus', 'ses',
     'twq', 'uz', 'yav',
 })
+BATCH_3_LOCALES = frozenset({'be', 'bg', 'el', 'mk', 'ru', 'sr', 'uk'})
+IMPLEMENTED_SCRIPTS = frozenset({'Latn', 'Cyrl', 'Grek'})
 
 BATCH_1_RANGES = (
     (0x01A0, 0x01A1),
@@ -66,6 +68,14 @@ BATCH_2_CODEPOINTS = frozenset({
     0x0272, 0x028B, 0x02BB, 0x02BC, 0x1E9E, 0x2C6D,
 })
 
+BATCH_3_CYRL_CODEPOINTS = frozenset(range(0x0400, 0x0460)) | frozenset({0x0490, 0x0491})
+BATCH_3_GREK_CODEPOINTS = (
+    frozenset({0x0386, 0x0388, 0x0389, 0x038A, 0x038C, 0x038E, 0x038F})
+    | frozenset(range(0x0390, 0x03A2))
+    | frozenset(range(0x03A3, 0x03CF))
+)
+BATCH_3_CODEPOINTS = BATCH_3_CYRL_CODEPOINTS | BATCH_3_GREK_CODEPOINTS
+
 CONNECTING_MARK_GLYPHS = frozenset({'u0327', 'u0328', 'u031B'})
 
 VIETNAMESE_PROSE = (
@@ -79,6 +89,16 @@ BATCH_2_PROSE = (
     'Oʻzbekiston · oʻqish · gʻoya · Chikashshanompaʼ · metaʼ',
     'ɓangare · ɗaki · ƙarfi · ƴaƴa · Ɓ Ɗ Ƙ Ƴ · eʋegbe · kuɖa · Ɣedzeƒe',
     'Ɔpɛpɔn · Espaaɲe · sɔ́ndɔ məlú mə́bɛ̌ · Duɔ̱ɔ̱ŋ · ɛ̱̈ · a̧ ɛ̧ ɔ̧ · ß ẞ · ɑ Ɑ',
+)
+
+BATCH_3_PROSE = (
+    '«Тихая река несёт свет; ёж ждёт у старой двери.»',
+    '«Її мрія живе: ґанок, ніч і світло над рікою.» · і́ ї́ ё́',
+    '«Ціхая рака нясе святло; сябры ідуць у лес.» · Ў ў',
+    '„Тихата река носи светлина; новият ден идва.“ · ѐ ѝ',
+    '„Љиљана чита причу; Ђорђе чува њену књигу.“ · б г д п т',
+    '„Ѓорѓи чита книга; ѕвездите светат над градот.“ · Ѓ ѓ Ќ ќ Ѕ ѕ Џ џ',
+    '«Η ήρεμη λίμνη λάμπει· η Μαΐα διαβάζει μια ιστορία.» · Ά Έ Ή Ί Ό Ύ Ώ Ϊ Ϋ ΐ ΰ',
 )
 
 # Normative ISO 15924 script inventory for Unicode 16.0.0 (168 scripts) and Unicode 17.0.0 (+4 scripts = 172).
@@ -305,7 +325,9 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
             nfd_complete_count += 1
         batch: int | None
         if is_nfc:
-            batch = 2 if code in BATCH_2_LOCALES else 1 if code in BATCH_1_LOCALES else 0
+            batch = (3 if code in BATCH_3_LOCALES else
+                     2 if code in BATCH_2_LOCALES else
+                     1 if code in BATCH_1_LOCALES else 0)
         else:
             batch = None
         locales_ledger[code] = {
@@ -322,28 +344,45 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
     scripts_ledger: dict[str, dict] = {}
     tier_counts_u16 = {'S': 2, '1': 0, '2': 0, '3A': 0, '3B': 0}
     depth_counts = {d: 0 for d in VALID_DEPTHS}
+    script_notes = {
+        'Latn': (
+            'Batch 2 complete: all 141/141 pinned CLDR 48 Latin locales in languages.json '
+            '(including Vietnamese U+1EA0-1EF9 + OoUu, Celtic/Romance/Baltic/West-African '
+            'precomposed Latin, Pan-African & extended Latin atoms ƁɓƆɔƉɖƊɗƏəƐɛƑƒƔɣƘƙƝɲƲʋƳƴⱭɑẞ, '
+            'Uzbek/Breton/Hausa/Chickasaw modifier apostrophes ʻʼ, Romanian/Moldovan locl, and '
+            'Hungarian/Makhuwa TT/TY kerning) pass NFC==NFD shaping and contour clearance across '
+            'all 18 faces. Physical device Gate 8 and native-reader Gate 9 remain ahead.'
+        ),
+        'Cyrl': (
+            'Batch 3 complete: all 6/6 pinned CLDR 48 Slavic Cyrillic locales in languages.json '
+            '(Belarusian, Bulgarian, Macedonian, Russian, Serbian, Ukrainian — 98 codepoints '
+            'U+0400-045F + Ґґ), true cursive Cyrillic italics, dotless u0456.dotless/u0458.dotless '
+            'for Belarusian/Ukrainian і́, and mandatory Serbian/Macedonian SRB/MKD locl alternates '
+            '(upright б; italic б г д п т ѓ) pass NFC==NFD shaping and contour clearance across all '
+            '18 faces. Non-Slavic Cyrillic orthographies, device Gate 8, and native-reader Gate 9 remain ahead.'
+        ),
+        'Grek': (
+            'Batch 3 complete: pinned CLDR 48 Monotonic Greek locale (el — 69 codepoints U+0386-03CE), '
+            'calligraphic lowercase Greek letterforms, serifless capital Ι, upper-left capital tonos '
+            '(ΆΈΉΊΌΎΏ), and GreekDialytikaTonos ccmp composition (ΐ, ΰ) pass NFC==NFD shaping and '
+            'contour clearance across all 18 faces. Polytonic Greek, device Gate 8, and native-reader Gate 9 remain ahead.'
+        ),
+    }
     for tag in sorted(all_scripts):
         u_ver = '16.0.0' if tag in UNICODE_16_SCRIPTS else '17.0.0'
         tier = script_tier(tag)
         if u_ver == '16.0.0':
             tier_counts_u16[tier] += 1
-        if tag == 'Latn':
+        if tag in IMPLEMENTED_SCRIPTS:
             depth = 'L2'
             entry = {
                 'name': all_scripts[tag],
                 'tier': tier,
                 'unicode_version': u_ver,
                 'depth': depth,
-                'pinned_locales_complete': by_script['Latn']['nfc_complete'],
-                'pinned_locales_total': by_script['Latn']['total'],
-                'note': (
-                    'Batch 2 complete: all 141/141 pinned CLDR 48 Latin locales in languages.json '
-                    '(including Vietnamese U+1EA0-1EF9 + OoUu, Celtic/Romance/Baltic/West-African '
-                    'precomposed Latin, Pan-African & extended Latin atoms ƁɓƆɔƉɖƊɗƏəƐɛƑƒƔɣƘƙƝɲƲʋƳƴⱭɑẞ, '
-                    'Uzbek/Breton/Hausa/Chickasaw modifier apostrophes ʻʼ, Romanian/Moldovan locl, and '
-                    'Hungarian/Makhuwa TT/TY kerning) pass NFC==NFD shaping and contour clearance across '
-                    'all 18 faces. Physical device Gate 8 and native-reader Gate 9 remain ahead.'
-                ),
+                'pinned_locales_complete': by_script[tag]['nfc_complete'],
+                'pinned_locales_total': by_script[tag]['total'],
+                'note': script_notes[tag],
             }
         else:
             depth = 'L0'
@@ -370,6 +409,7 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
             'encoded_codepoints': len(cmap),
             'batch_1_added_codepoints': len(BATCH_1_CODEPOINTS),
             'batch_2_added_codepoints': len(BATCH_2_CODEPOINTS),
+            'batch_3_added_codepoints': len(BATCH_3_CODEPOINTS),
             'unicode_16_scripts_total': len(UNICODE_16_SCRIPTS),
             'unicode_17_scripts_total': len(all_scripts),
             'tier_counts_u16': tier_counts_u16,
@@ -381,6 +421,7 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
             'locales_by_script': by_script,
             'existing_latin_bases_nfc_complete': True,
             'latin_cldr_locales_complete': by_script['Latn']['incomplete'] == 0,
+            'all_pinned_cldr_locales_complete': nfc_complete_count == len(lang_data['locales']),
         },
         'tier_s': {
             'Zyyy': {
@@ -388,9 +429,9 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
                 'tier': 'S',
                 'depth': 'L2',
                 'note': (
-                    'Latin-associated prose punctuation, tabular figures, fractions, currency, and '
-                    'U+25CC dotted circle shipped across all 18 faces; non-Latin punctuation/digits '
-                    'remain L0 until per-script modules land.'
+                    'Latin/Cyrillic/Greek-associated prose punctuation, guillemets, quotes, tabular '
+                    'figures, fractions, currency, and U+25CC dotted circle shipped across all 18 faces; '
+                    'non-European script punctuation/digits remain L0 until those modules land.'
                 ),
             },
             'Zinh': {
@@ -398,9 +439,9 @@ def build_ledger(manifest_path: Path = MANIFEST_PATH, fonts_dir: Path = FONTS_DI
                 'tier': 'S',
                 'depth': 'L2',
                 'note': (
-                    '19 Latin/Vietnamese combining marks (U+0300-0304, U+0306-030C, U+0312, U+031B, '
-                    'U+0323, U+0326-0328, U+0331) shipped with zero advance, GDEF class 3, ccmp, mark, '
-                    'and mkmk; non-Latin combining marks remain L0.'
+                    '19 Latin/Vietnamese/Cyrillic/Greek combining marks (U+0300-0304, U+0306-030C, '
+                    'U+0312, U+031B, U+0323, U+0326-0328, U+0331) shipped with zero advance, GDEF '
+                    'class 3, ccmp, mark, and mkmk; other script combining marks remain L0.'
                 ),
             },
         },
@@ -463,7 +504,7 @@ def verify(
             assert entry.get('device_matrix') and entry.get('native_review'), (
                 tag, 'L4 requires device_matrix and native_review'
             )
-        if tag != 'Latn':
+        if tag not in IMPLEMENTED_SCRIPTS:
             assert depth == 'L0', (tag, 'Unimplemented scripts must be explicitly L0')
         actual_depth_counts[depth] += 1
     assert ledger['summary']['scripts_by_depth'] == actual_depth_counts
@@ -477,6 +518,10 @@ def verify(
         f'Manifest styles mismatch: missing={sorted(EXPECTED_STYLES - set(manifest_styles))}, '
         f'unexpected={sorted(set(manifest_styles) - EXPECTED_STYLES)}'
     )
+    required_extras = {
+        'u012F.dotless', 'i.below.dotless', 'u0456.dotless', 'u0458.dotless',
+        'u0431.loclSRB', 'u0433.loclSRB', 'u0434.loclSRB', 'u043F.loclSRB', 'u0442.loclSRB', 'u0453.loclSRB',
+    }
     handles: dict[str, FontHandle] = {}
     try:
         for entry in manifest['fonts']:
@@ -491,12 +536,13 @@ def verify(
 
             handle = FontHandle(otf_path)
             handles[style] = handle
-            assert len(handle.glyph_order) == entry['glyphs'] == 523, (style, len(handle.glyph_order))
+            assert len(handle.glyph_order) == entry['glyphs'] == 698, (style, len(handle.glyph_order))
             assert set(handle.cmap) == {ord(c) for c in entry['characters']}, (style, 'manifest characters mismatch')
-            assert len(handle.cmap) == 520, (style, len(handle.cmap))
+            assert len(handle.cmap) == 687, (style, len(handle.cmap))
             assert BATCH_1_CODEPOINTS <= set(handle.cmap), (style, 'missing Batch 1 codepoints')
             assert BATCH_2_CODEPOINTS <= set(handle.cmap), (style, 'missing Batch 2 codepoints')
-            assert 'u012F.dotless' in handle.glyph_order and 'i.below.dotless' in handle.glyph_order, style
+            assert BATCH_3_CODEPOINTS <= set(handle.cmap), (style, 'missing Batch 3 codepoints')
+            assert required_extras <= set(handle.glyph_order), (style, required_extras - set(handle.glyph_order))
 
             with TTFont(woff2_path) as web_font:
                 assert web_font.getGlyphOrder() == handle.glyph_order, (style, 'OTF/WOFF2 glyph order')
@@ -531,32 +577,29 @@ def verify(
             if is_nfc:
                 assert is_nfd, (code, 'NFC complete locale must also be NFD complete')
                 assert l_entry['depth'] == 'L2', (code, l_entry['depth'])
-                assert l_entry['batch'] in (0, 1, 2), (code, l_entry['batch'])
-                expected_batch = 2 if code in BATCH_2_LOCALES else 1 if code in BATCH_1_LOCALES else 0
+                assert l_entry['batch'] in (0, 1, 2, 3), (code, l_entry['batch'])
+                expected_batch = (3 if code in BATCH_3_LOCALES else
+                                  2 if code in BATCH_2_LOCALES else
+                                  1 if code in BATCH_1_LOCALES else 0)
                 assert l_entry['batch'] == expected_batch, (code, l_entry['batch'], expected_batch)
                 complete_locales.append(code)
             else:
-                assert row['script'] != 'Latn', (code, 'All pinned CLDR 48 Latin locales must be NFC-complete', miss_nfc)
-                assert l_entry['depth'] == 'L0' and l_entry['batch'] is None, code
-                for cp in miss_nfc:
-                    nfd = unicodedata.normalize('NFD', chr(cp))
-                    assert not (len(nfd) >= 2 and all(ord(c) in canonical_cmap for c in nfd)), (
-                        code, f'U+{cp:04X}', chr(cp), 'composable from existing bases+marks but missing!'
-                    )
                 incomplete_locales.append(code)
 
-        assert len(complete_locales) == 141, f'Expected 141 NFC-complete locales, got {len(complete_locales)}'
-        assert len(incomplete_locales) == 7, f'Expected 7 incomplete locales, got {len(incomplete_locales)}'
+        assert len(complete_locales) == 148, f'Expected 148 NFC-complete locales, got {len(complete_locales)}'
+        assert len(incomplete_locales) == 0, f'Expected 0 incomplete locales, got {incomplete_locales}'
         assert BATCH_1_LOCALES <= set(complete_locales)
         assert BATCH_2_LOCALES <= set(complete_locales)
+        assert BATCH_3_LOCALES <= set(complete_locales)
         assert ledger['summary']['pinned_locales_total'] == 148
-        assert ledger['summary']['nfc_complete_locales'] == 141
-        assert ledger['summary']['nfd_complete_locales'] == 141
-        assert ledger['summary']['incomplete_locales'] == 7
+        assert ledger['summary']['nfc_complete_locales'] == 148
+        assert ledger['summary']['nfd_complete_locales'] == 148
+        assert ledger['summary']['incomplete_locales'] == 0
         assert ledger['summary']['existing_latin_bases_nfc_complete'] is True
         assert ledger['summary']['latin_cldr_locales_complete'] is True
+        assert ledger['summary']['all_pinned_cldr_locales_complete'] is True
 
-        # 4. Shaping, VietnameseStacks, i.below.dotless, locl, HUN/MAK kern, and zero-reflow Night parity across all 18 faces
+        # 4. Shaping, VietnameseStacks, GreekDialytikaTonos, dotless bases, locl, HUN/MAK kern, and Night parity
         audited_strings = 0
         vietnamese_3part = [
             cp for cp in range(0x1EA0, 0x1EFA)
@@ -579,10 +622,12 @@ def verify(
                 elif cp not in (0x20, 0xA0):
                     assert tt['hmtx'][gname][0] > 0 and gdef.get(gname) == 1, (style, hex(cp))
 
-            # Dotless bases: u012F.dotless and i.below.dotless
-            for extra, pre_cp in (('u012F.dotless', 0x012F), ('i.below.dotless', 0x1ECB)):
+            # Dotless bases: u012F.dotless (matches į), i.below.dotless (matches ị),
+            # and Cyrillic u0456.dotless / u0458.dotless (matching dotless ı / ȷ)
+            for extra, ref_cp in (('u012F.dotless', 0x012F), ('i.below.dotless', 0x1ECB),
+                                  ('u0456.dotless', 0x0131), ('u0458.dotless', 0x0237)):
                 assert gdef.get(extra) == 1, (style, extra)
-                assert tt['hmtx'][extra][0] == tt['hmtx'][cmap[pre_cp]][0], (style, extra)
+                assert tt['hmtx'][extra][0] == tt['hmtx'][cmap[ref_cp]][0], (style, extra)
             assert tt['hmtx']['i.below.dotless'][0] == tt['hmtx'][cmap[ord('i')]][0], style
             assert len(list(handle.outline('i.below.dotless').contours)) == 2, (style, 'i.below.dotless contours')
             assert len(list(handle.outline(cmap[0x1ECB]).contours)) == 3, (style, 'u1ECB contours')
@@ -598,6 +643,13 @@ def verify(
                 w_plain = sum(r[1] for r in handle.shape(prefix + 'i'))
                 w_igbo = sum(r[1] for r in handle.shape(prefix + 'ị́'))
                 assert w_igbo == w_plain, (style, prefix, w_igbo, w_plain)
+
+            # Belarusian/Ukrainian dotless і́ & ї́
+            assert handle.shape('і\u0301', language='uk')[0][0] == 'u0456.dotless', style
+            assert handle.shape('і\u0301', language='be')[0][0] == 'u0456.dotless', style
+            assert handle.shape('ї\u0301', language='uk') == handle.shape(
+                unicodedata.normalize('NFD', 'ї\u0301'), language='uk'
+            ), style
 
             # Every decomposable encoded character shapes identically in NFC and NFD
             for cp in sorted(cmap):
@@ -622,9 +674,29 @@ def verify(
                 ):
                     assert handle.shape(variant) == expected, (style, ch, [hex(ord(x)) for x in variant])
 
+            # GreekDialytikaTonos: ΐ and ΰ from NFD and ϊ/ϋ + acute
+            for target_ch, mid_seq in (('ΐ', 'ϊ\u0301'), ('ΰ', 'ϋ\u0301')):
+                expected = handle.shape(target_ch, language='el')
+                assert len(expected) == 1 and expected[0][0] == cmap[ord(target_ch)], (style, target_ch, expected)
+                assert handle.shape(unicodedata.normalize('NFD', target_ch), language='el') == expected, style
+                assert handle.shape(mid_seq, language='el') == expected, style
+
             # Romanian / Moldovan locl
             for lang in ('ro', 'mo'):
                 assert handle.shape('ŞşŢţ', language=lang) == handle.shape('ȘșȚț', language=lang), (style, lang)
+
+            # Serbian / Macedonian locl (upright б; italic б г д п т ѓ)
+            is_italic = 'Italic' in style
+            for lang in ('sr', 'mk'):
+                expected_bgdpt = (
+                    ['u0431.loclSRB', 'u0433.loclSRB', 'u0434.loclSRB', 'u043F.loclSRB', 'u0442.loclSRB']
+                    if is_italic else
+                    ['u0431.loclSRB', 'u0433', 'u0434', 'u043F', 'u0442']
+                )
+                assert [g for g, _, _, _ in handle.shape('бгдпт', language=lang)] == expected_bgdpt, (style, lang)
+                sh_gje = handle.shape('ѓ', language=lang)
+                assert sh_gje == handle.shape(unicodedata.normalize('NFD', 'ѓ'), language=lang), (style, lang)
+                assert sh_gje[0][0] == ('u0453.loclSRB' if is_italic else 'u0453'), (style, lang, sh_gje)
 
             # Turkish / Azerbaijani dotted-i preservation (no fi/fl ligature dropping the dot)
             for lang in ('tr', 'az'):
@@ -654,7 +726,7 @@ def verify(
                 for tag in ('GDEF', 'GSUB', 'GPOS'):
                     assert tt.getTableData(tag) == day_handle.ttfont.getTableData(tag), (style, tag)
 
-            # Audit all 141 complete CLDR 48 locales (exemplars + casing + NFC/NFD + sample)
+            # Audit all 148 complete CLDR 48 locales (exemplars + casing + NFC/NFD + sample)
             for code in complete_locales:
                 row = locales[code]
                 samples = [*test_strings(row), row['sample']]
@@ -696,13 +768,20 @@ def verify(
             'ɔ́', 'ɔ̀', 'ɔ̂', 'ɔ̌', 'ɔ̄', 'ɔ̃', 'ɔ̈', 'ɔ̱', 'ɔ̧', 'Ɔ̧',
             'ɛ́', 'ɛ̀', 'ɛ̂', 'ɛ̌', 'ɛ̄', 'ɛ̃', 'ɛ̈', 'ɛ̱', 'ɛ̱̈', 'ɛ̧',
             'ə́', 'ə̀', 'ə̂', 'ə̌', 'ə̄', 'á̱', 'í̱', 'ó̱',
+            'і́', 'ї́', 'ё́', 'а́', 'е́', 'о́', 'у́', 'ы́', 'э́', 'ю́', 'я́', 'а̂', 'е̂', 'и̂', 'о̂', 'у̂',
+            'ΐ', 'ΰ', 'Ά', 'Έ', 'Ή', 'Ί', 'Ό', 'Ύ', 'Ώ',
         )
         neighbors = ('a', 'n', 'i', 'l', '.', ',', '’', '“')
+        cyrl_neighbors = ('а', 'н', 'о', 'и', '.', '«')
+        grek_neighbors = ('α', 'ν', 'ο', 'ι', '.', '«')
         for style in ink_styles:
             handle = handles[style]
             for code in complete_locales:
                 handle.check_ink(locales[code]['sample'], language=code)
-            for text in (*VIETNAMESE_PROSE, *BATCH_2_PROSE, *stack_clusters):
+                if code in BATCH_3_LOCALES:
+                    for text in test_strings(locales[code]):
+                        handle.check_ink(text, language=code)
+            for text in (*VIETNAMESE_PROSE, *BATCH_2_PROSE, *BATCH_3_PROSE, *stack_clusters):
                 handle.check_ink(text)
             if style in ('Regular', 'Bold', 'Italic', 'Bold Italic'):
                 for cp in sorted(BATCH_1_CODEPOINTS | BATCH_2_CODEPOINTS):
@@ -710,6 +789,16 @@ def verify(
                     for nb in neighbors:
                         handle.check_ink(ch + nb)
                         handle.check_ink(nb + ch)
+                for cp in sorted(BATCH_3_CYRL_CODEPOINTS):
+                    ch = chr(cp)
+                    for nb in cyrl_neighbors:
+                        handle.check_ink(ch + nb, language='ru')
+                        handle.check_ink(nb + ch, language='ru')
+                for cp in sorted(BATCH_3_GREK_CODEPOINTS):
+                    ch = chr(cp)
+                    for nb in grek_neighbors:
+                        handle.check_ink(ch + nb, language='el')
+                        handle.check_ink(nb + ch, language='el')
 
     finally:
         for handle in handles.values():
@@ -719,18 +808,21 @@ def verify(
         'family': manifest['family'],
         'version': manifest['version'],
         'faces_verified': len(handles),
-        'encoded_codepoints': 520,
-        'glyphs_per_face': 523,
+        'encoded_codepoints': 687,
+        'glyphs_per_face': 698,
         'batch_1_added_codepoints': len(BATCH_1_CODEPOINTS),
         'batch_2_added_codepoints': len(BATCH_2_CODEPOINTS),
+        'batch_3_added_codepoints': len(BATCH_3_CODEPOINTS),
         'pinned_locales_total': 148,
         'nfc_complete_locales': len(complete_locales),
         'nfd_complete_locales': len(complete_locales),
         'incomplete_locales': len(incomplete_locales),
         'batch_1_newly_completed_locales': sorted(BATCH_1_LOCALES),
         'batch_2_newly_completed_locales': sorted(BATCH_2_LOCALES),
+        'batch_3_newly_completed_locales': sorted(BATCH_3_LOCALES),
         'existing_latin_bases_nfc_complete': True,
         'latin_cldr_locales_complete': True,
+        'all_pinned_cldr_locales_complete': True,
         'language_strings_audited': audited_strings,
     }
     if report_path is not None:
@@ -753,10 +845,10 @@ def main(argv: list[str] | None = None) -> None:
     report = verify(report_path=args.report)
     print(
         f"SEIHouse Noto {report['version']}: {report['faces_verified']} faces (OTF+WOFF2), "
-        f"{report['encoded_codepoints']} codepoints (+{report['batch_2_added_codepoints']} Batch 2), "
+        f"{report['encoded_codepoints']} codepoints (+{report['batch_3_added_codepoints']} Batch 3 Cyrl+Grek), "
         f"{report['nfc_complete_locales']}/{report['pinned_locales_total']} CLDR 48 locales NFC/NFD-complete "
-        f"(100% of pinned CLDR 48 Latin locales), VietnameseStacks + i.below.dotless + HUN/MAK kern + "
-        f"{report['language_strings_audited']:,} shaping strings verified."
+        f"(100% of pinned Latin, Cyrillic, and Greek locales), VietnameseStacks + GreekDialytikaTonos + "
+        f"SRB/MKD locl + HUN/MAK kern + {report['language_strings_audited']:,} shaping strings verified."
     )
 
 
