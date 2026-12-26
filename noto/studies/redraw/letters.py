@@ -544,6 +544,8 @@ def marks(sh):
     put('‘', turned, 54, 50)
     put('”', [raised, move(raised, gap)], 50, 54)
     put('“', [turned, move(turned, gap)], 54, 50)
+    put('ʻ', turned, 36, 32)
+    put('ʼ', raised, 32, 36)
     paren = ribbon("M190 790 C82 636 {0} 472 {0} 284 C{0} 96 82 -64 190 -218".format(s/2), lc, {0: .74, 1: .93, 2: .74})
     put('(', paren, 54, 20)
     put(')', flip_x(paren, 100), 20, 54)
@@ -792,11 +794,14 @@ def extended(sh, comma, R):
                     'A': x1-52, 'E': x1-70, 'U': mid+30, '\u25cc': mid+36}.get(base, mid)
         if kind in BELOW:
             return {'k': mid+10, 'K': mid+10, 'r': x0+s/2, 'l': x0+s/2, 't': x0+150, 'T': mid,
-                    'L': mid+10, 'R': mid+6, 's': mid, 'S': mid, 'y': mid-24}.get(base, mid)
+                    'L': mid+10, 'R': mid+6, 's': mid, 'S': mid, 'y': mid-24,
+                    'ɔ': mid-6, 'Ɔ': mid-12, 'ɛ': mid+6, 'Ɛ': mid+12}.get(base, mid)
         return {'a': mid+8, 'L': x0+S/2+26, 'l': x0+s/2, 'J': x1-S/2, 'h': x0+s/2, 'ȷ': x1-s/2,
                 'b': x0+s/2, 'k': x0+s/2, 'þ': x0+s/2, 'ſ': x0+s/2, 'ŀ': x0+s/2,
                 'd': x1-s/2, 'r': mid-12, 't': x0+132, 'f': (x0+268 if sh.italic else mid+28),
-                'g': mid-20, 'c': mid+10, 'C': mid+22, 'G': mid+16, 'Ŀ': x0+S/2+26}.get(base, mid)
+                'g': mid-20, 'c': mid+10, 'C': mid+22, 'G': mid+16, 'Ŀ': x0+S/2+26,
+                'ɔ': mid-10, 'Ɔ': mid-20, 'ɛ': mid+8, 'Ɛ': mid+16, 'ɑ': mid-6, 'Ɑ': mid-10,
+                'ɓ': x0+s/2+32, 'ɗ': x1-s/2-52, 'ɖ': x0+240, 'ƒ': (x0+268 if sh.italic else mid+24)}.get(base, mid)
 
     def compose(ch, base, kind):
         if base in 'ij' and kind not in BELOW:
@@ -901,6 +906,7 @@ def extended(sh, comma, R):
               bar((176, 596), (396, 694), h*.74)], 40, 40)
     for ch, base, x0, x1, y, style in [('đ', 'd', 250, 540, 612, lc), ('ħ', 'h', -52, 250, 612, lc),
                                        ('Đ', 'D', -40, 300, 366-uc.thin*.44, uc), ('Ð', 'D', -40, 300, 366-uc.thin*.44, uc),
+                                       ('Ɖ', 'D', -40, 300, 366-uc.thin*.44, uc),
                                        ('ŧ', 't', 60, 300, 250, lc), ('Ŧ', 'T', 120, 416, 330, uc), ('Ħ', 'H', -40, 600, 520, uc)]:
         width, path = g[base]
         bx = path.bounds[0]
@@ -958,6 +964,7 @@ def extended(sh, comma, R):
     if sh.italic:
         n_lc = move(g['n'][1], -g['n'][1].bounds[0])
     put('ŉ', [move(ap, -ax0), move(n_lc, dx_n)], 44, 68)
+    extended_latin_atoms(sh)
 
     # Dotted circle for isolated combining-mark inspection.
     dc_r = 25*wt**.55
@@ -1002,7 +1009,7 @@ def extended(sh, comma, R):
         sh.mark_defs[chr(code)] = dict(kind=mcls, attach=attach, stack=stack)
 
     # Attachment anchors on every base letter and dotted circle (Pass 1: roots, Pass 2: composed).
-    for ch in [c for c in g if ((c.isalpha() and c not in 'ªº') or c == '\u25cc') and c not in composed_meta]:
+    for ch in [c for c in g if ((c.isalpha() and c not in 'ªºʻʼ') or c == '\u25cc') and c not in composed_meta]:
         _, path = g[ch]
         ref_path = sh.ghosts.get(ch, path)
         x0, _, x1, _ = ref_path.bounds
@@ -1010,7 +1017,7 @@ def extended(sh, comma, R):
         top_x = anchor(ch, 'acute', x0, x1)
         top_y = (X+62 if real_y1 <= X+OV+16 else CAP+46 if real_y1 <= CAP+OV+16
                  else ASC+34 if real_y1 <= ASC+OV+8 else real_y1+36)
-        bottom_x = (x0+96 if sh.italic else (x0+x1)/2) if ch == 'f' else anchor(ch, 'commabelow', x0, x1)
+        bottom_x = (x0+96 if sh.italic else (x0+x1)/2) if ch in ('f', 'ƒ') else anchor(ch, 'commabelow', x0, x1)
         bottom_y = 0 if real_y0 >= -20 else real_y0 - 20
         anchors = dict(top=(top_x, top_y), bottom=(bottom_x, bottom_y))
         if ch in 'aeiouyAEIOUYı\u25cc':
@@ -1036,3 +1043,290 @@ def extended(sh, comma, R):
             anchors['top'] = (anchors['top'][0], max(base_anc['top'][1], real_y1+34))
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         sh.base_anchors[ch] = anchors
+
+
+def extended_latin_atoms(sh):
+    """Batch 2 Pan-African and extended Latin base atoms (original Redraw 02 drawings).
+
+    Adds 26 drawn letters alongside Ɖ (barred D) and ʻ/ʼ (spacing modifiers), completing
+    100% of CLDR 48 Latin locales in languages.json (141/141 Latin, 141/148 total).
+    """
+    lc, uc = sh.lc, sh.uc
+    s, h, hv = lc.thick, lc.thin, sh.heavy
+    S, uh = uc.thick, uc.thin
+    top, bot = X+OV-h/2, -OV+h/2
+    utop, ubot = CAP+OV-uh/2, -OV+uh/2
+    ft, fb = CAP-uh/2, uh/2
+    uc_cross = uh*(.47 - .08*hv)
+    N, B = 74, 40
+    UN, UB = 88, 50
+    put = sh.put
+
+    # Italic exit-stroke helper matching cursive() for lowercase hooked stems.
+    foot = h/2-6
+    short = 1 - .5*hv
+    bend, reach, flick = foot + 1.12*s, .8*s*short, .54*s*short
+
+    def exit_tail(cx):
+        return (f" C{cx} {foot+.5*(bend-foot)} {cx+.45*reach} {foot} {cx+reach} {foot} "
+                f"C{cx+reach+.44*flick} {foot} {cx+reach+.78*flick} {foot+.06*s} {cx+reach+flick} {foot+.16*s}")
+
+    # ẞ (U+1E9E): Capital Sharp S — domed roof breaking cleanly into a generous lower bowl.
+    ss_mid = .94 - .16*hv
+    ss_upper = ribbon(
+        f"M{S/2} 0 L{S/2} 472 C{S/2} 620 132 {utop} 266 {utop} C384 {utop} 458 628 458 552 "
+        f"C458 486 404 438 308 386", uc, {2: .96, 4: ss_mid}
+    )
+    ss_lower = ribbon(
+        f"M308 386 C394 350 524 294 524 176 C524 72 442 {ubot} 336 {ubot} C278 {ubot} 232 32 198 52",
+        uc, {0: ss_mid, 1: 1.0 - .08*hv, 3: 1.04}
+    )
+    put('ẞ', [ss_upper, ss_lower], UN, 40, uc)
+
+    # ɔ / Ɔ (U+0254 / U+0186): Open O — horizontal reflection of c / C.
+    c_raw = ribbon(
+        f"M440 392 C402 458 340 {top} 270 {top} C140 {top} {s/2} 400 {s/2} {X/2} "
+        f"C{s/2} 120 140 {bot} 272 {bot} C344 {bot} 406 60 448 122",
+        lc, {0: 1.06, 4: 1.06}
+    )
+    c_raw = minus(minus(c_raw, rect(424, X/2, 700, 700)), rect(432, -100, 700, X/2))
+    put('ɔ', flip_x(c_raw, 220), 30, B)
+
+    C_d = (f"M606 548 C552 630 470 {utop} 378 {utop} C186 {utop} {S/2+1} 546 {S/2+1} {CAP/2} "
+           f"C{S/2+1} 154 186 {ubot} 380 {ubot} C474 28 554 76 614 152")
+    C_raw = ribbon(C_d, uc, {0: 1.05, 4: 1.05})
+    C_raw = minus(minus(C_raw, rect(598, CAP/2, 900, 900)), rect(606, -100, 900, CAP/2))
+    put('Ɔ', flip_x(C_raw, 305), 34, UB, uc)
+
+    # ə / Ə (U+0259 / U+018F): Schwa — 180-degree rotated e construction at x-height and cap-height.
+    ew = 490 + 14*hv
+    ey = 238 - 20*hv
+    e_cross = h*(.88 - .24*hv)
+    e_cut = ew - 15
+    e_raw = ribbon(
+        f"M{e_cut+26} 100 C{e_cut-28} 44 {352+8*hv} {bot} {264+4*hv} {bot} C138 {bot} {s/2} 120 {s/2} {X/2+2} "
+        f"C{s/2} 400 136 {top} {254+4*hv} {top} C{374+10*hv} {top} {ew-s/2} 404 {ew-s/2} 294 L{ew-s/2} {ey}",
+        lc, {0: .98 - .10*hv, 4: 1 - .16*hv}
+    )
+    e_raw = minus(e_raw, rect(e_cut, -100, 700, 176))
+    put('ə', rotate180(union(e_raw, rect(s/2, ey, ew-s/2, ey+e_cross)), ew/2, X/2), B-2, B)
+
+    ew_u = 640 + 18*hv
+    ey_u = 324 - 24*hv
+    ec_u = uh*(.88 - .22*hv)
+    ecut_u = ew_u - 18
+    e_cap = ribbon(
+        f"M{ecut_u+34} 136 C{ecut_u-36} 58 {458+10*hv} {ubot} {344+6*hv} {ubot} C176 {ubot} {S/2} 162 {S/2} {CAP/2+4} "
+        f"C{S/2} 540 174 {utop} {332+6*hv} {utop} C{490+14*hv} {utop} {ew_u-S/2} 544 {ew_u-S/2} 396 L{ew_u-S/2} {ey_u}",
+        uc, {0: .98 - .10*hv, 4: 1 - .14*hv}
+    )
+    e_cap = minus(e_cap, rect(ecut_u, -100, 900, 236))
+    put('Ə', rotate180(union(e_cap, rect(S/2, ey_u, ew_u-S/2, ey_u+ec_u)), ew_u/2, CAP/2), UB-2, UB, uc)
+
+    # ɛ / Ɛ (U+025B / U+0190): Open E — rounded double bowl open to the right.
+    me_lc = .90 - .18*hv
+    ym_lc = 274 - 4*hv
+    eps_lc = union(
+        ribbon(f"M56 446 C100 490 156 {top} 224 {top} C312 {top} {368+10*hv} 458 {368+10*hv} 392 "
+               f"C{368+10*hv} 324 312 {ym_lc} 214 {ym_lc} L168 {ym_lc}", lc, {0: 1.04, 3: me_lc, 4: me_lc}),
+        ribbon(f"M168 {ym_lc} L222 {ym_lc} C332 {ym_lc} {396+12*hv} 224 {396+12*hv} 146 "
+               f"C{396+12*hv} 62 320 {bot} 212 {bot} C138 {bot} 80 44 30 96", lc, {0: me_lc, 1: me_lc, 4: 1.04}),
+    )
+    eps_lc = minus(minus(eps_lc, rect(-150, 380, 62, 640)), rect(-150, -100, 42, 160))
+    put('ɛ', flip_x(eps_lc, 220), B, 28)
+
+    me_uc = .90 - .18*hv
+    ym_uc = 374 - 6*hv
+    eps_uc = union(
+        ribbon(f"M64 600 C124 656 202 {utop} 296 {utop} C414 {utop} {486+14*hv} 620 {486+14*hv} 532 "
+               f"C{486+14*hv} 444 414 {ym_uc} 282 {ym_uc} L224 {ym_uc}", uc, {0: 1.04, 3: me_uc, 4: me_uc}),
+        ribbon(f"M224 {ym_uc} L294 {ym_uc} C438 {ym_uc} {522+16*hv} 308 {522+16*hv} 202 "
+               f"C{522+16*hv} 86 424 {ubot} 280 {ubot} C180 {ubot} 102 58 34 126", uc, {0: me_uc, 1: me_uc, 4: 1.04}),
+    )
+    eps_uc = minus(minus(eps_uc, rect(-160, 520, 74, 820)), rect(-160, -120, 48, 210))
+    put('Ɛ', flip_x(eps_uc, 285), UB, 32, uc)
+
+    # ɑ / Ɑ (U+0251 / U+2C6D): Latin Alpha — single-storey a at x-height and cap-height.
+    aw_a = 478 + 14*hv
+    a_bowl_d = reflect(xform(
+        f"M{s/2+3} {top-150} C{s/2+34} {top-58} 150 {top} 258 {top} "
+        f"C380 {top} {494-s/2} 406 {494-s/2} {X/2} C{494-s/2} 114 380 {bot} 258 {bot} "
+        f"C150 {bot} {s/2+34} {bot+58} {s/2+3} {bot+150}", sx=aw_a/494), aw_a/2)
+    put('ɑ', [ribbon(a_bowl_d, lc, {0: .52, 2: 1.02 - .06*hv, 4: .52}), rect(aw_a-s, 0, aw_a, X)], B, N)
+
+    aw_A = 636 + 16*hv
+    A_bowl_d = reflect(
+        f"M{S/2+4} {utop-196} C{S/2+44} {utop-74} 194 {utop} 330 {utop} "
+        f"C490 {utop} {aw_A-S/2} 546 {aw_A-S/2} {CAP/2} "
+        f"C{aw_A-S/2} 154 490 {ubot} 330 {ubot} C194 {ubot} {S/2+44} {ubot+74} {S/2+4} {ubot+196}", aw_A/2)
+    put('Ɑ', [ribbon(A_bowl_d, uc, {0: .52, 2: 1.03 - .06*hv, 4: .52}), rect(aw_A-S, 0, aw_A, CAP)], UB, UN, uc)
+
+    # Shared bowls for hooked/tailed b and d forms.
+    bw = 494
+    bowl_d = (f"M{s/2+3} {top-150} C{s/2+34} {top-58} 150 {top} 258 {top} C380 {top} {bw-s/2} 406 {bw-s/2} {X/2} "
+              f"C{bw-s/2} 114 380 {bot} 258 {bot} C150 {bot} {s/2+34} {bot+58} {s/2+3} {bot+150}")
+    taper = {0: .52, 2: 1.02, 4: .52}
+    d_bowl = ribbon(reflect(bowl_d, bw/2), lc, taper)
+
+    # Shared top-left hook for capital Ɓ and Ɗ.
+    hook_L = ribbon(
+        f"M{S/2} 556 C{S/2} 650 {S/2-34} {utop} {S/2-96} {utop} C{S/2-136} {utop} {S/2-164} 662 {S/2-176} 618",
+        uc, {0: .92, 2: 1.0}
+    )
+
+    # Ɓ / ɓ (U+0181 / U+0253): B with hook.
+    b_mid = 372 - 6*hv
+    b_mids = .93 - .30*hv
+    put('Ɓ', [rect(0, 0, S, CAP - uh/2), hook_L,
+              ribbon(f"M{S/2} {ft} L300 {ft} C424 {ft} {492+12*hv} 610 {492+12*hv} 518 C{492+12*hv} 428 424 {b_mid} 304 {b_mid} L{S/2} {b_mid}",
+                     uc, {2: 1.0 - .12*hv, 3: b_mids, 4: b_mids}),
+              ribbon(f"M{S/2} {b_mid} L322 {b_mid} C458 {b_mid} 532 314 532 204 C532 96 452 {fb} 316 {fb} L{S/2} {fb}",
+                     uc, {0: b_mids, 1: b_mids, 2: 1.02 - .10*hv})], 26, 40, uc)
+    b_hook_stem = ribbon(
+        f"M{s/2} 0 L{s/2} 598 C{s/2} 676 {s/2+44} {ASC+OV-h/2} {s/2+114} {ASC+OV-h/2} "
+        f"C{s/2+144} {ASC+OV-h/2} {s/2+172} 706 {s/2+194} 696", lc, {3: 1.05}
+    )
+    put('ɓ', [b_hook_stem, ribbon(bowl_d, lc, taper)], N, B)
+
+    # Ɗ / ɗ (U+018A / U+0257): D with hook.
+    dw = 664
+    put('Ɗ', [rect(0, 0, S, CAP - uh/2), hook_L,
+              ribbon(f"M{S/2} {ft} L286 {ft} C500 {ft} {dw-S/2-1} 556 {dw-S/2-1} {CAP/2} "
+                     f"C{dw-S/2-1} 144 500 {fb} 286 {fb} L{S/2} {fb}", uc, {2: 1.03})], 26, UB, uc)
+    rc_d = bw - s/2
+    d_hook_top = ribbon(
+        f"M{rc_d} 0 L{rc_d} 598 C{rc_d} 676 {rc_d+44} {ASC+OV-h/2} {rc_d+114} {ASC+OV-h/2} "
+        f"C{rc_d+144} {ASC+OV-h/2} {rc_d+172} 706 {rc_d+194} 696", lc, {3: 1.05}
+    )
+    if sh.italic:
+        d_hook_it = ribbon(
+            f"M{rc_d+194} 696 C{rc_d+172} 706 {rc_d+144} {ASC+OV-h/2} {rc_d+114} {ASC+OV-h/2} "
+            f"C{rc_d+44} {ASC+OV-h/2} {rc_d} 676 {rc_d} 598 L{rc_d} {bend}" + exit_tail(rc_d),
+            lc, {0: 1.05, 5: .9}
+        )
+        put('ɗ', [d_bowl, d_hook_it], B, 14, ghost=[d_bowl, d_hook_top])
+    else:
+        put('ɗ', [d_bowl, d_hook_top], B, 14)
+
+    # ɖ (U+0256): d with rightward descender tail (Ewe).
+    d_tail = ribbon(
+        f"M{rc_d} {ASC} L{rc_d} -66 C{rc_d} -144 {rc_d+58} {DESC+h/2} {rc_d+126} {DESC+h/2} "
+        f"C{rc_d+152} {DESC+h/2} {rc_d+172} -168 {rc_d+192} -158", lc, {3: .96}
+    )
+    put('ɖ', [d_bowl, d_tail], B, 22)
+
+    # Ƒ / ƒ (U+0191 / U+0192): F with hook (Ewe).
+    f_cap_stem = ribbon(
+        f"M{S/2} {CAP} L{S/2} -54 C{S/2} -138 {S/2-52} {DESC+uh/2} {S/2-134} {DESC+uh/2} "
+        f"C{S/2-168} {DESC+uh/2} {S/2-196} -168 {S/2-218} -154", uc, {3: 1.04}
+    )
+    put('Ƒ', [f_cap_stem, rect(S/2, CAP-uh, 402, CAP), rect(S/2, 346-uc_cross, 364, 346+uc_cross)], 26, 24, uc)
+    cx_f = 150
+    f_cross = h*(.9 - .16*hv)
+    f_hook = ribbon(
+        f"M{cx_f-170} -152 C{cx_f-152} -164 {cx_f-132} {DESC+h/2} {cx_f-106} {DESC+h/2} "
+        f"C{cx_f-40} {DESC+h/2} {cx_f} -142 {cx_f} -64 L{cx_f} 598 "
+        f"C{cx_f} 676 {cx_f+44} {ASC+OV-h/2} {cx_f+114} {ASC+OV-h/2} C{cx_f+142} {ASC+OV-h/2} {cx_f+166} 708 {cx_f+188} 700",
+        lc, {0: 1.0, 5: 1.05}
+    )
+    put('ƒ', [f_hook, rect(22, X-f_cross, 304, X)], 20, -2, ref=(22, None))
+
+    # Ɣ / ɣ (U+0194 / U+0263): African Latin Gamma — open arms crossing into a teardrop descender loop.
+    gl_s = .84 - .12*hv
+    g_lc_bot = DESC + h*.44
+    g_lc_r_hw = 88 + 12*hv
+    g_lc_l = ribbon(
+        f"M40 544 C104 368 188 184 252 64 C308 -34 {252+g_lc_r_hw} -84 {252+g_lc_r_hw} -124 "
+        f"C{252+g_lc_r_hw} -168 {252+g_lc_r_hw*.58} {g_lc_bot} 252 {g_lc_bot}",
+        lc, {0: .96, 1: .90, 2: gl_s, 3: gl_s}
+    )
+    g_lc_r = ribbon(
+        f"M252 {g_lc_bot} C{252-g_lc_r_hw*.58} {g_lc_bot} {252-g_lc_r_hw} -168 {252-g_lc_r_hw} -124 "
+        f"C{252-g_lc_r_hw} -84 196 -34 252 64 C316 184 400 368 464 544",
+        lc, {0: gl_s, 1: gl_s, 2: .88, 3: .94}
+    )
+    put('ɣ', keep(union(g_lc_l, g_lc_r), y1=X), 18, 18)
+
+    gu_s = .84 - .12*hv
+    g_uc_bot = DESC + uh*.44
+    g_uc_hw = 108 + 16*hv
+    g_uc_l = ribbon(
+        f"M42 728 C122 486 226 228 310 80 C380 -34 {310+g_uc_hw} -86 {310+g_uc_hw} -126 "
+        f"C{310+g_uc_hw} -170 {310+g_uc_hw*.58} {g_uc_bot} 310 {g_uc_bot}",
+        uc, {0: .96, 1: .90, 2: gu_s, 3: gu_s}
+    )
+    g_uc_r = ribbon(
+        f"M310 {g_uc_bot} C{310-g_uc_hw*.58} {g_uc_bot} {310-g_uc_hw} -170 {310-g_uc_hw} -126 "
+        f"C{310-g_uc_hw} -86 240 -34 310 80 C394 228 498 486 578 728",
+        uc, {0: gu_s, 1: gu_s, 2: .88, 3: .94}
+    )
+    put('Ɣ', keep(union(g_uc_l, g_uc_r), y1=CAP), 12, 12, uc)
+
+    # Ƙ / ƙ (U+0198 / U+0199): K with hook on upper-right arm (Hausa).
+    k_lc_arm = ribbon(
+        f"M{s/2} 150 L292 420 C330 458 358 {top} 400 {top} C436 {top} 460 492 474 456",
+        lc, {0: .92, 1: .94, 2: 1.0, 3: .94}
+    )
+    put('ƙ', [rect(0, 0, s, ASC), k_lc_arm, bar((192, 318), (406, 0), s, 'perp', 'h')], N, 12)
+
+    k_uc_arm = ribbon(
+        f"M{S/2} 252 L404 590 C448 634 482 {utop} 532 {utop} C574 {utop} 602 664 618 622",
+        uc, {0: .94, 1: .94, 2: 1.0, 3: .96}
+    )
+    put('Ƙ', [rect(0, 0, S, CAP), k_uc_arm, bar((244, 428), (548, 0), S+1, 'perp', 'h')], UN, 10, uc)
+
+    # Ɲ / ɲ (U+019D / U+0272): N with left descender hook.
+    nw_l = 366 + s
+    n_left_hook = ribbon(
+        f"M{s/2} {X} L{s/2} -70 C{s/2} -144 {s/2-42} {DESC+h/2} {s/2-114} {DESC+h/2} "
+        f"C{s/2-140} {DESC+h/2} {s/2-162} -170 {s/2-182} -160", lc, {3: 1.05}
+    )
+    if sh.italic:
+        arch_base = ribbon(arch_d(s/2+3, nw_l-s/2, top, 222), lc, {0: .54})
+        arch_it = ribbon(arch_d(s/2+3, nw_l-s/2, top, 222, down=bend) + exit_tail(nw_l-s/2), lc, {0: .54, 5: .9})
+        put('ɲ', [n_left_hook, arch_it], 24, N-6, ref=(-80, nw_l), ghost=[n_left_hook, arch_base])
+    else:
+        put('ɲ', [n_left_hook, ribbon(arch_d(s/2+3, nw_l-s/2, top), lc, {0: .54})], 24, N-6, ref=(-80, nw_l))
+
+    nw_U = 594
+    lc_U = (S-6)/2
+    N_left_hook = ribbon(
+        f"M{lc_U} {CAP} L{lc_U} -54 C{lc_U} -138 {lc_U-52} {DESC+uh/2} {lc_U-134} {DESC+uh/2} "
+        f"C{lc_U-168} {DESC+uh/2} {lc_U-196} -168 {lc_U-218} -154", uc.but(thick=S-6), {3: 1.04}
+    )
+    put('Ɲ', [N_left_hook, rect(nw_U-S+6, 0, nw_U, CAP),
+              keep(bar((50, CAP+12), (nw_U-50, -12), S+2, 'h', 'h'), y0=0, y1=CAP)], 24, UN-2, uc, ref=(-100, nw_U))
+
+    # Ʋ / ʋ (U+01B2 / U+028B): Rounded script V with top hooks (Ewe, Choctaw).
+    v_lc = ribbon(
+        f"M14 434 C42 486 78 {top} 118 {top} C166 {top} 174 440 174 374 L174 214 "
+        f"C174 94 222 {bot} 302 {bot} C384 {bot} 436 94 436 214 L436 376 "
+        f"C436 452 406 {top} 364 {top} C334 {top} 312 482 296 446",
+        lc, {0: .94, 2: .94, 4: 1.0, 7: .92, 8: .88}
+    )
+    put('ʋ', v_lc, 24, 26)
+
+    v_uc = ribbon(
+        f"M18 590 C54 656 100 {utop} 152 {utop} C214 {utop} 222 596 222 510 L222 286 "
+        f"C222 124 286 {ubot} 392 {ubot} C500 {ubot} 568 124 568 286 L568 514 "
+        f"C568 612 532 {utop} 478 {utop} C440 {utop} 412 652 392 606",
+        uc, {0: .94, 2: .94, 4: 1.02, 7: .92, 8: .88}
+    )
+    put('Ʋ', v_uc, 28, 30, uc)
+
+    # Ƴ / ƴ (U+01B3 / U+01B4): Y with hook on upper-right arm (Fula, Hausa).
+    y_hook_tail = ribbon(
+        f"M532 456 C512 496 484 {top} 448 {top} C404 {top} 378 468 352 400 "
+        f"L236 16 C204 -74 172 -128 120 -156 C92 -171 62 -174 30 -168",
+        lc, {0: .94, 2: .93, 3: .93, 5: 1.08}
+    )
+    put('ƴ', [bar((46, X), (234, 18), s-2, 'h', 'perp'), y_hook_tail], 18, 16, ref=(1, None))
+
+    yw = 584
+    Y_hook_arm = ribbon(
+        f"M{yw/2} 318 L484 590 C516 640 548 {utop} 596 {utop} C636 {utop} 662 664 678 622",
+        uc, {0: .92, 1: .94, 2: 1.0, 3: .96}
+    )
+    put('Ƴ', [bar((44, CAP), (yw/2, 318), S-1, 'h', 'perp'), Y_hook_arm,
+              rect(yw/2-S/2, 0, yw/2+S/2, 338)], 8, 10, uc)
+

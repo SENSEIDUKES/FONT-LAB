@@ -18,14 +18,16 @@ class NotoVerifyTests(unittest.TestCase):
             report = verify(report_path=report_path)
             self.assertEqual(json.loads(report_path.read_text(encoding='utf-8')), report)
         self.assertEqual(report['faces_verified'], 18)
-        self.assertEqual(report['encoded_codepoints'], 491)
-        self.assertEqual(report['glyphs_per_face'], 494)
+        self.assertEqual(report['encoded_codepoints'], 520)
+        self.assertEqual(report['glyphs_per_face'], 523)
         self.assertEqual(report['batch_1_added_codepoints'], 126)
+        self.assertEqual(report['batch_2_added_codepoints'], 29)
         self.assertEqual(report['pinned_locales_total'], 148)
-        self.assertEqual(report['nfc_complete_locales'], 114)
-        self.assertEqual(report['nfd_complete_locales'], 114)
-        self.assertEqual(report['incomplete_locales'], 34)
+        self.assertEqual(report['nfc_complete_locales'], 141)
+        self.assertEqual(report['nfd_complete_locales'], 141)
+        self.assertEqual(report['incomplete_locales'], 7)
         self.assertTrue(report['existing_latin_bases_nfc_complete'])
+        self.assertTrue(report['latin_cldr_locales_complete'])
 
     def test_verify_rejects_overclaimed_depth_omitted_script_or_false_locale_status(self):
         base = load_ledger(LEDGER_PATH)
@@ -48,9 +50,9 @@ class NotoVerifyTests(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 verify(ledger_path=bad_path)
 
-            # 3. Claiming an incomplete locale (e.g. Hausa) is NFC-complete must fail.
+            # 3. Claiming an incomplete locale (e.g. Russian Cyrillic) is NFC-complete must fail.
             false_locale = copy.deepcopy(base)
-            false_locale['locales']['ha']['nfc_complete'] = True
+            false_locale['locales']['ru']['nfc_complete'] = True
             bad_path.write_text(json.dumps(false_locale), encoding='utf-8')
             with self.assertRaises(AssertionError):
                 verify(ledger_path=bad_path)

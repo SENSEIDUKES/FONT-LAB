@@ -70,12 +70,16 @@ class RedrawTests(unittest.TestCase):
 
     def test_every_glyph_is_a_clean_outline_inside_the_line(self):
         required = (set(range(0x20, 0x7F)) | (set(range(0xA0, 0x100)) - {0xAD}) | set(range(0x100, 0x180))
-                    | {0x01A0, 0x01A1, 0x01AF, 0x01B0} | set(range(0x1EA0, 0x1EFA)))
+                    | {0x01A0, 0x01A1, 0x01AF, 0x01B0} | set(range(0x1EA0, 0x1EFA))
+                    | {0x0181, 0x0186, 0x0189, 0x018A, 0x018F, 0x0190, 0x0191, 0x0192,
+                       0x0194, 0x0198, 0x0199, 0x019D, 0x01B2, 0x01B3, 0x01B4,
+                       0x0251, 0x0253, 0x0254, 0x0256, 0x0257, 0x0259, 0x025B, 0x0263,
+                       0x0272, 0x028B, 0x02BB, 0x02BC, 0x1E9E, 0x2C6D})
         for style, font in self.fonts.items():
             cmap = font.getBestCmap()
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
-            self.assertGreaterEqual(len(cmap), 491)
-            self.assertFalse(required - set(cmap), f'{style} missing Latin/Vietnamese codepoints')
+            self.assertGreaterEqual(len(cmap), 520)
+            self.assertFalse(required - set(cmap), f'{style} missing Latin/Vietnamese/Pan-African codepoints')
             for name in font.getGlyphOrder():
                 with self.subTest(style=style, glyph=name):
                     advance = font['hmtx'][name][0]

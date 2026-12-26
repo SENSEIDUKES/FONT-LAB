@@ -1,14 +1,15 @@
 {
   "schema": 1,
   "family": "SEIHouse Noto",
-  "version": "0.015",
+  "version": "0.016",
   "unicode_baseline": "16.0.0",
   "unicode_forward_tracking": "17.0.0",
   "cldr_baseline": "48",
   "locales_source": "languages.json",
   "summary": {
-    "encoded_codepoints": 491,
+    "encoded_codepoints": 520,
     "batch_1_added_codepoints": 126,
+    "batch_2_added_codepoints": 29,
     "unicode_16_scripts_total": 168,
     "unicode_17_scripts_total": 172,
     "tier_counts_u16": {
@@ -26,14 +27,14 @@
       "L4": 0
     },
     "pinned_locales_total": 148,
-    "nfc_complete_locales": 114,
-    "nfd_complete_locales": 114,
-    "incomplete_locales": 34,
+    "nfc_complete_locales": 141,
+    "nfd_complete_locales": 141,
+    "incomplete_locales": 7,
     "locales_by_script": {
       "Latn": {
         "total": 141,
-        "nfc_complete": 114,
-        "incomplete": 27
+        "nfc_complete": 141,
+        "incomplete": 0
       },
       "Cyrl": {
         "total": 6,
@@ -46,7 +47,8 @@
         "incomplete": 1
       }
     },
-    "existing_latin_bases_nfc_complete": true
+    "existing_latin_bases_nfc_complete": true,
+    "latin_cldr_locales_complete": true
   },
   "tier_s": {
     "Zyyy": {
@@ -507,9 +509,9 @@
       "tier": "1",
       "unicode_version": "16.0.0",
       "depth": "L2",
-      "pinned_locales_complete": 114,
+      "pinned_locales_complete": 141,
       "pinned_locales_total": 141,
-      "note": "Batch 1 complete: 114/141 pinned CLDR 48 Latin locales (every existing Latin base, including Vietnamese U+1EA0-1EF9 + OoUu, Irish, Scottish Gaelic, Asturian, Yoruba, Igbo, Walloon, Lithuanian, Kalaallisut, Nigerian Pidgin, and Obolo) pass NFC==NFD shaping and contour clearance across all 18 faces. 27 Latin locales await modifier apostrophes or Pan-African/extended base strokes; physical device Gate 8 and native-reader Gate 9 remain ahead."
+      "note": "Batch 2 complete: all 141/141 pinned CLDR 48 Latin locales in languages.json (including Vietnamese U+1EA0-1EF9 + OoUu, Celtic/Romance/Baltic/West-African precomposed Latin, Pan-African & extended Latin atoms ƁɓƆɔƉɖƊɗƏəƐɛƑƒƔɣƘƙƝɲƲʋƳƴⱭɑẞ, Uzbek/Breton/Hausa/Chickasaw modifier apostrophes ʻʼ, Romanian/Moldovan locl, and Hungarian/Makhuwa TT/TY kerning) pass NFC==NFD shaping and contour clearance across all 18 faces. Physical device Gate 8 and native-reader Gate 9 remain ahead."
     },
     "Lepc": {
       "name": "Lepcha",
@@ -1149,21 +1151,11 @@
     "ha": {
       "name": "Hausa",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0181",
-        "U+018A",
-        "U+0198",
-        "U+0199",
-        "U+01B3",
-        "U+01B4",
-        "U+0253",
-        "U+0257",
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ku": {
       "name": "Kurdish (Kurmanji, Latin)",
@@ -1195,14 +1187,11 @@
     "uz": {
       "name": "Uzbek (Latin)",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+02BB",
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "sk": {
       "name": "Slovak",
@@ -1315,7 +1304,6 @@
       "depth": "L0",
       "batch": null,
       "missing_nfc": [
-        "U+02BC",
         "U+0401",
         "U+0404",
         "U+0406",
@@ -1873,18 +1861,11 @@
     "ff": {
       "name": "Fula (Latin)",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0181",
-        "U+018A",
-        "U+01B3",
-        "U+01B4",
-        "U+0253",
-        "U+0257"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "mg": {
       "name": "Malagasy",
@@ -2447,13 +2428,11 @@
     "br": {
       "name": "Breton",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "gv": {
       "name": "Manx",
@@ -2665,14 +2644,11 @@
     "gl": {
       "name": "Galician",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0251",
-        "U+2C6D"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ast": {
       "name": "Asturian",
@@ -2686,13 +2662,11 @@
     "nds": {
       "name": "Low German",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+1E9E"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "wa": {
       "name": "Walloon",
@@ -2706,14 +2680,11 @@
     "az": {
       "name": "Azerbaijani",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+018F",
-        "U+0259"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "yo": {
       "name": "Yoruba",
@@ -2727,68 +2698,38 @@
     "ak": {
       "name": "Akan",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0254",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ee": {
       "name": "Ewe",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0189",
-        "U+0190",
-        "U+0191",
-        "U+0192",
-        "U+0194",
-        "U+01B2",
-        "U+0254",
-        "U+0256",
-        "U+025B",
-        "U+0263",
-        "U+028B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "bm": {
       "name": "Bambara",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+019D",
-        "U+0254",
-        "U+025B",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ln": {
       "name": "Lingala",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0254",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "vmw": {
       "name": "Makhuwa",
@@ -2820,79 +2761,47 @@
     "bss": {
       "name": "Akoose",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+018F",
-        "U+0190",
-        "U+0254",
-        "U+0259",
-        "U+025B",
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "dje": {
       "name": "Zarma",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+019D",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "dua": {
       "name": "Duala",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0181",
-        "U+0186",
-        "U+018A",
-        "U+0190",
-        "U+0253",
-        "U+0254",
-        "U+0257",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ewo": {
       "name": "Ewondo",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+018F",
-        "U+0190",
-        "U+0254",
-        "U+0259",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "gaa": {
       "name": "Ga",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0254",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "kcg": {
       "name": "Tyap",
@@ -2906,160 +2815,101 @@
     "khq": {
       "name": "Koyra Chiini",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+019D",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "kkj": {
       "name": "Kako",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0181",
-        "U+0186",
-        "U+018A",
-        "U+0190",
-        "U+0253",
-        "U+0254",
-        "U+0257",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "kpe": {
       "name": "Kpelle",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0181",
-        "U+0186",
-        "U+018F",
-        "U+0190",
-        "U+0194",
-        "U+019D",
-        "U+0253",
-        "U+0254",
-        "U+0259",
-        "U+025B",
-        "U+0263",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "lu": {
       "name": "Luba-Katanga",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0254",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "mgo": {
       "name": "Metaʼ",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+018F",
-        "U+0254",
-        "U+0259",
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "nus": {
       "name": "Nuer",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0194",
-        "U+0254",
-        "U+025B",
-        "U+0263"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "ses": {
       "name": "Koyraboro Senni",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+019D",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "twq": {
       "name": "Tasawaq",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+019D",
-        "U+0272"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "yav": {
       "name": "Yangben",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+0186",
-        "U+0190",
-        "U+0254",
-        "U+025B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "cho": {
       "name": "Choctaw",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+01B2",
-        "U+028B"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     },
     "cic": {
       "name": "Chickasaw",
       "script": "Latn",
-      "nfc_complete": false,
-      "nfd_complete": false,
-      "depth": "L0",
-      "batch": null,
-      "missing_nfc": [
-        "U+02BC"
-      ]
+      "nfc_complete": true,
+      "nfd_complete": true,
+      "depth": "L2",
+      "batch": 2,
+      "missing_nfc": []
     }
   }
 }

@@ -26,7 +26,7 @@ import letters  # noqa: E402
 import spacing  # noqa: E402
 
 UPM = 1000
-VERSION = '0.015'
+VERSION = '0.016'
 STATUS = 'current'
 FAMILY = 'SEIHouse Noto'
 WEIGHTS = [dict(name='Light', weight=.86, cls=300), dict(name='Regular', weight=1.0, cls=400),
@@ -125,6 +125,8 @@ def build_features(source, groups, layout, pairs, exceptions):
         'languagesystem latn MOL;',
         'languagesystem latn TRK;',
         'languagesystem latn AZE;',
+        'languagesystem latn HUN;',
+        'languagesystem latn MAK;',
     ]
     for kind, items in by_kind.items():
         lines.append(f'@{kind.upper()} = [{" ".join(name for name, _ in items)}];')
@@ -247,7 +249,7 @@ def build_features(source, groups, layout, pairs, exceptions):
     members = {}
     for composite, base in groups.items():
         members.setdefault(base, []).append(composite)
-    kerned = sorted({c for pair in pairs for c in pair})
+    kerned = sorted({c for pair in pairs for c in pair} | ({'T', 'Y'} & set(source)))
     for c in kerned:
         mnames = [glyph_name(m) for m in [c, *members.get(c, [])]]
         if c == 'i':
@@ -255,10 +257,33 @@ def build_features(source, groups, layout, pairs, exceptions):
                 if extra in layout['extras']:
                     mnames.append(extra)
         lines.append(f"@k_{glyph_name(c)} = [{' '.join(mnames)}];")
+    has_locale_kern = 'T' in source and 'Y' in source
+    if has_locale_kern:
+        lines += [
+            'lookup kern_hun {',
+            ' lookupflag IgnoreMarks;',
+            ' pos @k_u0054 @k_u0054 24;',
+            ' pos @k_u0054 @k_u0059 18;',
+            '} kern_hun;',
+            'lookup kern_mak {',
+            ' lookupflag IgnoreMarks;',
+            ' pos @k_u0054 @k_u0054 24;',
+            '} kern_mak;',
+        ]
     lines.append('feature kern {')
-    lines.append(' lookupflag IgnoreMarks;')
-    lines += [f' pos {glyph_name(a)} {glyph_name(b)} {v};' for (a, b), v in exceptions.items()]
-    lines += [f' pos @k_{glyph_name(a)} @k_{glyph_name(b)} {v};' for (a, b), v in pairs.items()]
+    lines.append(' lookup kern_dflt {')
+    lines.append('  lookupflag IgnoreMarks;')
+    lines += [f'  pos {glyph_name(a)} {glyph_name(b)} {v};' for (a, b), v in exceptions.items()]
+    lines += [f'  pos @k_{glyph_name(a)} @k_{glyph_name(b)} {v};' for (a, b), v in pairs.items()]
+    lines.append(' } kern_dflt;')
+    if has_locale_kern:
+        lines += [
+            ' script latn;',
+            ' language HUN;',
+            '  lookup kern_hun;',
+            ' language MAK;',
+            '  lookup kern_mak;',
+        ]
     lines.append('} kern;')
     return '\n'.join(lines) + '\n'
 

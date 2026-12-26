@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-26 · SEIHouse Noto 0.016 — Batch 2 Pan-African & extended Latin atoms (`141/148` locales — 100% of CLDR 48 Latin) & `HUN`/`MAK` kerning
+
+- **29 new original Latin base & modifier atoms (`520` encoded / `523` glyphs across all 18 faces)**: Added Pan-African & extended Latin letters (`Ɓ ɓ Ɔ ɔ Ɖ ɖ Ɗ ɗ Ə ə Ɛ ɛ Ƒ ƒ Ɣ ɣ Ƙ ƙ Ɲ ɲ Ʋ ʋ Ƴ ƴ Ɑ ɑ ẞ`) and word-internal modifier apostrophes (`ʻ ʼ`) in `noto/studies/redraw/letters.py`, drawn natively on Redraw 02's modulated ribbon engine with true italic adaptations (`ɗ`, `ɲ`), full `top`/`bottom` mark attachment anchors (supporting tone and diacritic stacks such as `ɔ́ ɔ̀ ɔ̂ ɔ̌ ɔ̄ ɔ̃ ɔ̈ ɔ̱ ɔ̧ Ɔ̧ ɛ́ ɛ̀ ɛ̂ ɛ̌ ɛ̄ ɛ̃ ɛ̈ ɛ̱ ɛ̱̈ ɛ̧ ə́ ə̀ ə̂ ə̌ ə̄`), zero advance drift on all 491 prior characters, and exact Day/Night contour parity.
+- **`141/141` pinned CLDR 48 Latin locales NFC/NFD-complete (`141/148` total)**: Unlocks all 27 remaining Latin locales in `languages.json` (`ak, az, bm, br, bss, cho, cic, dje, dua, ee, ewo, ff, gaa, gl, ha, khq, kkj, kpe, ln, lu, mgo, nds, nus, ses, twq, uz, yav`), leaving only the 7 non-Latin locales (`be, bg, el, mk, ru, sr, uk`) explicitly recorded as `L0` in `noto/config/coverage-ledger.json`.
+- **Hungarian (`HUN`) & Makhuwa (`MAK`) locale kerning + `TRK`/`AZE` verification**: Registered `languagesystem latn HUN` and `latn MAK` in `noto/studies/redraw/build.py` with additive `kern_hun` (`TT` +24, `TY` +18) and `kern_mak` (`TT` +24) lookups preserving default kerning, and extended `python -m noto.verify` to audit all 141 Latin locales, connecting marks (`a̧ ɛ̧ ɔ̧`), `HUN`/`MAK` kerning, and `TRK`/`AZE` dotted-`i` preservation across all 18 autohinted faces.
+
 ## 2026-12-25 · SEIHouse Noto 0.015 — Batch 1 precomposed NFC coverage (`114/148` locales), `VietnameseStacks`, `i.below.dotless` & `noto/verify`
 
 - **126 precomposed NFC codepoints (`491` encoded / `494` glyphs across all 18 faces, zero new base strokes)**: Added complete precomposed Vietnamese (`U+1EA0–U+1EF9` plus horned `Ơ ơ Ư ư`), Pinyin/Walloon/Obolo caron vowels (`Ǎ ǎ Ǐ ǐ Ǒ ǒ Ǔ ǔ`), grave `Ǹ ǹ`, and precomposed dot-above, dot-below, and acute consonants for Irish, Scottish Gaelic, Asturian, Yoruba, Igbo, Lithuanian, Kalaallisut, Nigerian Pidgin, and Obolo (`Ḃ ḃ Ḋ ḋ Ḟ ḟ Ḥ ḥ Ḷ ḷ Ḿ ḿ Ṁ ṁ Ṅ ṅ Ṗ ṗ Ṡ ṡ Ṣ ṣ Ṫ ṫ`), while keeping 100% of existing 365 characters and metrics unchanged.
