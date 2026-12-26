@@ -1,7 +1,9 @@
 """Check the SEIHouse Noto redraw: outlines, weights, spacing, shaping and delivery."""
+import atexit
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -27,6 +29,43 @@ PROSE = ['The morning light settled gently over the quiet library.',
          '“Good evening,” it began — (128 chapters) & 50% off @ £9.99!',
          '© 2026 ® §12 ¶4: 22° ± 1°, 3×4÷2, ¼ ½ ¾, m¹ m² m³, 15 µm, 1ª 2º, ¬p ¦ q, ¤9, Ĳssel ĳs, ĿL paralŀel, ĸ, ŉ, Ŋ/ŋ, ſi ¨¯´¸.']
 
+_REBUILT = None
+
+
+def _cleanup_rebuilt():
+    global _REBUILT
+    if _REBUILT is not None:
+        _REBUILT[0].cleanup()
+        _REBUILT = None
+
+
+atexit.register(_cleanup_rebuilt)
+
+
+def tearDownModule():
+    _cleanup_rebuilt()
+
+
+def _rebuilt_family():
+    """Build all 18 candidate faces once in parallel for source-reproducibility checks."""
+    global _REBUILT
+    if _REBUILT is None:
+        tmp = tempfile.TemporaryDirectory()
+        out = Path(tmp.name)
+        try:
+            subprocess.run(
+                [sys.executable, str(ROOT/'build.py'), '--out-dir', str(out)],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            reports = {r['style']: r for r in json.loads((out/'reports.json').read_text(encoding='utf-8'))}
+        except Exception:
+            tmp.cleanup()
+            raise
+        _REBUILT = (tmp, out, reports)
+    return _REBUILT[1], _REBUILT[2]
+
 
 def outline(font, name):
     path = pathops.Path()
@@ -37,10 +76,8 @@ def outline(font, name):
 class RedrawTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temporary = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.temporary.cleanup)
-        cls.output = Path(cls.temporary.name)
-        cls.reports = [build.build_font(s, out_dir=cls.output) for s in build.WEIGHTS]
+        cls.output, reports = _rebuilt_family()
+        cls.reports = [reports[s] for s in STYLES]
         cls.fonts = {}
         for style in STYLES:
             cls.fonts[style] = TTFont(ROOT/'fonts'/f'SEIHouseNoto-{style}.otf')
@@ -74,12 +111,15 @@ class RedrawTests(unittest.TestCase):
                     | {0x0181, 0x0186, 0x0189, 0x018A, 0x018F, 0x0190, 0x0191, 0x0192,
                        0x0194, 0x0198, 0x0199, 0x019D, 0x01B2, 0x01B3, 0x01B4,
                        0x0251, 0x0253, 0x0254, 0x0256, 0x0257, 0x0259, 0x025B, 0x0263,
-                       0x0272, 0x028B, 0x02BB, 0x02BC, 0x1E9E, 0x2C6D})
+                       0x0272, 0x028B, 0x02BB, 0x02BC, 0x1E9E, 0x2C6D}
+                    | {0x0386, 0x0388, 0x0389, 0x038A, 0x038C, 0x038E, 0x038F}
+                    | set(range(0x0390, 0x03A2)) | set(range(0x03A3, 0x03CF))
+                    | set(range(0x0400, 0x0460)) | {0x0490, 0x0491})
         for style, font in self.fonts.items():
             cmap = font.getBestCmap()
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
-            self.assertGreaterEqual(len(cmap), 520)
-            self.assertFalse(required - set(cmap), f'{style} missing Latin/Vietnamese/Pan-African codepoints')
+            self.assertGreaterEqual(len(cmap), 687)
+            self.assertFalse(required - set(cmap), f'{style} missing Latin/Cyrillic/Greek codepoints')
             for name in font.getGlyphOrder():
                 with self.subTest(style=style, glyph=name):
                     advance = font['hmtx'][name][0]
@@ -351,10 +391,8 @@ class ItalicTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.temporary = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.temporary.cleanup)
-        cls.output = Path(cls.temporary.name)
-        cls.reports = [build.build_font(s, out_dir=cls.output) for s in build.ITALICS]
+        cls.output, reports = _rebuilt_family()
+        cls.reports = [reports[s] for s in ITALICS]
         cls.fonts, cls.uprights = {}, {}
         for style, upright in zip(ITALICS, STYLES):
             cls.fonts[style] = TTFont(ROOT/'fonts'/f'{psname(style)}.otf')
@@ -496,11 +534,8 @@ class NightGradeTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.temporary = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.temporary.cleanup)
-        cls.output = Path(cls.temporary.name)
-        day_cache = {}
-        cls.reports = [build.build_font(s, out_dir=cls.output, day_cache=day_cache) for s in build.NIGHTS]
+        cls.output, reports = _rebuilt_family()
+        cls.reports = [reports[s] for s in NIGHTS]
         cls.fonts, cls.days = {}, {}
         for style in NIGHTS:
             day_style = style.removesuffix(' Night')

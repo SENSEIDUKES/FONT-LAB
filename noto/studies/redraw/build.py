@@ -1,10 +1,13 @@
 """Build and autohint the promoted SEIHouse Noto fonts from letters.py."""
 from __future__ import annotations
 
+import argparse
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import io
 import json
 import math
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -26,7 +29,7 @@ import letters  # noqa: E402
 import spacing  # noqa: E402
 
 UPM = 1000
-VERSION = '0.016'
+VERSION = '0.017'
 STATUS = 'current'
 FAMILY = 'SEIHouse Noto'
 WEIGHTS = [dict(name='Light', weight=.86, cls=300), dict(name='Regular', weight=1.0, cls=400),
@@ -109,7 +112,7 @@ def glyph_name(char):
     return 'space' if char == ' ' else f'u{ord(char):04X}'
 
 
-def build_features(source, groups, layout, pairs, exceptions):
+def build_features(source, groups, layout, pairs, exceptions, italic=False):
     """Build GDEF, GSUB (ccmp, locl) and GPOS (mark, mkmk, kern) OpenType features."""
     import unicodedata
     marks = layout['marks']
@@ -127,6 +130,12 @@ def build_features(source, groups, layout, pairs, exceptions):
         'languagesystem latn AZE;',
         'languagesystem latn HUN;',
         'languagesystem latn MAK;',
+        'languagesystem cyrl dflt;',
+        'languagesystem cyrl SRB;',
+        'languagesystem cyrl MKD;',
+        'languagesystem cyrl BGR;',
+        'languagesystem grek dflt;',
+        'languagesystem grek ELL;',
     ]
     for kind, items in by_kind.items():
         lines.append(f'@{kind.upper()} = [{" ".join(name for name, _ in items)}];')
@@ -184,6 +193,12 @@ def build_features(source, groups, layout, pairs, exceptions):
             if unicodedata.normalize('NFC', seq) == chr(code) and all(ord(c) in cmap_map for c in seq):
                 stacks.add((tuple(cmap_map[ord(c)] for c in seq), name))
 
+    greek_stacks = []
+    for target, base_cp, mid_cp in ((0x0390, 0x03B9, 0x03CA), (0x03B0, 0x03C5, 0x03CB)):
+        if all(cp in cmap_map for cp in (target, base_cp, mid_cp, 0x0308, 0x0301)):
+            greek_stacks.append(f'  sub {cmap_map[base_cp]} u0308 u0301 by {cmap_map[target]};')
+            greek_stacks.append(f'  sub {cmap_map[mid_cp]} u0301 by {cmap_map[target]};')
+
     lines.append('feature ccmp {')
     if below_subs:
         lines.append(' lookup PrecomposedBelow {')
@@ -199,6 +214,10 @@ def build_features(source, groups, layout, pairs, exceptions):
         for sequence, name in sorted(stacks, key=lambda row: (-len(row[0]), row[0])):
             lines.append(f'  sub {" ".join(sequence)} by {name};')
         lines.append(' } VietnameseStacks;')
+    if greek_stacks:
+        lines.append(' lookup GreekDialytikaTonos {')
+        lines.extend(greek_stacks)
+        lines.append(' } GreekDialytikaTonos;')
     dotless = [
         "  sub u0069' @TOP by u0131;",
         "  sub u006A' @TOP by u0237;",
@@ -206,6 +225,10 @@ def build_features(source, groups, layout, pairs, exceptions):
     ]
     if 0x1ECB in cmap_map and 'i.below.dotless' in layout['extras']:
         dotless.append(f"  sub {cmap_map[0x1ECB]}' @TOP by i.below.dotless;")
+    if 0x0456 in cmap_map and 'u0456.dotless' in layout['extras']:
+        dotless.append("  sub u0456' @TOP by u0456.dotless;")
+    if 0x0458 in cmap_map and 'u0458.dotless' in layout['extras']:
+        dotless.append("  sub u0458' @TOP by u0458.dotless;")
     lines += [
         ' lookup Dotless {',
         '  lookupflag UseMarkFilteringSet @TOP;',
@@ -213,6 +236,16 @@ def build_features(source, groups, layout, pairs, exceptions):
         ' } Dotless;',
         '} ccmp;',
     ]
+
+    srb_subs = []
+    if 'u0431.loclSRB' in layout['extras']:
+        srb_subs.append('  sub u0431 by u0431.loclSRB;')
+    if italic:
+        for src_g, dst_g in (('u0433', 'u0433.loclSRB'), ('u0434', 'u0434.loclSRB'),
+                             ('u043F', 'u043F.loclSRB'), ('u0442', 'u0442.loclSRB'),
+                             ('u0453', 'u0453.loclSRB')):
+            if dst_g in layout['extras']:
+                srb_subs.append(f'  sub {src_g} by {dst_g};')
 
     lines += [
         'feature locl {',
@@ -227,8 +260,16 @@ def build_features(source, groups, layout, pairs, exceptions):
         '  sub u015F by u0219;',
         '  sub u0162 by u021A;',
         '  sub u0163 by u021B;',
-        '} locl;',
     ]
+    if srb_subs:
+        lines += [
+            ' script cyrl;',
+            ' language SRB;',
+            *srb_subs,
+            ' language MKD;',
+            *srb_subs,
+        ]
+    lines.append('} locl;')
 
     lines.append('feature mark {')
     for key, anchors in bases.items():
@@ -249,13 +290,22 @@ def build_features(source, groups, layout, pairs, exceptions):
     members = {}
     for composite, base in groups.items():
         members.setdefault(base, []).append(composite)
+    extra_kern_map = {
+        'i': ('u012F.dotless', 'i.below.dotless'),
+        'і': ('u0456.dotless',),
+        'ј': ('u0458.dotless',),
+        'б': ('u0431.loclSRB',),
+        'г': ('u0433.loclSRB', 'u0453.loclSRB'),
+        'д': ('u0434.loclSRB',),
+        'п': ('u043F.loclSRB',),
+        'т': ('u0442.loclSRB',),
+    }
     kerned = sorted({c for pair in pairs for c in pair} | ({'T', 'Y'} & set(source)))
     for c in kerned:
         mnames = [glyph_name(m) for m in [c, *members.get(c, [])]]
-        if c == 'i':
-            for extra in ('u012F.dotless', 'i.below.dotless'):
-                if extra in layout['extras']:
-                    mnames.append(extra)
+        for extra in extra_kern_map.get(c, ()):
+            if extra in layout['extras']:
+                mnames.append(extra)
         lines.append(f"@k_{glyph_name(c)} = [{' '.join(mnames)}];")
     has_locale_kern = 'T' in source and 'Y' in source
     if has_locale_kern:
@@ -298,10 +348,11 @@ def build_font(spec, out_dir=None, day_cache=None):
             day_source, day_groups, day_ghosts, day_layout, day_pairs, day_exceptions, day_fea = day_cache[day_style]
         else:
             day_spec = next(s for s in WEIGHTS + ITALICS if s['name'] == day_style)
+            day_italic = day_spec.get('italic', False)
             day_source, day_groups, day_ghosts, day_layout = letters.draw(
-                day_spec['weight'], day_spec.get('tilt', 0.0), italic=day_spec.get('italic', False), with_layout=True)
+                day_spec['weight'], day_spec.get('tilt', 0.0), italic=day_italic, with_layout=True)
             day_pairs, day_exceptions = spacing.kerning(day_source, day_groups, ghosts=day_ghosts)
-            day_fea = build_features(day_source, day_groups, day_layout, day_pairs, day_exceptions)
+            day_fea = build_features(day_source, day_groups, day_layout, day_pairs, day_exceptions, italic=day_italic)
             if day_cache is not None:
                 day_cache[day_style] = (day_source, day_groups, day_ghosts, day_layout, day_pairs, day_exceptions, day_fea)
         day_data = (day_source, day_groups, day_ghosts, day_layout)
@@ -346,7 +397,7 @@ def build_font(spec, out_dir=None, day_cache=None):
         **({} if ribbi else dict(typographicFamily=FAMILY, typographicSubfamily=style)), uniqueFontIdentifier=f'{psname}-{VERSION}',
         fullName=f'{FAMILY} {style}', psName=psname, version='Version '+VERSION,
         copyright='Original drawings for SEIHouse Productions LLC, 2026.',
-        description='Current Latin release for SEIHouse Noto, autohinted for screen reading. Wider script coverage remains ahead.'))
+        description='Current Latin, Cyrillic, and Greek release for SEIHouse Noto, autohinted for screen reading. Wider script coverage remains ahead.'))
     fb.setupOS2(version=4, sTypoAscender=960, sTypoDescender=-260, sTypoLineGap=0, usWinAscent=1180,
                 usWinDescent=420, sxHeight=letters.X, sCapHeight=letters.CAP, usWeightClass=spec['cls'], fsType=0,
                 fsSelection=(0xC0 if weight_name != 'Bold' and not italic else 0xA0 if weight_name == 'Bold' else 0x80) | (0x01 if italic else 0),
@@ -377,7 +428,7 @@ def build_font(spec, out_dir=None, day_cache=None):
         pairs, exceptions, fea_text = day_pairs, day_exceptions, day_fea
     else:
         pairs, exceptions = spacing.kerning(source, groups, ghosts=ghosts)
-        fea_text = build_features(source, groups, layout, pairs, exceptions)
+        fea_text = build_features(source, groups, layout, pairs, exceptions, italic=italic)
         if day_cache is not None:
             day_cache[spec['name']] = (source, groups, ghosts, layout, pairs, exceptions, fea_text)
     addOpenTypeFeaturesFromString(fb.font, fea_text)
@@ -437,14 +488,44 @@ def sync_page(characters):
     (ROOT/'index.html').write_text(page, encoding='utf-8')
 
 
-if __name__ == '__main__':
+def _build_group(args):
+    specs, out_dir = args
     day_cache = {}
-    reports = [build_font(spec, day_cache=day_cache) for spec in WEIGHTS + ITALICS + NIGHTS]
-    (ROOT/'manifest.json').write_text(json.dumps(dict(
-        family=FAMILY, version=VERSION, status=STATUS, hinted=True, foundation='Balanced (Study B)',
-        metrics=dict(unitsPerEm=UPM, xHeight=letters.X, capHeight=letters.CAP, ascender=letters.ASC, descender=letters.DESC),
-        fonts=reports), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    sync_page(reports[0]['characters'])
-    glyph_proof()
-    glyph_proof('SEIHouseNoto-Italic')
-    print(json.dumps([{k: r[k] for k in ('style', 'glyphs', 'kerning_pairs', 'sha256')} for r in reports], indent=2))
+    return [build_font(spec, out_dir=out_dir, day_cache=day_cache) for spec in specs]
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Build and autohint SEIHouse Noto Redraw 02 fonts.')
+    parser.add_argument('--out-dir', type=Path, default=None,
+                        help='Write built OTF/WOFF2 faces and reports.json to a custom directory.')
+    args = parser.parse_args()
+    out_dir = args.out_dir
+    target_dir = (out_dir or ROOT/'fonts').resolve()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    night_by_day = {spec['day_style']: spec for spec in NIGHTS}
+    with tempfile.TemporaryDirectory(prefix='.noto-build-', dir=target_dir.parent) as stage_name:
+        stage_dir = Path(stage_name)
+        tasks = [([spec] + ([night_by_day[spec['name']]] if spec['name'] in night_by_day else []), stage_dir)
+                 for spec in WEIGHTS + ITALICS]
+        workers = min(len(tasks), os.cpu_count() or 1)
+        if workers > 1:
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                by_style = {r['style']: r for chunk in pool.map(_build_group, tasks) for r in chunk}
+        else:
+            by_style = {r['style']: r for chunk in map(_build_group, tasks) for r in chunk}
+        reports = [by_style[spec['name']] for spec in WEIGHTS + ITALICS + NIGHTS]
+        for report in reports:
+            for ext in ('.otf', '.woff2'):
+                os.replace(stage_dir/f"{report['psname']}{ext}", target_dir/f"{report['psname']}{ext}")
+    summary = [{k: r[k] for k in ('style', 'glyphs', 'kerning_pairs', 'sha256')} for r in reports]
+    if out_dir is None:
+        (ROOT/'manifest.json').write_text(json.dumps(dict(
+            family=FAMILY, version=VERSION, status=STATUS, hinted=True, foundation='Balanced (Study B)',
+            metrics=dict(unitsPerEm=UPM, xHeight=letters.X, capHeight=letters.CAP, ascender=letters.ASC, descender=letters.DESC),
+            fonts=reports), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        sync_page(reports[0]['characters'])
+        glyph_proof()
+        glyph_proof('SEIHouseNoto-Italic')
+    else:
+        (out_dir/'reports.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps(summary, indent=2))

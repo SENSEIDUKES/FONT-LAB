@@ -67,7 +67,22 @@ def pair_kern(right_of_a, left_of_b, target):
     return (lo+hi)/2
 
 
-OVERHANG = 'TVWYFPKfrſ“”‘’\'"'
+OVERHANG = 'TVWYFPKfrſ“”‘’\'"ГҐТФУЧгґтΓΔΛΠΤΥΦΨΩ'
+
+
+def _script(ch):
+    cp = ord(ch)
+    if 0x0370 <= cp <= 0x03FF:
+        return 'Grek'
+    if 0x0400 <= cp <= 0x052F:
+        return 'Cyrl'
+    return 'Latn' if ch.isalpha() else 'Zyyy'
+
+
+def _kern_compatible(a, b):
+    """Kern pairs within the same script or against shared punctuation/symbols."""
+    sa, sb = _script(a), _script(b)
+    return sa == sb or sa == 'Zyyy' or sb == 'Zyyy'
 
 
 def kerning(glyphs, groups, skip='0123456789 \u00a0+=/&?!·#$%*@<>^_|\\~`°€£¥¢−×÷±•…¤¦§¨©ª¬®¯²³´¶¸¹º¼½¾\u25cc', damp=.5, least=12,
@@ -134,6 +149,8 @@ def kerning(glyphs, groups, skip='0123456789 \u00a0+=/&?!·#$%*@<>^_|\\~`°€£
     pairs = {}
     for a in bases:
         for b in bases:
+            if not _kern_compatible(a, b):
+                continue
             v = value(a, b, minimum=least)
             if v or least <= 0:
                 pairs[(a, b)] = v
@@ -143,7 +160,7 @@ def kerning(glyphs, groups, skip='0123456789 \u00a0+=/&?!·#$%*@<>^_|\\~`°€£
         if a not in prof:
             continue
         for b, base in groups.items():
-            if b in prof and base.islower():
+            if b in prof and base.islower() and _kern_compatible(a, b):
                 v = value(a, b)
                 if abs(v - pairs.get((a, base), 0)) >= 8:
                     exceptions[(a, b)] = v
@@ -153,7 +170,7 @@ def kerning(glyphs, groups, skip='0123456789 \u00a0+=/&?!·#$%*@<>^_|\\~`°€£
 
     for a in prof:
         for b in prof:
-            if (a in groups or b in groups) and (a, b) not in exceptions:
+            if (a in groups or b in groups) and (a, b) not in exceptions and _kern_compatible(a, b):
                 need = floor(a, b)
                 if not np.isfinite(need):
                     continue

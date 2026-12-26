@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-26 · SEIHouse Noto 0.017 — Batch 3 Slavic Cyrillic & Monotonic Greek (`148/148` CLDR 48 locales NFC/NFD-complete)
+
+- **Slavic Cyrillic (`98` codepoints: `U+0400–U+045F` + `Ґ ґ`, `noto/studies/redraw/cyrillic.py`)**: Added all 82 Cyrillic base atoms + 16 precomposed forms across all 18 autohinted faces, unlocking Belarusian (`be`), Bulgarian (`bg`), Macedonian (`mk`), Russian (`ru`), Serbian (`sr`), and Ukrainian (`uk`). Includes true cursive Cyrillic italics (`а г д и л м п т ц ч ш щ ы я`), dotless `u0456.dotless`/`u0458.dotless` for Belarusian/Ukrainian `і́`, and mandatory Serbian/Macedonian `cyrl SRB`/`MKD` `locl` alternates (upright `б` + italic `б г д п т ѓ`).
+- **Monotonic Greek (`69` codepoints: `U+0386–U+03CE`, `noto/studies/redraw/greek.py`)**: Added all 24 capitals (with clean serifless Greek `Ι`), 25 calligraphic lowercase Greek letterforms (`α–ω`, `ς`), upper-left capital tonos (`Ά Έ Ή Ί Ό Ύ Ώ`), and `GreekDialytikaTonos` `ccmp` composition for `ΐ`/`ΰ` (`NFC == NFD`), unlocking Greek (`el`).
+- **Script-scoped kerning & `148/148` CLDR 48 parity (`687` encoded codepoints / `698` glyphs)**: Updated `noto/studies/redraw/spacing.py` to kern pairs within each script (`Latn`, `Cyrl`, `Grek`) and against shared punctuation (`Zyyy`) without cross-script `GPOS` bloat or any change to Latin kerning, preserved 100% Day/Night zero-reflow table parity, and updated `noto/config/coverage-ledger.json` (`Latn`, `Cyrl`, `Grek` at `L2`; `148/148` pinned CLDR 48 locales NFC/NFD-complete).
+
 ## 2026-12-26 · SEIHouse Noto 0.016 — Batch 2 Pan-African & extended Latin atoms (`141/148` locales — 100% of CLDR 48 Latin) & `HUN`/`MAK` kerning
 
 - **29 new original Latin base & modifier atoms (`520` encoded / `523` glyphs across all 18 faces)**: Added Pan-African & extended Latin letters (`Ɓ ɓ Ɔ ɔ Ɖ ɖ Ɗ ɗ Ə ə Ɛ ɛ Ƒ ƒ Ɣ ɣ Ƙ ƙ Ɲ ɲ Ʋ ʋ Ƴ ƴ Ɑ ɑ ẞ`) and word-internal modifier apostrophes (`ʻ ʼ`) in `noto/studies/redraw/letters.py`, drawn natively on Redraw 02's modulated ribbon engine with true italic adaptations (`ɗ`, `ɲ`), full `top`/`bottom` mark attachment anchors (supporting tone and diacritic stacks such as `ɔ́ ɔ̀ ɔ̂ ɔ̌ ɔ̄ ɔ̃ ɔ̈ ɔ̱ ɔ̧ Ɔ̧ ɛ́ ɛ̀ ɛ̂ ɛ̌ ɛ̄ ɛ̃ ɛ̈ ɛ̱ ɛ̱̈ ɛ̧ ə́ ə̀ ə̂ ə̌ ə̄`), zero advance drift on all 491 prior characters, and exact Day/Night contour parity.

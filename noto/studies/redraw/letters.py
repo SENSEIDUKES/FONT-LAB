@@ -9,6 +9,8 @@ import math
 
 import pathops
 
+import cyrillic
+import greek
 from pen import (Style, bar, flip_x, keep, minus, move, oval, oval_d, poly, polyline, rect, reflect,
                  ribbon, rotate180, soften, union, xform)
 
@@ -737,6 +739,9 @@ BELOW = {'dotbelow', 'commabelow', 'cedilla', 'ogonek', 'macronbelow'}
 RANGES = [
     (0xC0, 0x17F), (0x1A0, 0x1A1), (0x1AF, 0x1B0), (0x1CD, 0x1D4), (0x1F8, 0x1F9),
     (0x218, 0x21B),
+    (0x386, 0x386), (0x388, 0x38F), (0x3AA, 0x3AF), (0x3CA, 0x3CE),
+    (0x390, 0x390), (0x3B0, 0x3B0),
+    (0x400, 0x45F),
     (0x1E02, 0x1E03), (0x1E0A, 0x1E0B), (0x1E1E, 0x1E1F), (0x1E24, 0x1E25), (0x1E36, 0x1E37),
     (0x1E3E, 0x1E41), (0x1E44, 0x1E45), (0x1E56, 0x1E57), (0x1E60, 0x1E63), (0x1E6A, 0x1E6B),
     (0x1E80, 0x1E85), (0x1EA0, 0x1EF9),
@@ -781,6 +786,9 @@ def extended(sh, comma, R):
     apostrophe = poly((0, 0), (70*wt, 0), (46*wt, -176), (12*wt, -176))
     composed_meta = {}
 
+    cyrillic.draw_cyrillic(sh, composed_meta)
+    greek.draw_greek(sh, composed_meta)
+
     def horn_pos(base, x1):
         return {'o': (x1-76, X-72), 'u': (x1-s*.35, X-36),
                 'O': (x1-100, CAP-92), 'U': (x1-S*.35, CAP-44),
@@ -796,6 +804,10 @@ def extended(sh, comma, R):
             return {'k': mid+10, 'K': mid+10, 'r': x0+s/2, 'l': x0+s/2, 't': x0+150, 'T': mid,
                     'L': mid+10, 'R': mid+6, 's': mid, 'S': mid, 'y': mid-24,
                     'ɔ': mid-6, 'Ɔ': mid-12, 'ɛ': mid+6, 'Ɛ': mid+12}.get(base, mid)
+        if base in cyrillic.CYRILLIC_TOP_ANCHORS:
+            return cyrillic.CYRILLIC_TOP_ANCHORS[base](x0, x1, s, S)
+        if base in greek.GREEK_TOP_ANCHORS:
+            return greek.GREEK_TOP_ANCHORS[base](x0, x1, s, S)
         return {'a': mid+8, 'L': x0+S/2+26, 'l': x0+s/2, 'J': x1-S/2, 'h': x0+s/2, 'ȷ': x1-s/2,
                 'b': x0+s/2, 'k': x0+s/2, 'þ': x0+s/2, 'ſ': x0+s/2, 'ŀ': x0+s/2,
                 'd': x1-s/2, 'r': mid-12, 't': x0+132, 'f': (x0+268 if sh.italic else mid+28),
@@ -804,14 +816,17 @@ def extended(sh, comma, R):
                 'ɓ': x0+s/2+32, 'ɗ': x1-s/2-52, 'ɖ': x0+240, 'ƒ': (x0+268 if sh.italic else mid+24)}.get(base, mid)
 
     def compose(ch, base, kind):
+        cyrl_dotless = None
         if base in 'ij' and kind not in BELOW:
             base = 'ı' if base == 'i' else 'ȷ'
+        elif base in 'іј' and kind not in BELOW:
+            cyrl_dotless = 'u0456.dotless' if base == 'і' else 'u0458.dotless'
         if base not in g or kind not in mark:
             return
-        width, path = g[base]
+        width, path = sh.extras[cyrl_dotless] if cyrl_dotless else g[base]
         _, _, _, parent_y1 = path.bounds
         root_base, parent_kind, parent_left = composed_meta.get(base, (base, None, 0))
-        _, root_path = g[root_base]
+        _, root_path = sh.extras[cyrl_dotless] if cyrl_dotless else g[root_base]
         _, root_y0, _, root_y1 = root_path.bounds
         x0, _, x1, _ = sh.ghosts[root_base].bounds if root_base in sh.ghosts else root_path.bounds
         x0, x1 = x0 + parent_left, x1 + parent_left
@@ -831,6 +846,11 @@ def extended(sh, comma, R):
         if kind == 'horn':
             hx, hy = horn_pos(root_base, x1)
             placed = move(shape, hx, hy)
+        elif ch in 'ΆΈΉΊΌΎΏ':
+            # Monotonic Greek capital tonos sits cleanly to the upper-left of the capital.
+            tonos = shape.transform(.86, 0, 0, .90, 0, 0)
+            tx = x0 + (42 if root_base == 'Α' else -58 if root_base in 'ΟΩ' else -96 - 14*sh.heavy)
+            placed = move(tonos, tx, CAP - 118)
         else:
             x = anchor(root_base, kind, x0, x1)
             if kind not in BELOW and x1-x0 < 150:
@@ -840,7 +860,7 @@ def extended(sh, comma, R):
                 dy = (6 if kind == 'ogonek' and root_base == 'a' and sh.italic and sh.grade
                       else 0 if root_y0 >= -20 else root_y0 - 20)
                 placed = move(shape, x, dy)
-            elif parent_kind in ('circumflex', 'breve'):
+            elif parent_kind in ('circumflex', 'breve', 'dieresis'):
                 stacked = shape.transform(.82, 0, 0, .76, 0, 0)
                 placed = move(stacked, x, parent_y1 + 24 - stacked.bounds[1])
             elif root_y1 <= X+OV+12:
@@ -857,7 +877,7 @@ def extended(sh, comma, R):
             if left or right:
                 path, placed, width = move(path, left), move(placed, left), round(width+left+right)
         g[ch] = (width, union(path, soften(placed, lc)))
-        meta_kind = parent_kind if (parent_kind in ('circumflex', 'breve') and kind in BELOW) else kind
+        meta_kind = parent_kind if (parent_kind in ('circumflex', 'breve', 'dieresis') and kind in BELOW) else kind
         composed_meta[ch] = (root_base, meta_kind, parent_left + left)
         sh.groups[ch] = root_base if root_base not in 'ıȷ' else {'ı': 'i', 'ȷ': 'j'}[root_base]
 
@@ -1028,12 +1048,15 @@ def extended(sh, comma, R):
 
     for ch, (orig_base, kind, left_shift) in composed_meta.items():
         path = sh.extras[ch][1] if ch in sh.extras else g[ch][1]
-        _, real_y0, _, real_y1 = path.bounds
+        px0, real_y0, px1, real_y1 = path.bounds
         base_anc = sh.base_anchors[orig_base]
         anchors = {ak: (ax+left_shift, ay) for ak, (ax, ay) in base_anc.items()}
-        if ch in ('u012F.dotless', 'i.below.dotless'):
+        if ch in ('u012F.dotless', 'i.below.dotless') or kind == 'dotless':
             anchors['top'] = (base_anc['top'][0], X+62)
-            anchors['bottom'] = (base_anc['bottom'][0], real_y0-20)
+            anchors['bottom'] = (base_anc['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
+        elif kind == 'locl':
+            anchors['top'] = ((px0+px1)/2, X+62 if real_y1 <= X+OV+16 else real_y1+34)
+            anchors['bottom'] = ((px0+px1)/2, 0 if real_y0 >= -20 else real_y0-20)
         elif kind in BELOW or kind == 'horn':
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         elif kind in ('bar', 'slash'):
