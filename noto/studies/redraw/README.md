@@ -3,7 +3,7 @@
 Owner brief: **a warmer version of Google Noto Sans**, as an original family. On
 2026-11-12 the owner asked for SEIHouse Noto to be reimagined: more professional,
 with its own flavour intact. On 2026-11-29 the owner promoted Redraw 02 as the
-**current SEIHouse Noto Latin release** (`version 0.014`, `status: "current"`, 18 faces);
+**current SEIHouse Noto Latin release** (`version 0.015`, `status: "current"`, 18 faces);
 historical studies in `../warmth/` remain preserved unchanged for comparison.
 
 ![Redraw 02 beside Refinement 01](proofs/redraw-compare.png)
@@ -35,7 +35,7 @@ replaces that construction:
 | Proportions | x-height 530, capitals 717, ascender 710 | x-height 520, capitals 700, ascender 744 |
 | Spacing | Grouped sidebearings, 34 pairs | Shape-based sidebearings, automatic kerning |
 | Weights | Regular | Light, Regular, Medium, SemiBold, Bold, each with a true italic, plus a Night grade for Light through SemiBold |
-| Characters | 94 | 363 (complete printable Basic Latin, Latin-1 and Latin Extended-A, Romanian, Welsh, everyday symbols, dotted circle `◌` and 19 combining marks) |
+| Characters | 94 | 489 printable (`491` encoded / `494` glyphs: Basic Latin, Latin-1, Extended-A, Vietnamese `U+1EA0–1EF9` + `ƠơƯư`, Irish/Gaelic/Asturian/Igbo/Yoruba/Walloon/Lithuanian precomposed letters, everyday symbols, dotted circle `◌`, and 19 combining marks; **114/148 CLDR 48 locales NFC+NFD verified**) |
 
 ## What stays (the SEIHouse flavour)
 
@@ -254,7 +254,7 @@ autohinted for crisp small-text rendering in real apps (`version 0.014`):
 
 ## Scope and honest limits
 
-Latin release (`version 0.014`, `status: "current"`, 18 faces).
+Latin release (`version 0.015`, `status: "current"`, 18 faces).
 
 - Heavier weights thin horizontal crossbars and open enclosed loops (`a, e, g, s, B, 8`).
   For natural letterforms and even texture at 14–18 px across all weights, lowercase
@@ -262,11 +262,14 @@ Latin release (`version 0.014`, `status: "current"`, 18 faces).
   and open descender loop; `e` extends its lower stroke cleanly under the right side
   of its eye; `a` pairs an angled upper-left terminal with a smooth downward-flowing
   waist; and `s` calms its diagonal spine weight.
-- Printable Basic Latin, Latin-1 Supplement and Latin Extended-A are complete (alongside
-  Romanian `Ș ș Ț ț`, Welsh `Ẁ–Ẅ Ỳ ỳ`, dotted circle `◌`, 19 combining marks, and everyday
-  typography symbols). Precomposed extended blocks (Extended-B, precomposed Vietnamese
-  `U+1EA0–U+1EF9`) and non-Latin scripts are not encoded yet; decomposed sequences using
-  those 19 marks shape through `ccmp`, `mark` and `mkmk`. The exact set is in `manifest.json`;
+- Printable Basic Latin, Latin-1 Supplement, Latin Extended-A, full Vietnamese
+  (`U+1EA0–1EF9` + `Ơ ơ Ư ư`), Romanian `Ș ș Ț ț`, Welsh `Ẁ–Ẅ Ỳ ỳ`, caron vowels `Ǎ–Ǔ`,
+  `Ǹ ǹ`, Irish/Gaelic/Asturian/Igbo/Yoruba precomposed letters (`Ḃḃ Ḋḋ Ḟḟ Ḥḥ Ḷḷ Ḿḿ Ṁṁ Ṅṅ Ṗṗ Ṡṡ Ṣṣ Ṫṫ`),
+  dotted circle `◌`, 19 combining marks, `VietnameseStacks` `ccmp`, and unencoded `u012F.dotless` + `i.below.dotless`
+  are encoded across all 18 faces (**489 printable / 491 encoded / 494 glyphs**, **114 / 148 pinned CLDR 48 locales
+  NFC+NFD verified** via `noto/verify/verify_languages.py` and recorded in `noto/config/coverage-ledger.json`).
+  The remaining 27 Latin locales (29 base/modifier atoms: `Ɓɓ Ɔɔ Ɖɖ Ɗɗ Əə Ɛɛ Ƒƒ Ɣɣ Ƙƙ Ɲɲ Ʋʋ Ƴƴ Ɑɑ ʻ ʼ ẞ`)
+  and non-Latin scripts (`Cyrl`, `Grek`, and Tier 1–3 scripts) remain ahead. The exact set is in `manifest.json`;
   the comparison page reports any character it has to borrow.
 - Accented letters, combining-mark attachment, and mark-to-mark stacking are rule-built and
   verified automatically for `NFC == NFD`, contour clearance, and zero clipping; native-reader

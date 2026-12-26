@@ -73,8 +73,9 @@ class RedrawTests(unittest.TestCase):
         for style, font in self.fonts.items():
             cmap = font.getBestCmap()
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
-            self.assertGreaterEqual(len(cmap), 365)
+            self.assertGreaterEqual(len(cmap), 491)
             self.assertFalse(required - set(cmap), f'{style} missing Latin-1/Extended-A codepoints')
+            by_name = {gname: code for code, gname in cmap.items()}
             for name in font.getGlyphOrder():
                 with self.subTest(style=style, glyph=name):
                     advance = font['hmtx'][name][0]
@@ -86,8 +87,10 @@ class RedrawTests(unittest.TestCase):
                     x0, y0, x1, y1 = path.bounds
                     self.assertGreater(x1-x0, 20)
                     self.assertGreater(y1-y0, 20)
+                    code = by_name.get(name)
+                    is_stacked = bool(code and 0x1EA0 <= code <= 0x1EF9 and len(unicodedata.normalize('NFD', chr(code))) == 3)
                     self.assertGreaterEqual(y0, font['hhea'].descent)
-                    self.assertLessEqual(y1, font['hhea'].ascent)
+                    self.assertLessEqual(y1, font['OS/2'].usWinAscent if is_stacked else font['hhea'].ascent)
                     if gdef.get(name) == 3:
                         self.assertEqual(advance, 0)
                         self.assertGreater(x0, -260)
@@ -391,14 +394,17 @@ class ItalicTests(unittest.TestCase):
     def test_outlines_are_clean_and_lean_at_ten_degrees(self):
         for style, font in self.fonts.items():
             cmap = font.getBestCmap()
+            by_name = {gname: code for code, gname in cmap.items()}
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
             for name in font.getGlyphOrder():
                 if name in ('space', 'u00A0'):
                     continue
                 path = outline(font, name)
                 x0, y0, x1, y1 = path.bounds
+                code = by_name.get(name)
+                is_stacked = bool(code and 0x1EA0 <= code <= 0x1EF9 and len(unicodedata.normalize('NFD', chr(code))) == 3)
                 self.assertGreaterEqual(y0, font['hhea'].descent, f'{style} {name}')
-                self.assertLessEqual(y1, font['hhea'].ascent, f'{style} {name}')
+                self.assertLessEqual(y1, font['OS/2'].usWinAscent if is_stacked else font['hhea'].ascent, f'{style} {name}')
                 if gdef.get(name) == 3:
                     self.assertEqual(font['hmtx'][name][0], 0, f'{style} {name}')
                     self.assertGreater(x0, -260, f'{style} {name}')
@@ -772,7 +778,9 @@ class CombiningMarkTests(unittest.TestCase):
             gdef = font['GDEF'].table.GlyphClassDef.classDefs
             self.assertIn(0x25CC, cmap, f'{style} missing dotted circle')
             self.assertIn('u012F.dotless', font.getGlyphOrder(), f'{style} missing u012F.dotless')
+            self.assertIn('i.below.dotless', font.getGlyphOrder(), f'{style} missing i.below.dotless')
             self.assertEqual(gdef['u012F.dotless'], 1, style)
+            self.assertEqual(gdef['i.below.dotless'], 1, style)
             self.assertEqual(gdef[cmap[0x25CC]], 1, style)
             for code in self.MARKS:
                 self.assertIn(code, cmap, f'{style} missing U+{code:04X}')
@@ -848,8 +856,10 @@ class CombiningMarkTests(unittest.TestCase):
             for cl in ('x\u0302\u0301', 'x\u0323\u0331', '\u25cc\u0302\u0301'):
                 self.assertNotEqual(self.shape(style, cl), self.shape(style, cl, mkmk=False), f'{style} {cl}')
             # Dotless substitution and canonical order equivalence.
-            for text, dotless_name in [('i\u0309', 'u0131'), ('i\u0307', 'u0131'), ('j\u0301', 'u0237'),
-                                       ('j\u030c', 'u0237'), ('i\u0323\u0309', 'u0131'), ('j\u0323\u0301', 'u0237'),
+            for text, dotless_name in [('i\u0309', 'u1EC9'), ('i\u0307', 'u0131'), ('j\u0301', 'u0237'),
+                                       ('j\u030c', 'u0237'), ('i\u0323\u0309', 'i.below.dotless'),
+                                       ('ị\u0301', 'i.below.dotless'), ('ị\u0309', 'i.below.dotless'),
+                                       ('i\u0323\u0301', 'i.below.dotless'), ('j\u0323\u0301', 'u0237'),
                                        ('į\u0304', 'u012F.dotless'), ('i\u0328\u0304', 'u012F.dotless')]:
                 shaped = self.shape(style, text)
                 self.assertEqual(shaped[0][0], dotless_name, f'{style} {text}')

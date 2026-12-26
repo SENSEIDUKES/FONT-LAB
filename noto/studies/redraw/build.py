@@ -26,7 +26,7 @@ import letters  # noqa: E402
 import spacing  # noqa: E402
 
 UPM = 1000
-VERSION = '0.014'
+VERSION = '0.015'
 STATUS = 'current'
 FAMILY = 'SEIHouse Noto'
 WEIGHTS = [dict(name='Light', weight=.86, cls=300), dict(name='Regular', weight=1.0, cls=400),
@@ -142,7 +142,7 @@ def build_features(source, groups, layout, pairs, exceptions):
     ]
 
     cmap_map = {ord(ch): glyph_name(ch) for ch in source}
-    below_subs, top_subs = [], []
+    horn_subs, below_subs, top_subs = [], [], []
     for code, name in sorted(cmap_map.items()):
         nfd = unicodedata.normalize('NFD', chr(code))
         if len(nfd) == 2 and all(ord(c) in cmap_map for c in nfd):
@@ -150,7 +150,10 @@ def build_features(source, groups, layout, pairs, exceptions):
             if m_char not in marks:
                 continue
             b_name, m_name = cmap_map[ord(b_char)], cmap_map[ord(m_char)]
-            if marks[m_char]['kind'] in ('bottom', 'ogonek'):
+            mkind = marks[m_char]['kind']
+            if mkind == 'horn':
+                horn_subs.append(f'  sub {b_name} {m_name} by {name};')
+            elif mkind in ('bottom', 'ogonek'):
                 below_subs.append(f'  sub {b_name} {m_name} by {name};')
             else:
                 top_subs.append(f'  sub {b_name} {m_name} by {name};')
@@ -161,7 +164,27 @@ def build_features(source, groups, layout, pairs, exceptions):
     if 0x0067 in cmap_map and 0x0312 in cmap_map and 0x0123 in cmap_map:
         top_subs.append('  sub u0067 u0312 by u0123;')
 
+    # Stacked Vietnamese compositions (3-part NFD, canonical prefix + mark, and structural parent + tone).
+    stacks = set()
+    for code, name in sorted(cmap_map.items()):
+        if not 0x1EA0 <= code <= 0x1EF9:
+            continue
+        nfd = unicodedata.normalize('NFD', chr(code))
+        if len(nfd) != 3:
+            continue
+        sequences = {nfd, unicodedata.normalize('NFC', nfd[:-1]) + nfd[-1]}
+        structural = next(m for m in nfd[1:] if m in ('\u0302', '\u0306', '\u031b'))
+        tone = next(m for m in nfd[1:] if m != structural)
+        sequences.add(unicodedata.normalize('NFC', nfd[0] + structural) + tone)
+        for seq in sequences:
+            if all(ord(c) in cmap_map for c in seq):
+                stacks.add((tuple(cmap_map[ord(c)] for c in seq), name))
+
     lines.append('feature ccmp {')
+    if horn_subs:
+        lines.append(' lookup PrecomposedHorn {')
+        lines.extend(horn_subs)
+        lines.append(' } PrecomposedHorn;')
     if below_subs:
         lines.append(' lookup PrecomposedBelow {')
         lines.extend(below_subs)
@@ -171,12 +194,22 @@ def build_features(source, groups, layout, pairs, exceptions):
         lines.append('  lookupflag UseMarkFilteringSet @TOP;')
         lines.extend(top_subs)
         lines.append(' } PrecomposedTop;')
-    lines += [
-        ' lookup Dotless {',
-        '  lookupflag UseMarkFilteringSet @TOP;',
+    if stacks:
+        lines.append(' lookup VietnameseStacks {')
+        for seq, name in sorted(stacks, key=lambda row: (-len(row[0]), row[0])):
+            lines.append(f'  sub {" ".join(seq)} by {name};')
+        lines.append(' } VietnameseStacks;')
+    dotless_subs = [
         "  sub u0069' @TOP by u0131;",
         "  sub u006A' @TOP by u0237;",
         "  sub u012F' @TOP by u012F.dotless;",
+    ]
+    if 0x1ECB in cmap_map and 'i.below.dotless' in layout['extras']:
+        dotless_subs.append("  sub u1ECB' @TOP by i.below.dotless;")
+    lines += [
+        ' lookup Dotless {',
+        '  lookupflag UseMarkFilteringSet @TOP;',
+        *dotless_subs,
         ' } Dotless;',
         '} ccmp;',
     ]
@@ -219,8 +252,10 @@ def build_features(source, groups, layout, pairs, exceptions):
     kerned = sorted({c for pair in pairs for c in pair})
     for c in kerned:
         mnames = [glyph_name(m) for m in [c, *members.get(c, [])]]
-        if c == 'i' and 'u012F.dotless' in layout['extras']:
-            mnames.append('u012F.dotless')
+        if c == 'i':
+            for extra_i in ('u012F.dotless', 'i.below.dotless'):
+                if extra_i in layout['extras']:
+                    mnames.append(extra_i)
         lines.append(f"@k_{glyph_name(c)} = [{' '.join(mnames)}];")
     lines.append('feature kern {')
     lines.append(' lookupflag IgnoreMarks;')

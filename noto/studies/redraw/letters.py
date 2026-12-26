@@ -733,6 +733,12 @@ MARK_CLASS = {
 }
 BELOW = {'dotbelow', 'commabelow', 'cedilla', 'ogonek', 'macronbelow'}
 RANGES = [(0xC0, 0x17F), (0x218, 0x21B), (0x1E80, 0x1E85), (0x1EF2, 0x1EF3)]
+BATCH1_RANGES = [
+    (0x01A0, 0x01A1), (0x01AF, 0x01B0), (0x01CD, 0x01D4), (0x01F8, 0x01F9),
+    (0x1E02, 0x1E03), (0x1E0A, 0x1E0B), (0x1E1E, 0x1E1F), (0x1E24, 0x1E25),
+    (0x1E36, 0x1E37), (0x1E3E, 0x1E41), (0x1E44, 0x1E45), (0x1E56, 0x1E57),
+    (0x1E60, 0x1E63), (0x1E6A, 0x1E6B), (0x1EA0, 0x1EF9),
+]
 
 
 def extended(sh, comma, R):
@@ -787,6 +793,11 @@ def extended(sh, comma, R):
                 'd': x1-s/2, 'r': mid-12, 't': x0+132, 'f': (x0+268 if sh.italic else mid+28),
                 'g': mid-20, 'c': mid+10, 'C': mid+22, 'G': mid+16, 'Ŀ': x0+S/2+26}.get(base, mid)
 
+    def horn_anchor(base, x1):
+        return {'o': (x1-s*.42, X-56), 'u': (x1-s*.35, X-36),
+                'O': (x1-S*.42, CAP-68), 'U': (x1-S*.35, CAP-44),
+                '\u25cc': (x1-36, X-56)}[base]
+
     def compose(ch, base, kind):
         if base in 'ij' and kind not in BELOW:
             base = 'ı' if base == 'i' else 'ȷ'
@@ -797,6 +808,29 @@ def extended(sh, comma, R):
         if base in sh.ghosts:          # italic: place the accent over the letter, not its exit stroke
             x0, _, x1, _ = sh.ghosts[base].bounds
         shape = mark[kind]
+        if kind == 'horn':
+            hx, hy = horn_anchor(base, x1)
+            # Nudge o/O horn inward onto the upper-right bowl curve so it joins cleanly in both Day and Night.
+            if base == 'o':
+                hx -= 54
+                hy -= 12
+            elif base == 'O':
+                hx -= 92
+                hy -= 20
+            placed = move(shape, hx, hy)
+            px1 = placed.bounds[2]
+            right = max(0, round(px1 - (width - 14)))
+            g[ch] = (width + right, union(path, soften(placed, lc)))
+            composed_meta[ch] = (base, 'horn', 0)
+            sh.groups[ch] = base
+            return
+        if ch == 'ỵ':
+            # Tuck dot-below neatly into the open space right of y's curved descender tail.
+            placed = move(shape, x1 - 122, -64)
+            g[ch] = (width, union(path, soften(placed, lc)))
+            composed_meta[ch] = ('y', 'dotbelow', 0)
+            sh.groups[ch] = 'y'
+            return
         if kind == 'caron' and base in 'dtlL':
             lift = ASC if base in 'dl' else CAP if base == 'L' else 728
             x = {'d': x1+22, 'l': x1+22, 'L': x0+S+34, 't': x0+222}[base]
@@ -820,7 +854,8 @@ def extended(sh, comma, R):
             placed = move(shape, x, X+62)
         else:
             flatter = shape.transform(1, 0, 0, .86, 0, 0)
-            placed = move(flatter, x, (CAP if base.isupper() else ASC)+38)
+            top_ref = CAP if base.isupper() else (y1 if base == 't' else ASC)
+            placed = move(flatter, x, top_ref+38)
         left = 0
         if kind not in BELOW:
             # Keep every accent inside its own advance, widening the letter if it must.
@@ -833,11 +868,133 @@ def extended(sh, comma, R):
         composed_meta[ch] = (base, kind, left)
         sh.groups[ch] = base if base not in 'ıȷ' else {'ı': 'i', 'ȷ': 'j'}[base]
 
+    def compose_stacked(ch, base, m1, m2):
+        """Compose 3-part NFD Vietnamese vowels (structural circumflex/breve/horn + tone)."""
+        structural = m1 if m1 in ('circumflex', 'breve', 'horn') else m2
+        tone = m2 if structural == m1 else m1
+        if structural == 'horn':
+            horn_ch = unicodedata.normalize('NFC', base + '\u031b')
+            width, path = g[horn_ch]
+            ref_path = sh.ghosts.get(base, g[base][1])
+            x0, _, x1, _ = ref_path.bounds
+            if tone == 'dotbelow':
+                placed = move(mark['dotbelow'], anchor(base, 'dotbelow', x0, x1), 0)
+                g[ch] = (width, union(path, soften(placed, lc)))
+                composed_meta[ch] = (base, 'horn_below', 0)
+                sh.groups[ch] = base
+                return
+            t_shape = mark[tone]
+            tx = anchor(base, tone, x0, x1) - (18 if tone in ('acute', 'hookabove', 'tilde') else 0)
+            if base.isupper():
+                t_shape = t_shape.transform(1, 0, 0, .86, 0, 0)
+                placed = move(t_shape, tx, CAP + 38)
+            else:
+                placed = move(t_shape, tx, X + 62)
+            margin = 14
+            px0, _, px1, _ = placed.bounds
+            left, right = max(0, margin - px0), max(0, px1 - (width - margin))
+            if left or right:
+                path, placed, width = move(path, left), move(placed, left), round(width + left + right)
+            g[ch] = (width, union(path, soften(placed, lc)))
+            composed_meta[ch] = (base, 'stacked', left)
+            sh.groups[ch] = base
+            return
+
+        if tone == 'dotbelow':
+            struct_code = '\u0302' if structural == 'circumflex' else '\u0306'
+            top_ch = unicodedata.normalize('NFC', base + struct_code)
+            width, path = g[top_ch]
+            _, _, prev_left = composed_meta[top_ch]
+            ref_path = sh.ghosts.get(base, g[base][1])
+            x0, _, x1, _ = ref_path.bounds
+            placed = move(mark['dotbelow'], anchor(base, 'dotbelow', x0, x1) + prev_left, 0)
+            g[ch] = (width, union(path, soften(placed, lc)))
+            composed_meta[ch] = (base, 'stacked', prev_left)
+            sh.groups[ch] = base
+            return
+
+        width, path = g[base]
+        ref_path = sh.ghosts.get(base, path)
+        x0, _, x1, _ = ref_path.bounds
+        cx = anchor(base, structural, x0, x1)
+        upper = base.isupper()
+        if structural == 'circumflex':
+            c_sy = .78 if upper else .88
+            c_y = (CAP + 30) if upper else (X + 54)
+            s_placed = soften(move(mark['circumflex'].transform(.96, 0, 0, c_sy, 0, 0), cx, c_y), lc)
+            _, sy0, _, sy1 = s_placed.bounds
+            if tone == 'acute':
+                t_raw = mark['acute'].transform(.76 if upper else .82, 0, 0, .72 if upper else .78, 0, 0)
+                t_placed = soften(move(t_raw, cx + (134 if upper else 132), sy0 + (76 if upper else 84)), lc)
+            elif tone == 'grave':
+                t_raw = mark['grave'].transform(.76 if upper else .82, 0, 0, .72 if upper else .78, 0, 0)
+                t_placed = soften(move(t_raw, cx - (134 if upper else 132), sy0 + (76 if upper else 84)), lc)
+            elif tone == 'hookabove':
+                t_raw = mark['hookabove'].transform(.80 if upper else .86, 0, 0, .74 if upper else .80, 0, 0)
+                t_y = sy0 + (72 if upper else 78)
+                t_placed = soften(move(t_raw, cx + (116 if upper else 114), t_y), lc)
+            else:  # tilde
+                t_raw = mark['tilde'].transform(.88 if upper else .92, 0, 0, .78 if upper else .84, 0, 0)
+                ty0 = t_raw.bounds[1]
+                t_placed = soften(move(t_raw, cx, sy1 + (26 if upper else 28) - ty0), lc)
+        else:  # breve
+            b_sy = .78 if upper else .88
+            b_y = (CAP + 20) if upper else (X + 44)
+            s_placed = soften(move(mark['breve'].transform(.96, 0, 0, b_sy, 0, 0), cx, b_y), lc)
+            _, sy0, _, sy1 = s_placed.bounds
+            if tone == 'acute':
+                t_raw = mark['acute'].transform(.78 if upper else .84, 0, 0, .72 if upper else .78, 0, 0)
+                ty0 = t_raw.bounds[1]
+                t_placed = soften(move(t_raw, cx + 38, sy0 + (74 if upper else 82) + 26*sh.heavy - ty0), lc)
+            elif tone == 'grave':
+                t_raw = mark['grave'].transform(.78 if upper else .84, 0, 0, .72 if upper else .78, 0, 0)
+                ty0 = t_raw.bounds[1]
+                t_placed = soften(move(t_raw, cx - 38, sy0 + (74 if upper else 82) + 26*sh.heavy - ty0), lc)
+            elif tone == 'hookabove':
+                t_raw = mark['hookabove'].transform(.82 if upper else .86, 0, 0, .74 if upper else .80, 0, 0)
+                ty0 = t_raw.bounds[1]
+                t_placed = soften(move(t_raw, cx, sy0 + (76 if upper else 84) + 28*sh.heavy - ty0), lc)
+            else:  # tilde
+                t_raw = mark['tilde'].transform(.88 if upper else .92, 0, 0, .78 if upper else .84, 0, 0)
+                ty0 = t_raw.bounds[1]
+                t_placed = soften(move(t_raw, cx, sy1 + (26 if upper else 28) - ty0), lc)
+        margin = 14
+        px0 = min(s_placed.bounds[0], t_placed.bounds[0])
+        px1 = max(s_placed.bounds[2], t_placed.bounds[2])
+        left, right = max(0, margin - px0), max(0, px1 - (width - margin))
+        if left or right:
+            path = move(path, left)
+            s_placed = move(s_placed, left)
+            t_placed = move(t_placed, left)
+            width = round(width + left + right)
+        g[ch] = (width, union(path, s_placed, t_placed))
+        composed_meta[ch] = (base, 'stacked', left)
+        sh.groups[ch] = base
+
     for first, last in RANGES:
         for code in range(first, last+1):
             parts = unicodedata.decomposition(chr(code)).split()
             if len(parts) == 2 and not parts[0].startswith('<') and int(parts[1], 16) in MARKS:
                 compose(chr(code), chr(int(parts[0], 16)), MARKS[int(parts[1], 16)])
+
+    # Batch 1 single-mark precomposed additions (horn bases, caron vowels, Irish/Gaelic/Asturian/Igbo/Yoruba/Vietnamese).
+    for first, last in BATCH1_RANGES:
+        for code in range(first, last+1):
+            ch = chr(code)
+            if ch in g:
+                continue
+            nfd = unicodedata.normalize('NFD', ch)
+            if len(nfd) == 2 and ord(nfd[1]) in MARKS:
+                compose(ch, nfd[0], MARKS[ord(nfd[1])])
+
+    # Batch 1 two-mark (3-part NFD) Vietnamese stacked vowels.
+    for code in range(0x1EA0, 0x1EFA):
+        ch = chr(code)
+        if ch in g:
+            continue
+        nfd = unicodedata.normalize('NFD', ch)
+        if len(nfd) == 3 and ord(nfd[1]) in MARKS and ord(nfd[2]) in MARKS:
+            compose_stacked(ch, nfd[0], MARKS[ord(nfd[1])], MARKS[ord(nfd[2])])
 
     # Letters that are their own drawings.
     put = sh.put
@@ -944,7 +1101,7 @@ def extended(sh, comma, R):
             for a in (math.pi*2*k/12 for k in range(12))]
     put('\u25cc', dots, 54, 54)
 
-    # Unencoded dotless i-ogonek for ccmp substitution when a top mark follows u012F.
+    # Unencoded dotless i-ogonek (Lithuanian) and i-dotbelow (Igbo) for ccmp when a top mark follows.
     ix0, _, ix1, _ = (sh.ghosts['i'] if 'i' in sh.ghosts else g['i'][1]).bounds
     ux0, _, ux1, _ = (sh.ghosts['ı'] if 'ı' in sh.ghosts else g['ı'][1]).bounds
     stem_dx = (ix0+ix1)/2 - (ux0+ux1)/2
@@ -952,6 +1109,9 @@ def extended(sh, comma, R):
     ogonek_placed = move(mark['ogonek'], anchor('i', 'ogonek', ix0, ix1), 0)
     sh.extras['u012F.dotless'] = (g['į'][0], union(i_dotless_aligned, soften(ogonek_placed, lc)))
     composed_meta['u012F.dotless'] = ('i', 'ogonek', 0)
+    dotbelow_placed = move(mark['dotbelow'], anchor('i', 'dotbelow', ix0, ix1), 0)
+    sh.extras['i.below.dotless'] = (g['ị'][0], union(i_dotless_aligned, soften(dotbelow_placed, lc)))
+    composed_meta['i.below.dotless'] = ('i', 'dotbelow', 0)
 
     # Zero-advance combining marks and their attachment/stacking anchors.
     for code, kind in MARKS.items():
@@ -990,9 +1150,7 @@ def extended(sh, comma, R):
         if ch in 'aeiouyAEIOUYı\u25cc':
             anchors['ogonek'] = (anchor(ch, 'ogonek', x0, x1), 0)
         if ch in 'ouOU\u25cc':
-            anchors['horn'] = {'o': (x1-s*.42, X-56), 'u': (x1-s*.35, X-36),
-                               'O': (x1-S*.42, CAP-68), 'U': (x1-S*.35, CAP-44),
-                               '\u25cc': (x1-36, X-56)}[ch]
+            anchors['horn'] = horn_anchor(ch, x1)
         sh.base_anchors[ch] = anchors
 
     for ch, (orig_base, kind, left_shift) in composed_meta.items():
@@ -1000,15 +1158,24 @@ def extended(sh, comma, R):
         _, real_y0, _, real_y1 = path.bounds
         base_anc = sh.base_anchors[orig_base]
         anchors = {ak: (ax+left_shift, ay) for ak, (ax, ay) in base_anc.items()}
-        if ch == 'u012F.dotless':
+        if ch in ('u012F.dotless', 'i.below.dotless'):
             anchors['top'] = (base_anc['top'][0], X+62)
             anchors['bottom'] = (base_anc['bottom'][0], real_y0-20)
+        elif kind == 'horn':
+            anchors.pop('horn', None)
+            anchors['top'] = (base_anc['top'][0], base_anc['top'][1])
+            anchors['bottom'] = (base_anc['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
+        elif kind == 'horn_below':
+            anchors.pop('horn', None)
+            anchors['top'] = (base_anc['top'][0], base_anc['top'][1])
+            anchors['bottom'] = (anchors['bottom'][0], real_y0-20)
         elif kind in BELOW:
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         elif kind in ('bar', 'slash'):
             anchors['top'] = (anchors['top'][0], max(base_anc['top'][1], real_y1+(28 if kind == 'slash' else 34)))
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         else:
+            anchors.pop('horn', None)
             anchors['top'] = (anchors['top'][0], max(base_anc['top'][1], real_y1+34))
             anchors['bottom'] = (anchors['bottom'][0], 0 if real_y0 >= -20 else real_y0-20)
         sh.base_anchors[ch] = anchors

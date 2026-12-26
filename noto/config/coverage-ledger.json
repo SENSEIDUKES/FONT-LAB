@@ -1,0 +1,1897 @@
+{
+  "schema": 1,
+  "family": "SEIHouse Noto",
+  "version": "0.015",
+  "status": "current",
+  "unicode_baseline": "16.0.0",
+  "cldr_baseline": "48",
+  "sources": {
+    "languages": "languages.json",
+    "manifest": "noto/studies/redraw/manifest.json"
+  },
+  "summary": {
+    "faces": 18,
+    "encoded_codepoints": 491,
+    "total_glyphs": 494,
+    "cldr_locales_total": 148,
+    "cldr_locales_nfc_complete": 114,
+    "cldr_locales_main_index_nfc_complete": 115,
+    "cldr_locales_incomplete": 34,
+    "latin_locales_nfc_complete": 114,
+    "latin_locales_total": 141
+  },
+  "scripts": {
+    "Zyyy": {
+      "name": "Common",
+      "tier": "S",
+      "depth": "L2",
+      "notes": "Latin-scope shared punctuation, digits, and dotted circle U+25CC verified; non-Latin shared marks remain L0."
+    },
+    "Zinh": {
+      "name": "Inherited",
+      "tier": "S",
+      "depth": "L2",
+      "notes": "19 Latin combining marks (U+0300–0304, 0306–030C, 0312, 031B, 0323, 0326–0328, 0331) with GDEF/mark/mkmk."
+    },
+    "Latn": {
+      "name": "Latin",
+      "tier": "1",
+      "depth": "L2",
+      "cldr_locales_complete": 114,
+      "cldr_locales_total": 141,
+      "notes": "Batch 1 Latin NFC release (114/141 pinned CLDR 48 Latin locales NFC+NFD verified across 18 faces). 27 Latin locales await 29 Batch 2 base/modifier atoms; native-reader L4 review ahead."
+    },
+    "Cyrl": {
+      "name": "Cyrillic",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Grek": {
+      "name": "Greek",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Arab": {
+      "name": "Arabic",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Armn": {
+      "name": "Armenian",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Beng": {
+      "name": "Bengali",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Bopo": {
+      "name": "Bopomofo",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Deva": {
+      "name": "Devanagari",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Ethi": {
+      "name": "Ethiopic",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Geor": {
+      "name": "Georgian",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Gujr": {
+      "name": "Gujarati",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Guru": {
+      "name": "Gurmukhi",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Hang": {
+      "name": "Hangul",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Hani": {
+      "name": "Han",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Hebr": {
+      "name": "Hebrew",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Hira": {
+      "name": "Hiragana",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Kana": {
+      "name": "Katakana",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Khmr": {
+      "name": "Khmer",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Knda": {
+      "name": "Kannada",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Laoo": {
+      "name": "Lao",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Mlym": {
+      "name": "Malayalam",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Mymr": {
+      "name": "Myanmar",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Orya": {
+      "name": "Odia",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Sinh": {
+      "name": "Sinhala",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Taml": {
+      "name": "Tamil",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Telu": {
+      "name": "Telugu",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Thaa": {
+      "name": "Thaana",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Thai": {
+      "name": "Thai",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    },
+    "Tibt": {
+      "name": "Tibetan",
+      "tier": "1",
+      "depth": "L0",
+      "notes": "Unsupported (planned in later script waves)."
+    }
+  },
+  "locales": {
+    "aa": {
+      "name": "Afar",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "af": {
+      "name": "Afrikaans",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ak": {
+      "name": "Akan",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 4,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0254",
+        "U+025B"
+      ]
+    },
+    "an": {
+      "name": "Aragonese",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ann": {
+      "name": "Obolo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "asa": {
+      "name": "Asu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ast": {
+      "name": "Asturian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "az": {
+      "name": "Azerbaijani",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+018F",
+        "U+0259"
+      ]
+    },
+    "be": {
+      "name": "Belarusian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 64,
+      "missing_atoms": [
+        "U+0406",
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+042B",
+        "U+042C",
+        "U+042D",
+        "U+042E",
+        "U+042F",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+044B",
+        "U+044C",
+        "U+044D",
+        "U+044E",
+        "U+044F",
+        "U+0456"
+      ]
+    },
+    "bem": {
+      "name": "Bemba",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "bez": {
+      "name": "Bena",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "bg": {
+      "name": "Bulgarian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 70,
+      "missing_atoms": [
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+0429",
+        "U+042A",
+        "U+042B",
+        "U+042C",
+        "U+042D",
+        "U+042E",
+        "U+042F",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+0449",
+        "U+044A",
+        "U+044B",
+        "U+044C",
+        "U+044D",
+        "U+044E",
+        "U+044F"
+      ]
+    },
+    "bm": {
+      "name": "Bambara",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 6,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+019D",
+        "U+0254",
+        "U+025B",
+        "U+0272"
+      ]
+    },
+    "br": {
+      "name": "Breton",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 1,
+      "missing_atoms": [
+        "U+02BC"
+      ]
+    },
+    "bs": {
+      "name": "Bosnian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "bss": {
+      "name": "Akoose",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 7,
+      "missing_atoms": [
+        "U+0186",
+        "U+018F",
+        "U+0190",
+        "U+0254",
+        "U+0259",
+        "U+025B",
+        "U+02BC"
+      ]
+    },
+    "cgg": {
+      "name": "Chiga",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "cho": {
+      "name": "Choctaw",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+01B2",
+        "U+028B"
+      ]
+    },
+    "cic": {
+      "name": "Chickasaw",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 1,
+      "missing_atoms": [
+        "U+02BC"
+      ]
+    },
+    "co": {
+      "name": "Corsican",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "cs": {
+      "name": "Czech",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "cy": {
+      "name": "Welsh",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "dav": {
+      "name": "Taita",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "dje": {
+      "name": "Zarma",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+019D",
+        "U+0272"
+      ]
+    },
+    "dsb": {
+      "name": "Lower Sorbian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "dua": {
+      "name": "Duala",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 8,
+      "missing_atoms": [
+        "U+0181",
+        "U+0186",
+        "U+018A",
+        "U+0190",
+        "U+0253",
+        "U+0254",
+        "U+0257",
+        "U+025B"
+      ]
+    },
+    "dyo": {
+      "name": "Jola-Fonyi",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ebu": {
+      "name": "Embu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ee": {
+      "name": "Ewe",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 12,
+      "missing_atoms": [
+        "U+0186",
+        "U+0189",
+        "U+0190",
+        "U+0191",
+        "U+0192",
+        "U+0194",
+        "U+01B2",
+        "U+0254",
+        "U+0256",
+        "U+025B",
+        "U+0263",
+        "U+028B"
+      ]
+    },
+    "el": {
+      "name": "Greek (monotonic)",
+      "script": "Grek",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 69,
+      "missing_atoms": [
+        "U+0391",
+        "U+0392",
+        "U+0393",
+        "U+0394",
+        "U+0395",
+        "U+0396",
+        "U+0397",
+        "U+0398",
+        "U+0399",
+        "U+039A",
+        "U+039B",
+        "U+039C",
+        "U+039D",
+        "U+039E",
+        "U+039F",
+        "U+03A0",
+        "U+03A1",
+        "U+03A3",
+        "U+03A4",
+        "U+03A5",
+        "U+03A6",
+        "U+03A7",
+        "U+03A8",
+        "U+03A9",
+        "U+03B1",
+        "U+03B2",
+        "U+03B3",
+        "U+03B4",
+        "U+03B5",
+        "U+03B6",
+        "U+03B7",
+        "U+03B8",
+        "U+03B9",
+        "U+03BA",
+        "U+03BB",
+        "U+03BC",
+        "U+03BD",
+        "U+03BE",
+        "U+03BF",
+        "U+03C0",
+        "U+03C1",
+        "U+03C2",
+        "U+03C3",
+        "U+03C4",
+        "U+03C5",
+        "U+03C6",
+        "U+03C7",
+        "U+03C8",
+        "U+03C9"
+      ]
+    },
+    "et": {
+      "name": "Estonian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "eu": {
+      "name": "Basque",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ewo": {
+      "name": "Ewondo",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 6,
+      "missing_atoms": [
+        "U+0186",
+        "U+018F",
+        "U+0190",
+        "U+0254",
+        "U+0259",
+        "U+025B"
+      ]
+    },
+    "ff": {
+      "name": "Fula (Latin)",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 6,
+      "missing_atoms": [
+        "U+0181",
+        "U+018A",
+        "U+01B3",
+        "U+01B4",
+        "U+0253",
+        "U+0257"
+      ]
+    },
+    "fil": {
+      "name": "Filipino",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "fo": {
+      "name": "Faroese",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "frr": {
+      "name": "Northern Frisian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "fur": {
+      "name": "Friulian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "fy": {
+      "name": "Western Frisian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ga": {
+      "name": "Irish",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "gaa": {
+      "name": "Ga",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 4,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0254",
+        "U+025B"
+      ]
+    },
+    "gd": {
+      "name": "Scottish Gaelic",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "gl": {
+      "name": "Galician",
+      "script": "Latn",
+      "depth": "L1",
+      "nfc_complete": false,
+      "main_index_nfc_complete": true,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+0251",
+        "U+2C6D"
+      ]
+    },
+    "gsw": {
+      "name": "Swiss German",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "guz": {
+      "name": "Gusii",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "gv": {
+      "name": "Manx",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ha": {
+      "name": "Hausa",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 9,
+      "missing_atoms": [
+        "U+0181",
+        "U+018A",
+        "U+0198",
+        "U+0199",
+        "U+01B3",
+        "U+01B4",
+        "U+0253",
+        "U+0257",
+        "U+02BC"
+      ]
+    },
+    "hr": {
+      "name": "Croatian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "hsb": {
+      "name": "Upper Sorbian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "hu": {
+      "name": "Hungarian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "id": {
+      "name": "Indonesian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ig": {
+      "name": "Igbo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "jmc": {
+      "name": "Machame",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kaj": {
+      "name": "Jju",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kam": {
+      "name": "Kikamba",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kcg": {
+      "name": "Tyap",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kde": {
+      "name": "Makonde",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "khq": {
+      "name": "Koyra Chiini",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+019D",
+        "U+0272"
+      ]
+    },
+    "ki": {
+      "name": "Kikuyu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kkj": {
+      "name": "Kako",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 8,
+      "missing_atoms": [
+        "U+0181",
+        "U+0186",
+        "U+018A",
+        "U+0190",
+        "U+0253",
+        "U+0254",
+        "U+0257",
+        "U+025B"
+      ]
+    },
+    "kl": {
+      "name": "Kalaallisut",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kln": {
+      "name": "Kalenjin",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kpe": {
+      "name": "Kpelle",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 12,
+      "missing_atoms": [
+        "U+0181",
+        "U+0186",
+        "U+018F",
+        "U+0190",
+        "U+0194",
+        "U+019D",
+        "U+0253",
+        "U+0254",
+        "U+0259",
+        "U+025B",
+        "U+0263",
+        "U+0272"
+      ]
+    },
+    "ksb": {
+      "name": "Shambala",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ksh": {
+      "name": "Colognian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ku": {
+      "name": "Kurdish (Kurmanji, Latin)",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "kw": {
+      "name": "Cornish",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "la": {
+      "name": "Latin",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lb": {
+      "name": "Luxembourgish",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lg": {
+      "name": "Ganda",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lij": {
+      "name": "Ligurian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lld": {
+      "name": "Ladin",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lmo": {
+      "name": "Lombard",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ln": {
+      "name": "Lingala",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 4,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0254",
+        "U+025B"
+      ]
+    },
+    "lt": {
+      "name": "Lithuanian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ltg": {
+      "name": "Latgalian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lu": {
+      "name": "Luba-Katanga",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 4,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0254",
+        "U+025B"
+      ]
+    },
+    "luo": {
+      "name": "Luo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "luy": {
+      "name": "Luyia",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "lv": {
+      "name": "Latvian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mer": {
+      "name": "Meru",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mfe": {
+      "name": "Morisyen",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mg": {
+      "name": "Malagasy",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mgh": {
+      "name": "Makhuwa-Meetto",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mgo": {
+      "name": "Metaʼ",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 5,
+      "missing_atoms": [
+        "U+0186",
+        "U+018F",
+        "U+0254",
+        "U+0259",
+        "U+02BC"
+      ]
+    },
+    "mi": {
+      "name": "Māori",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mk": {
+      "name": "Macedonian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 66,
+      "missing_atoms": [
+        "U+0405",
+        "U+0408",
+        "U+0409",
+        "U+040A",
+        "U+040F",
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+0455",
+        "U+0458",
+        "U+0459",
+        "U+045A",
+        "U+045F"
+      ]
+    },
+    "ms": {
+      "name": "Malay",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "mt": {
+      "name": "Maltese",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "nd": {
+      "name": "North Ndebele",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "nds": {
+      "name": "Low German",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 1,
+      "missing_atoms": [
+        "U+1E9E"
+      ]
+    },
+    "nr": {
+      "name": "South Ndebele",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "nso": {
+      "name": "Northern Sotho",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "nus": {
+      "name": "Nuer",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 6,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0194",
+        "U+0254",
+        "U+025B",
+        "U+0263"
+      ]
+    },
+    "ny": {
+      "name": "Nyanja",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "nyn": {
+      "name": "Nyankole",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "oc": {
+      "name": "Occitan",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "om": {
+      "name": "Oromo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "pcm": {
+      "name": "Nigerian Pidgin",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "pl": {
+      "name": "Polish",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "rm": {
+      "name": "Romansh",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "rn": {
+      "name": "Rundi",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ro": {
+      "name": "Romanian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "rof": {
+      "name": "Rombo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ru": {
+      "name": "Russian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 66,
+      "missing_atoms": [
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+0429",
+        "U+042A",
+        "U+042B",
+        "U+042C",
+        "U+042D",
+        "U+042E",
+        "U+042F",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+0449",
+        "U+044A",
+        "U+044B",
+        "U+044C",
+        "U+044D",
+        "U+044E",
+        "U+044F"
+      ]
+    },
+    "rw": {
+      "name": "Kinyarwanda",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "rwk": {
+      "name": "Rwa",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "saq": {
+      "name": "Samburu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sbp": {
+      "name": "Sangu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sc": {
+      "name": "Sardinian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "se": {
+      "name": "Northern Sami",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "seh": {
+      "name": "Sena",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ses": {
+      "name": "Koyraboro Senni",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+019D",
+        "U+0272"
+      ]
+    },
+    "sg": {
+      "name": "Sango",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sgs": {
+      "name": "Samogitian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sid": {
+      "name": "Sidamo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sk": {
+      "name": "Slovak",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sl": {
+      "name": "Slovenian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sma": {
+      "name": "Southern Sami",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "smj": {
+      "name": "Lule Sami",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "smn": {
+      "name": "Inari Sami",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sn": {
+      "name": "Shona",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "so": {
+      "name": "Somali",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sq": {
+      "name": "Albanian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sr": {
+      "name": "Serbian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 60,
+      "missing_atoms": [
+        "U+0402",
+        "U+0408",
+        "U+0409",
+        "U+040A",
+        "U+040B",
+        "U+040F",
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+0452",
+        "U+0458",
+        "U+0459",
+        "U+045A",
+        "U+045B",
+        "U+045F"
+      ]
+    },
+    "ss": {
+      "name": "Swati",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ssy": {
+      "name": "Saho",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "st": {
+      "name": "Southern Sotho",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "sw": {
+      "name": "Swahili",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "szl": {
+      "name": "Silesian",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "teo": {
+      "name": "Teso",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "tn": {
+      "name": "Tswana",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "tr": {
+      "name": "Turkish",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "ts": {
+      "name": "Tsonga",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "twq": {
+      "name": "Tasawaq",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+019D",
+        "U+0272"
+      ]
+    },
+    "uk": {
+      "name": "Ukrainian",
+      "script": "Cyrl",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 75,
+      "missing_atoms": [
+        "U+02BC",
+        "U+0404",
+        "U+0406",
+        "U+0410",
+        "U+0411",
+        "U+0412",
+        "U+0413",
+        "U+0414",
+        "U+0415",
+        "U+0416",
+        "U+0417",
+        "U+0418",
+        "U+041A",
+        "U+041B",
+        "U+041C",
+        "U+041D",
+        "U+041E",
+        "U+041F",
+        "U+0420",
+        "U+0421",
+        "U+0422",
+        "U+0423",
+        "U+0424",
+        "U+0425",
+        "U+0426",
+        "U+0427",
+        "U+0428",
+        "U+0429",
+        "U+042A",
+        "U+042B",
+        "U+042C",
+        "U+042D",
+        "U+042E",
+        "U+042F",
+        "U+0430",
+        "U+0431",
+        "U+0432",
+        "U+0433",
+        "U+0434",
+        "U+0435",
+        "U+0436",
+        "U+0437",
+        "U+0438",
+        "U+043A",
+        "U+043B",
+        "U+043C",
+        "U+043D",
+        "U+043E",
+        "U+043F",
+        "U+0440",
+        "U+0441",
+        "U+0442",
+        "U+0443",
+        "U+0444",
+        "U+0445",
+        "U+0446",
+        "U+0447",
+        "U+0448",
+        "U+0449",
+        "U+044A",
+        "U+044B",
+        "U+044C",
+        "U+044D",
+        "U+044E",
+        "U+044F",
+        "U+0454",
+        "U+0456",
+        "U+0490",
+        "U+0491"
+      ]
+    },
+    "uz": {
+      "name": "Uzbek (Latin)",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 2,
+      "missing_atoms": [
+        "U+02BB",
+        "U+02BC"
+      ]
+    },
+    "vi": {
+      "name": "Vietnamese",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "vmw": {
+      "name": "Makhuwa",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "vun": {
+      "name": "Vunjo",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "wa": {
+      "name": "Walloon",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "wae": {
+      "name": "Walser",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "wo": {
+      "name": "Wolof",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "xh": {
+      "name": "Xhosa",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "xog": {
+      "name": "Soga",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "yav": {
+      "name": "Yangben",
+      "script": "Latn",
+      "depth": "L0",
+      "nfc_complete": false,
+      "main_index_nfc_complete": false,
+      "missing_nfc_count": 4,
+      "missing_atoms": [
+        "U+0186",
+        "U+0190",
+        "U+0254",
+        "U+025B"
+      ]
+    },
+    "yo": {
+      "name": "Yoruba",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    },
+    "zu": {
+      "name": "Zulu",
+      "script": "Latn",
+      "depth": "L2",
+      "nfc_complete": true,
+      "main_index_nfc_complete": true
+    }
+  }
+}

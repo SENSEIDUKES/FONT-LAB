@@ -109,6 +109,9 @@ and Night grade. Source and outputs: `studies/redraw/` (version 0.014, `status: 
   DirectWrite (Day and Night, 1× 96 DPI and 2× 192 DPI) for even stems, suppressed round
   overshoots, open counters, and zero Day/Night reflow.
 
+- **Batch 1 Latin language compatibility (`version 0.015`, 489 printable characters / `491` encoded / `494` glyphs):**
+  adds all **126** precomposed NFC codepoints reachable from existing Latin bases and the 19 combining marks — full Vietnamese (`U+1EA0–1EF9` + `Ơ ơ Ư ư`), caron vowels (`Ǎ–Ǔ`), `Ǹ ǹ`, and Irish/Gaelic/Asturian/Igbo/Yoruba dot-above/dot-below/acute letters (`Ḃḃ Ḋḋ Ḟḟ Ḥḥ Ḷḷ Ḿḿ Ṁṁ Ṅṅ Ṗṗ Ṡṡ Ṣṣ Ṫṫ`) — alongside `PrecomposedHorn` and `VietnameseStacks` `ccmp` lookups, unencoded `i.below.dotless` for Igbo tone stacks on `ị`, and the automated CLDR 48 verification suite (`noto/verify/verify_languages.py`) + two-axis ledger (`noto/config/coverage-ledger.json`), bringing SEIHouse Noto to **114 / 148 pinned CLDR 48 locales NFC+NFD verified** across all 18 faces while preserving every `0.014` outline and advance.
+
 Promoted on 2026-11-29 as the current SEIHouse Noto Latin release; Balanced (`Study B`) and
 `Refinement 01` remain preserved for side-by-side comparison. See
 [the release notes](studies/redraw/README.md) for current scope and limits.
