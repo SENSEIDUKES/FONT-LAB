@@ -500,17 +500,23 @@ if __name__ == '__main__':
                         help='Write built OTF/WOFF2 faces and reports.json to a custom directory.')
     args = parser.parse_args()
     out_dir = args.out_dir
-    (out_dir or ROOT/'fonts').mkdir(parents=True, exist_ok=True)
+    target_dir = (out_dir or ROOT/'fonts').resolve()
+    target_dir.mkdir(parents=True, exist_ok=True)
     night_by_day = {spec['day_style']: spec for spec in NIGHTS}
-    tasks = [([spec] + ([night_by_day[spec['name']]] if spec['name'] in night_by_day else []), out_dir)
-             for spec in WEIGHTS + ITALICS]
-    workers = min(len(tasks), os.cpu_count() or 1)
-    if workers > 1:
-        with ProcessPoolExecutor(max_workers=workers) as pool:
-            by_style = {r['style']: r for chunk in pool.map(_build_group, tasks) for r in chunk}
-    else:
-        by_style = {r['style']: r for chunk in map(_build_group, tasks) for r in chunk}
-    reports = [by_style[spec['name']] for spec in WEIGHTS + ITALICS + NIGHTS]
+    with tempfile.TemporaryDirectory(prefix='.noto-build-', dir=target_dir.parent) as stage_name:
+        stage_dir = Path(stage_name)
+        tasks = [([spec] + ([night_by_day[spec['name']]] if spec['name'] in night_by_day else []), stage_dir)
+                 for spec in WEIGHTS + ITALICS]
+        workers = min(len(tasks), os.cpu_count() or 1)
+        if workers > 1:
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                by_style = {r['style']: r for chunk in pool.map(_build_group, tasks) for r in chunk}
+        else:
+            by_style = {r['style']: r for chunk in map(_build_group, tasks) for r in chunk}
+        reports = [by_style[spec['name']] for spec in WEIGHTS + ITALICS + NIGHTS]
+        for report in reports:
+            for ext in ('.otf', '.woff2'):
+                os.replace(stage_dir/f"{report['psname']}{ext}", target_dir/f"{report['psname']}{ext}")
     summary = [{k: r[k] for k in ('style', 'glyphs', 'kerning_pairs', 'sha256')} for r in reports]
     if out_dir is None:
         (ROOT/'manifest.json').write_text(json.dumps(dict(
